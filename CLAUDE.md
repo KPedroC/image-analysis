@@ -7,7 +7,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Personal coursework repo for the DTU "Image Analysis" course, working through the exercises at
 https://dtuimageanalysisorg.github.io/DTUImageAnalysis/, plus exam prep for the 02502/02503 exam.
 Each lecture is a Jupyter notebook plus its data files, sometimes with standalone `.py` scripts.
-No build system, test suite, or linter (`main.py` is an empty, unused placeholder).
+No build system or linter. Tests: `pytest` from the repo root
+(`tests/test_exam_helpers.py`: hand-checked cases per helper + the 2025-2 smoke test).
 
 ## Environment
 
@@ -48,4 +49,10 @@ No build system, test suite, or linter (`main.py` is an empty, unused placeholde
   and type), `themes/NN-topic.md` (beginner guide per topic, same numbers; see its README).
 - `Lecture-Slides/` — course slides as `weekNN[a|b]-topic.pdf`.
 - When changing a helper, keep the template, notes, and solution script in sync and rerun the
-  smoke test.
+  smoke test (`pytest` runs it too).
+
+## Commits
+
+- Conventional commits: `feat:`, `fix:`, `docs:`, `chore:`.
+- 1–2 lines max, no body, e.g. `fix: keep dp_path off zeroed border columns`.
+- No `Co-Authored-By` or other Claude attribution.
