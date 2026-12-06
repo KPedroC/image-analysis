@@ -1,4 +1,4 @@
-"""Fall 2025 exam (02503) solved with exam_helpers. Usage: python 2025-2-fall.py <data_dir> [--plot]
+"""Fall 2025 exam (02503) solved with exam_helpers. Usage: python smoke-test.py [data_dir] [--plot]
 Each line prints: our value | answer from the official key."""
 import os
 import sys
@@ -6,7 +6,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 from exam_helpers import *  # noqa: E402,F403
 
-D = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/Downloads/data_02503_E2025")
+D = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 PLOT = "--plot" in sys.argv
 if not PLOT:
     plt.show = lambda *a, **k: plt.close("all")

@@ -4,7 +4,7 @@ Beginner guides, one per exam theme. Read **00-basics** first: everything else b
 
 Every guide has the same parts:
 1. **The idea:** what it is, in plain words
-2. **Words you need:** the jargon, explained
+2. **Words you need:** new terms in plain words
 3. **How the exam asks it**
 4. **How to solve it:** steps, and which cell of `exam_template.ipynb` to use
 5. **Worked example:** a real exam question with the real answer
