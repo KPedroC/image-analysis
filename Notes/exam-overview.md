@@ -3,11 +3,11 @@
 Based on 10 past exams in `Exams/` (2021–2025). Focus: 2024–2025.
 
 - **Start here at the exam:** `exam_template.ipynb` (repo root). One cell per question type: copy the cell, change the parameters block, read off the answers
-- **New to a topic? Beginner guides per theme:** [themes/](themes/README.md)
+- **New to a topic? Beginner guides per theme:** [guides/](guides/README.md)
 - **Past questions by exam and by type:** [exam-index.md](exam-index.md)
 - Code: `exam_helpers.py` (repo root), one function per topic below
-- Past exam data for practice: `Exams/data/2024-1-spring/`, `Exams/data/2025-2-fall/`
-- Worked example: `Exams/solutions/2025-2-fall.py`. It solves 17/17 numeric questions and doubles as a smoke test (`python Exams/solutions/2025-2-fall.py <data_dir>`)
+- Past exam data for practice: `Exams/2023-2-fall/data/`, `Exams/2024-1-spring/data/`, `Exams/2025-2-fall/data/`
+- Worked example: `Exams/2025-2-fall/smoke-test.py`. It solves 17/17 numeric questions and doubles as a smoke test (`python Exams/2025-2-fall/smoke-test.py`)
 - Fallback if a helper breaks: the recipes in this file and the `exercise/` notebooks are plain code without the helpers
 
 ## Format
@@ -20,23 +20,23 @@ Based on 10 past exams in `Exams/` (2021–2025). Focus: 2024–2025.
 
 ## Priority (2024–25: 100 questions)
 
-| # | Topic | Qs | Week (slides) | Repo | Status |
+| § | Topic | Qs | Week (slides) | Repo | Status |
 |---|---|---|---|---|---|
-| 1 | [PCA on a data table](#1-pca-on-a-data-table) | 14 | 1 | `lecture01b` | ✅ |
-| 2 | [PCA on images](#2-pca-on-images) | 12 | 3 | `lecture08` | ✅ |
-| 3 | [CT segmentation + DICE](#3-ct--dicom-segmentation--dice) | 11 | 7 | `lecture06` | ✅ |
-| 4 | [BLOB analysis](#4-blob-analysis) | 11 | 6 | `lecture05` | ✅ |
-| 5 | [Pixel classifiers](#5-pixel-classifiers-min-distance--parametric) | 8 | 7 | `lecture06` | ✅ |
-| 6 | [Change detection](#6-change-detection) | 8 | 2 | `lecture02b` | ✅ |
-| 7 | [Gradient descent](#7-gradient-descent) | 7 | 10 | – | ❌ learn |
-| 8 | [LDA](#8-lda) | 6 | 7 | `lecture06b` | ✅ |
-| 9 | [NCC](#9-ncc-normalised-correlation-coefficient) | 5 | 10 | – | ❌ learn |
-| 10 | [Landmark registration](#10-landmark-registration) | 3 | 9 | `lecture07` | ✅ |
-| 11 | [2D transforms + rotation](#11-2d-transforms-matrices-rotation-sampling) | 3 | 9 | `lecture07` | ⚠️ partial |
-| 12 | [3D SimpleITK](#12-3d-registration-simpleitk) | 3 | 10 | `lecture09` | ✅ |
-| 13 | [Metrics](#13-evaluation-metrics) | 3 | 6 | – | ❌ formulas |
-| 14 | [Theory MCQ](#14-theory-mcq) | 3 | all | – | slides |
-| 15 | [Pixelwise + filters + morphology](#15-pixelwise-filters-morphology) | in most scenarios | 3, 4 | `lecture03`, `lecture04`, `lecture04b` | ✅ |
+| 5 | [PCA on a data table](#5-pca-on-a-data-table) | 14 | 1 | `lecture01b` | ✅ |
+| 6 | [PCA on images](#6-pca-on-images) | 12 | 3 | `lecture08` | ✅ |
+| 2 | [CT segmentation + DICE](#2-ct--dicom-segmentation--dice) | 11 | 7 | `lecture06` | ✅ |
+| 3 | [BLOB analysis](#3-blob-analysis) | 11 | 6 | `lecture05` | ✅ |
+| 4 | [Pixel classifiers](#4-pixel-classifiers-min-distance--parametric) | 8 | 7 | `lecture06` | ✅ |
+| 7 | [Change detection](#7-change-detection) | 8 | 2 | `lecture02b` | ✅ |
+| 8 | [Gradient descent](#8-gradient-descent) | 7 | 10 | – | ❌ learn |
+| 9 | [LDA](#9-lda) | 6 | 7 | `lecture06b` | ✅ |
+| 10 | [NCC](#10-ncc-normalised-correlation-coefficient) | 5 | 10 | – | ❌ learn |
+| 11 | [Landmark registration](#11-landmark-registration) | 3 | 9 | `lecture07` | ✅ |
+| 12 | [2D transforms + rotation](#12-2d-transforms-matrices-rotation-sampling) | 3 | 9 | `lecture07` | ⚠️ partial |
+| 13 | [3D SimpleITK](#13-3d-registration-simpleitk) | 3 | 10 | `lecture09` | ✅ |
+| 14 | [Metrics](#14-evaluation-metrics) | 3 | 6 | – | ❌ formulas |
+| 15 | [Theory MCQ](#15-theory-mcq) | 3 | all | – | slides |
+| 1 | [Pixelwise + filters + morphology](#1-pixelwise-filters-morphology) | in most scenarios | 3, 4 | `lecture03`, `lecture04`, `lecture04b` | ✅ |
 | 16 | [Frame rate / bandwidth](#16-frame-rate--bandwidth) | 0 (4 in 2022–23) | 2 | `lecture02` | ✅ |
 | 17 | [DP path / Hough](#17-dynamic-programming-path--hough) | 1 | 5 | – | ❌ learn |
 
@@ -54,7 +54,7 @@ Every scenario is a **recipe**: the intro lists numbered steps, and each questio
 **Example (2024-2 kidneys):**
 > "lower threshold of 100 and a high threshold of 250 … BLOB analysis … area and perimeter … morphological closing radius 3 … What is the DICE score?"
 
-- Type: DICOM + threshold + BLOB + DICE → **CT segmentation** (section 3)
+- Type: DICOM + threshold + BLOB + DICE → **CT segmentation** (section 2)
 - Numbers: `lo, hi = 100, 250`, perimeter (400, 600), area max 5000, closing radius 3
 - Want: DICE between your mask and the expert's
 
@@ -64,24 +64,24 @@ The words in quotes are exam wording.
 
 | You see words like… | In plain words | Section |
 |---|---|---|
-| "subtract the mean", "divide by standard deviation", "covariance matrix", "explained variance" + a `.txt` of numbers | PCA on a table of measurements | 1 |
-| "average image", "PCA of the N photos", "closest / furthest in PCA space" | PCA where each photo is one row | 2 |
-| "DICOM", "Hounsfield units", "ROI", "expert annotation", "DICE" | Cut an organ out of a CT scan and compare with the expert's drawing | 3 |
-| "BLOB", "area", "perimeter", "circularity", "center of mass" | Count and filter connected white objects | 4 |
-| "minimum distance classifier", "parametric classifier", "class range" | Choose gray-value thresholds that separate two or three tissue types | 5 |
-| "background image", "α", "absolute difference", "changed pixels" | Compare a new frame with a slowly updated average frame | 6 |
-| "cost function", "step size", "iterations", "gradient descent" | Walk downhill on a function step by step | 7 |
-| "LDA", "Fisher", "hyperplane", "posterior probability" | Linear classifier with two classes | 8 |
-| "normalised correlation coefficient", "NCC", "angle" | How similar two images are (1 = identical) | 9 |
-| "landmarks", "sum of squared distances", "similarity transform", "optimal translation" | Move one set of points onto another | 10 |
-| "rotate … degrees around", "translation then rotation", "transformation matrix" | Move or rotate a 2D image or its points | 11 |
-| ".nii", "SimpleITK", "roll / pitch / yaw", "orthogonal views" | Rotate or register a 3D brain volume | 12 |
-| "sensitivity", "precision", "false positives" | Count how often the system is right or wrong | 13 |
-| "which statement is not correct", "what elements do you need" | Theory: no code | 14 |
+| "subtract the mean", "divide by standard deviation", "covariance matrix", "explained variance" + a `.txt` of numbers | PCA on a table of measurements | 5 |
+| "average image", "PCA of the N photos", "closest / furthest in PCA space" | PCA where each photo is one row | 6 |
+| "DICOM", "Hounsfield units", "ROI", "expert annotation", "DICE" | Cut an organ out of a CT scan and compare with the expert's drawing | 2 |
+| "BLOB", "area", "perimeter", "circularity", "center of mass" | Count and filter connected white objects | 3 |
+| "minimum distance classifier", "parametric classifier", "class range" | Choose gray-value thresholds that separate two or three tissue types | 4 |
+| "background image", "α", "absolute difference", "changed pixels" | Compare a new frame with a slowly updated average frame | 7 |
+| "cost function", "step size", "iterations", "gradient descent" | Walk downhill on a function step by step | 8 |
+| "LDA", "Fisher", "hyperplane", "posterior probability" | Linear classifier with two classes | 9 |
+| "normalised correlation coefficient", "NCC", "angle" | How similar two images are (1 = identical) | 10 |
+| "landmarks", "sum of squared distances", "similarity transform", "optimal translation" | Move one set of points onto another | 11 |
+| "rotate … degrees around", "translation then rotation", "transformation matrix" | Move or rotate a 2D image or its points | 12 |
+| ".nii", "SimpleITK", "roll / pitch / yaw", "orthogonal views" | Rotate or register a 3D brain volume | 13 |
+| "sensitivity", "precision", "false positives" | Count how often the system is right or wrong | 14 |
+| "which statement is not correct", "what elements do you need" | Theory: no code | 15 |
 | "megabytes per second", "milliseconds to process", "frames per second" | Which is slower: the camera link or the algorithm? | 16 |
 | "shortest path", "accumulator image", "Hough space" | Cheapest path from top to bottom, or line detection | 17 |
 
-Otsu, histogram stretch, HSV, filters, erosion/dilation are **steps inside** these types, not types of their own (section 15).
+Otsu, histogram stretch, HSV, filters, erosion/dilation are **steps inside** these types, not types of their own (section 1).
 
 ## What they ask for → what you compute
 
@@ -104,7 +104,80 @@ Otsu, histogram stretch, HSV, filters, erosion/dilation are **steps inside** the
 
 ---
 
-## 1. PCA on a data table
+## 1. Pixelwise, filters, morphology
+
+Building blocks used inside most scenarios:
+
+```python
+gray = rgb2gray(rgb)                                    # float [0, 1]
+s = (gray - gray.min()) / (gray.max() - gray.min()) * (vmax - vmin) + vmin   # linear stretch
+t = threshold_otsu(gray)
+hsv = rgb2hsv(rgb); h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+red = (rgb[..., 0] > 100) & (rgb[..., 1] < 100) & (rgb[..., 2] < 100)       # on uint8
+prewitt(gray), prewitt_h(gray)
+img_as_ubyte(gaussian(gray, sigma=3))
+median(gray, footprint=np.ones((8, 8)))
+binary_erosion / binary_dilation / binary_opening / binary_closing (bin_img, disk(r))
+```
+
+- "Above the threshold = foreground" vs "below": read carefully
+
+## 2. CT / DICOM segmentation + DICE
+
+**They usually ask:** ROI mean/std → threshold range · number of BLOBs before filtering · min/max area · DICE vs ground truth · median HU in mask · physical area (mm² → cm²)
+
+```python
+img = dicom.dcmread(f).pixel_array               # course data is already in HU
+vals = img[io.imread(roi) > 0]
+mu, sd = vals.mean(), vals.std()
+seg = (img > mu - sd) & (img < mu + sd)          # or fixed limits from the text
+seg = binary_closing(seg, disk(3)); seg = binary_opening(seg, disk(5))
+lab = measure.label(seg); props = measure.regionprops(lab)
+keep = [p.label for p in props if a_min < p.area < a_max and p.perimeter > p_min]
+seg = np.isin(lab, keep)
+dice = 1 - distance.dice(seg.ravel(), gt.ravel())      # scipy.spatial.distance
+area_cm2 = seg.sum() * 0.078 * 0.078                    # pixel 0.78 mm → 0.078 cm
+```
+
+- Follow the **exact order** of morphology steps; it changes the answer
+- Seen in: every exam except 2025-2
+
+## 3. BLOB analysis
+
+**They usually ask:** number of BLOBs (before/after filtering) · area/perimeter of the largest · which letters/objects remain · per-BLOB colour stats · circularity filter · centroid distances · crops around centroids
+
+```python
+bin_img = gray < 0.6                               # direction ("below/above") matters
+lab = measure.label(bin_img)                       # clear_border(bin_img) if asked
+props = measure.regionprops(lab)
+areas = np.array([p.area for p in props]); perims = np.array([p.perimeter for p in props])
+circ = 2 * np.sqrt(np.pi * areas) / perims         # formula given in the question
+r, c = props[i].centroid                           # (row, col)!
+mean_rgb = rgb[lab == props[i].label].mean(axis=0)
+```
+
+- `centroid` is (row, col); landmarks/points are usually (x, y) = (col, row)
+- Show the remaining BLOBs to answer "which letters"
+- Seen in: 2022-2, 2023-1, 2025-1, 2025-2 (two scenarios)
+
+## 4. Pixel classifiers (min-distance / parametric)
+
+**They usually ask:** threshold between two classes · class range of a class · Gaussian parameters (μ, σ) · pdf values at a point · number of pixels classified as X in a mask · which ROIs produced this segmentation
+
+```python
+m1, s1 = v1.mean(), v1.std();  m2, s2 = v2.mean(), v2.std()
+t_min_dist = (m1 + m2) / 2                        # minimum distance
+r = np.arange(lo, hi, 0.1)
+cls1 = norm.pdf(r, m1, s1) > norm.pdf(r, m2, s2)
+t_param = r[np.where(np.diff(cls1))[0]]           # where the Gaussians cross
+```
+
+- Class range = [lower threshold, upper threshold] for a class (e.g. black stripes [0, 124])
+- With 3 classes, the middle class's range is between the two crossings
+- ROI data can come as masks, label values (`roi == 90`) or `.txt` value lists
+- Seen in: 2022-2 (cows/sheep), 2023-2, 2024-1 (zebra), 2024-2 (dice), 2025-1 (car), 2025-2 (tiger)
+
+## 5. PCA on a data table
 
 **They usually ask:** value of row 0 after scaling · covariance element / max / mean · % variance of the first k components · how many components reach X% · projected coordinates · min/max/spread on PC1 · class means on PC1 · simple classifier "negative on PC1 → class A"
 
@@ -125,7 +198,7 @@ proj = data @ vecs                         # row i = obs i in PCA space
 - Breast cancer data: `sklearn.datasets.load_breast_cancer()` (30 features, 569 obs)
 - Seen in: 2022-2, 2023-1, 2023-2, 2024-1, 2024-2, 2025-2
 
-## 2. PCA on images
+## 6. PCA on images
 
 **They usually ask:** % variance of PC1/PC1+2 · image furthest from the average (SSD) · two images furthest apart on PC1 · closest image to a new photo in PCA space · what the average/synthetic image looks like · SSD between two photos
 
@@ -146,62 +219,7 @@ synth = mean_img + 3 * np.sqrt(pca.explained_variance_[0]) * pca.components_[0]
 - "Only on the 2nd component" means compare `proj[:, 1]` only
 - Seen in: 2023-1 (pizza), 2023-2 (fish), 2024-1 (flowers), 2024-2 (screws), 2025-1 (CT slices), 2025-2 (candy crops)
 
-## 3. CT / DICOM segmentation + DICE
-
-**They usually ask:** ROI mean/std → threshold range · number of BLOBs before filtering · min/max area · DICE vs ground truth · median HU in mask · physical area (mm² → cm²)
-
-```python
-img = dicom.dcmread(f).pixel_array               # course data is already in HU
-vals = img[io.imread(roi) > 0]
-mu, sd = vals.mean(), vals.std()
-seg = (img > mu - sd) & (img < mu + sd)          # or fixed limits from the text
-seg = binary_closing(seg, disk(3)); seg = binary_opening(seg, disk(5))
-lab = measure.label(seg); props = measure.regionprops(lab)
-keep = [p.label for p in props if a_min < p.area < a_max and p.perimeter > p_min]
-seg = np.isin(lab, keep)
-dice = 1 - distance.dice(seg.ravel(), gt.ravel())      # scipy.spatial.distance
-area_cm2 = seg.sum() * 0.078 * 0.078                    # pixel 0.78 mm → 0.078 cm
-```
-
-- Follow the **exact order** of morphology steps; it changes the answer
-- Seen in: every exam except 2025-2
-
-## 4. BLOB analysis
-
-**They usually ask:** number of BLOBs (before/after filtering) · area/perimeter of the largest · which letters/objects remain · per-BLOB colour stats · circularity filter · centroid distances · crops around centroids
-
-```python
-bin_img = gray < 0.6                               # direction ("below/above") matters
-lab = measure.label(bin_img)                       # clear_border(bin_img) if asked
-props = measure.regionprops(lab)
-areas = np.array([p.area for p in props]); perims = np.array([p.perimeter for p in props])
-circ = 2 * np.sqrt(np.pi * areas) / perims         # formula given in the question
-r, c = props[i].centroid                           # (row, col)!
-mean_rgb = rgb[lab == props[i].label].mean(axis=0)
-```
-
-- `centroid` is (row, col); landmarks/points are usually (x, y) = (col, row)
-- Show the remaining BLOBs to answer "which letters"
-- Seen in: 2022-2, 2023-1, 2025-1, 2025-2 (two scenarios)
-
-## 5. Pixel classifiers (min-distance / parametric)
-
-**They usually ask:** threshold between two classes · class range of a class · Gaussian parameters (μ, σ) · pdf values at a point · number of pixels classified as X in a mask · which ROIs produced this segmentation
-
-```python
-m1, s1 = v1.mean(), v1.std();  m2, s2 = v2.mean(), v2.std()
-t_min_dist = (m1 + m2) / 2                        # minimum distance
-r = np.arange(lo, hi, 0.1)
-cls1 = norm.pdf(r, m1, s1) > norm.pdf(r, m2, s2)
-t_param = r[np.where(np.diff(cls1))[0]]           # where the Gaussians cross
-```
-
-- Class range = [lower threshold, upper threshold] for a class (e.g. black stripes [0, 124])
-- With 3 classes, the middle class's range is between the two crossings
-- ROI data can come as masks, label values (`roi == 90`) or `.txt` value lists
-- Seen in: 2022-2 (cows/sheep), 2023-2, 2024-1 (zebra), 2024-2 (dice), 2025-1 (car), 2025-2 (tiger)
-
-## 6. Change detection
+## 7. Change detection
 
 **They usually ask:** number of changed pixels · % changed · background stats (max/mean in a region) · BLOBs in the change image · threshold = mean + 2·std of the diff
 
@@ -217,7 +235,7 @@ changed = diff > T
 - Can be applied to DICOM slices too (2025-2: HU values, so no rgb2gray)
 - Seen in: 2022-2, 2023-1, 2023-2, 2025-1, 2025-2
 
-## 7. Gradient descent
+## 8. Gradient descent
 
 ❌ Not in the repo. See the week 10 slides (Elastix optimizer).
 
@@ -237,7 +255,7 @@ Distance-map version (2025-2): the code is given. Gradient = `ndimage.prewitt(di
 - A step that's too large makes it zig-zag or diverge; a step that's too small barely moves (good for "which step size" questions)
 - Seen in: 2024-1, 2024-2, 2025-1, 2025-2
 
-## 8. LDA
+## 9. LDA
 
 **They usually ask:** y(x) value + class for a given point (pen and paper) · train on data and count misclassified · posterior probability of a pixel · which scatter plot matches
 
@@ -255,7 +273,7 @@ Trained version: `W = LDA(X, T)` from `lecture06b/data/LDA.py`, then `Y = [1, x]
 
 - Seen in: 2022-2, 2024-1, 2024-2 (traffic), 2025-2 (tiger posterior)
 
-## 9. NCC (normalised correlation coefficient)
+## 10. NCC (normalised correlation coefficient)
 
 ❌ Not in the repo. See the week 10 slides (Elastix eq. 2.6) and week 4.
 
@@ -272,7 +290,7 @@ angle = np.degrees(np.arccos(ncc))
 - "Every second pixel" means `img.ravel()[::2]` (same for both images)
 - Seen in: 2024-1 (3D, masked), 2025-1, 2025-2 (overlap region)
 
-## 10. Landmark registration
+## 11. Landmark registration
 
 **They usually ask:** F before/after · optimal translation · scale/rotation of the similarity transform · pixel value after warping · landmarks from a label image
 
@@ -289,7 +307,7 @@ warped = img_as_ubyte(warp(img, tform.inverse))
 - Landmark points are (x, y); pixel lookups `img[row, col]`
 - Seen in: 2022-2, 2023-1, 2023-2, 2024-2, 2025-1
 
-## 11. 2D transforms (matrices, rotation, sampling)
+## 12. 2D transforms (matrices, rotation, sampling)
 
 **They usually ask:** pixel value after rotating around a centre · element of the combined matrix · transformed point positions · bilinear-sampled mean in an ROI
 
@@ -305,7 +323,7 @@ vals = ndimage.map_coordinates(img, [rows, cols], order=1)   # bilinear
 - "Clockwise" vs the sign of the angle: if no option matches, flip the sign
 - Seen in: 2022-2, 2023-1, 2025-1
 
-## 12. 3D registration (SimpleITK)
+## 13. 3D registration (SimpleITK)
 
 **They usually ask:** which ortho view matches · affine matrix from roll/pitch/yaw + translation · estimated Euler parameters · MSE/NCC inside a mask · stitching/blending
 
@@ -314,7 +332,7 @@ vals = ndimage.map_coordinates(img, [rows, cols], order=1)   # bilinear
 - `transform.SetTranslation([...])` takes a list, not a numpy array
 - Seen in: 2023-1, 2023-2, 2024-1, 2025-2
 
-## 13. Evaluation metrics
+## 14. Evaluation metrics
 
 ```
 sensitivity = TP / (TP + FN)        precision = TP / (TP + FP)
@@ -324,7 +342,7 @@ specificity = TN / (TN + FP)        accuracy  = (TP + TN) / N
 - 2024-2: TP=18, sensitivity 0.82 → FN = 18/0.82 − 18 ≈ 4
 - Seen in: 2024-2, 2025-2 (false positives); older exams (precision, accuracy)
 
-## 14. Theory MCQ
+## 15. Theory MCQ
 
 Facts that have appeared:
 
@@ -336,24 +354,6 @@ Facts that have appeared:
 - RGB [255, 255, 255] = white
 
 Read through the slides for weeks 5, 11 and 12 once.
-
-## 15. Pixelwise, filters, morphology
-
-Building blocks used inside most scenarios:
-
-```python
-gray = rgb2gray(rgb)                                    # float [0, 1]
-s = (gray - gray.min()) / (gray.max() - gray.min()) * (vmax - vmin) + vmin   # linear stretch
-t = threshold_otsu(gray)
-hsv = rgb2hsv(rgb); h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
-red = (rgb[..., 0] > 100) & (rgb[..., 1] < 100) & (rgb[..., 2] < 100)       # on uint8
-prewitt(gray), prewitt_h(gray)
-img_as_ubyte(gaussian(gray, sigma=3))
-median(gray, footprint=np.ones((8, 8)))
-binary_erosion / binary_dilation / binary_opening / binary_closing (bin_img, disk(r))
-```
-
-- "Above the threshold = foreground" vs "below": read carefully
 
 ## 16. Frame rate / bandwidth
 

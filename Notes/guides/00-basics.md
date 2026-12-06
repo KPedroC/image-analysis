@@ -1,0 +1,117 @@
+# 00 · Basics: what an image is
+
+**What is this?**
+A picture on a computer is a grid of tiny squares (pixels). Each square holds a number: how bright it is.
+Image analysis = doing math with those numbers. For example: "count all squares brighter than 100".
+
+## The idea
+
+- A gray image is a grid. Each cell is a **pixel**. Each pixel has one number: how bright it is.
+- Small number = dark, big number = bright.
+- A colour image has **three** grids on top of each other: Red, Green, Blue (RGB). Each pixel has 3 numbers.
+- Everything in the exam is: load the grid → change the numbers → count or measure something.
+
+A gray image is one grid of numbers:
+
+```
+gray image (5 × 5)          what you see
+ 10  10  10  10  10         dark  dark  dark  dark  dark
+ 10 200 200 200  10         dark  BRIGHT BRIGHT BRIGHT dark
+ 10 200 255 200  10   →     dark  BRIGHT WHITE BRIGHT dark
+ 10 200 200 200  10         ...
+ 10  10  10  10  10
+```
+
+A colour image = 3 grids stacked. Each grid is called a **channel**. Example: a 1 × 3 image with a red, a yellow and a blue pixel:
+
+```
+            col 0   col 1   col 2
+rgb[...,0]   255     255      0      ← red grid
+rgb[...,1]     0     255      0      ← green grid
+rgb[...,2]     0       0    255      ← blue grid
+             red    yellow   blue    ← what you see (red + green light = yellow)
+
+rgb[0, 1] = [255, 255, 0]   → the yellow pixel
+```
+
+- `rgb[..., 0]`: the `...` means "all rows and all columns"; the last number picks the channel (0 = red).
+- `rgb[0, 1]`: row 0, column 1 → you get all 3 channel values of that one pixel.
+
+## Words you need
+
+| Word | Meaning |
+|---|---|
+| pixel | one cell in the grid |
+| shape | size of the grid: `(rows, cols)` for gray, `(rows, cols, 3)` for colour |
+| dtype | the number type stored in the grid (`uint8`, `float`, …). `img.dtype` shows it |
+| uint8 | whole numbers 0–255, no negatives (how photos are saved) |
+| float | numbers with decimals, usually 0.0–1.0 after `rgb2gray` (the colour → gray conversion) |
+| gray scale | one number per pixel (no colour) |
+| RGB | three numbers per pixel: red, green, blue |
+| channel | one of the stacked grids of a colour image (R, G or B) |
+| HSV | another way to write colour: Hue (which colour), Saturation (how strong), Value (how bright) |
+| binary image / mask | an image with only two values: True/False (1/0). White = foreground, black = background. Same shape as the image it belongs to |
+| foreground / background | foreground = the pixels you care about (True). Background = the rest (False) |
+| `img[mask]` | picks only the pixels where the mask is True → a flat list of their values. `img[mask].mean()` = average value inside the mask |
+| threshold | a cut-off number: above it → foreground, below → background |
+| histogram | a bar chart: for each pixel value, how many pixels have it |
+| DICOM (`.dcm`) | medical scan file. Pixel values are Hounsfield units, a density scale (see 02) |
+
+## Rows and columns vs x and y (important!)
+
+```
+              x →
+              col 0   col 1   col 2   col 3   col 4
+  y   row 0     0       0       0       0       0
+  ↓   row 1     0       0       0      99       0      ← the 99
+      row 2     0       0       0       0       0
+      row 3     0       0       0       0       0
+
+  In code:       img[1, 3] = 99         img[row, col]
+  As a point:    (x=3, y=1)             (x, y) = (col, row)  → swapped!
+  img.shape:     (4, 5)                 (rows, cols) = (height, width)
+```
+
+- Row 0 is at the **top**. y grows **downwards** (unlike school graphs).
+- `img[row, col]`: row first. Points `(x, y)`: column first.
+- So the point (x=10, y=20) is `img[20, 10]`. Swapping these is the most common mistake.
+
+## The 5 lines you'll use all the time
+What a threshold does to the grid (`#` = True/white, `.` = False/black):
+
+```
+gray (0–1)                gray > 0.5              binary.sum()
+0.1  0.2  0.9  0.8        .  .  #  #
+0.1  0.7  0.6  0.2   →    .  #  #  .         →    4 white pixels
+0.0  0.1  0.3  0.1        .  .  .  .
+```
+
+
+`exam_helpers.py` (repo root) holds ready-made functions like `load_gray`, `otsu`, `blob_table`:
+
+```python
+from exam_helpers import *
+img = load_gray("photo.png")     # colour → gray (0–1). Gray file → unchanged (0–255)
+rgb = load_rgb("photo.png")      # keeps colour: rgb[..., 0] = red, [..., 1] = green, [..., 2] = blue
+quick_look(img)                  # prints shape, type, min, max, mean and shows the image
+binary = img > 0.5               # threshold → True/False image
+binary.sum()                     # how many True (foreground) pixels (True counts as 1)
+```
+
+## Check first, every time
+
+Run `quick_look(img)` and look at **max**:
+- max ≤ 1 → float image (0–1). Thresholds in the question look like 0.6.
+- max up to 255 → uint8 image. Thresholds look like 100 or 200.
+- If the question's threshold doesn't fit the range you see, you loaded it wrong.
+
+## From the course
+
+- Slides: [week 1 intro](../../Lecture-Slides/week01a-intro.pdf): images and pixels, 16-bit images and Hounsfield units (p80)
+- Exercise: `exercise/lecture01/lect-1.ipynb`: sections 1–8 (loading, colour maps, histograms, pixel coordinates, colour channels)
+
+## Traps
+
+- `rgb2gray` turns 0–255 into 0–1. If the question says "the image is gray, don't convert", use the raw values (`load_gray` handles this)
+- uint8 has no negatives, so subtracting wraps around: 10 − 20 = 246, not −10. Convert first: `img.astype(float)`
+- "Above" means `>`, "below" means `<`. Read which side is foreground

@@ -1,0 +1,186 @@
+# 01 · Building blocks: threshold, Otsu, stretch, filters, morphology
+
+**What is this?**
+Small tools you use in almost every exam question: make an image black and white, blur it, find edges, clean up spots.
+On their own they're easy. The exam chains several of them.
+
+## Words you need
+
+| Word | Meaning |
+|---|---|
+| binary image / mask | True/False image. True = white = foreground (the pixels you want). See 00 · Basics |
+| histogram | bar chart: for each pixel value, how many pixels have it |
+| neighbourhood | the small square of pixels around a pixel (e.g. the 3 × 3 around it) |
+| footprint | the shape of that neighbourhood, given as a True/False array. `np.ones((8, 8))` = 8 × 8 square |
+| filter | replaces every pixel by a value computed from its neighbourhood |
+| noise | random wrong pixel values. "Salt-and-pepper" = single random white or black pixels |
+| structuring element | the footprint used in morphology (section 6), usually a disk. `disk(r)` = disk of radius r, fits in a (2r+1) × (2r+1) box |
+| uint8 / float | 0–255 whole numbers / 0–1 decimals (see 00 · Basics) |
+
+## 1. Threshold: make a black/white image
+
+- Pick a number (the threshold). Pixels above it become white (True), the rest black (False).
+- `binary = gray > 0.6` or "between": `threshold(img, lo=100, hi=250)` (keeps `100 < value < 250`, strict)
+- Count white pixels: `binary.sum()`
+
+`.` = black (False) · `#` = white (True):
+
+```
+gray                 gray > 100           count
+ 20  40 200          .  .  #
+ 30 150 220    →     .  #  #       →     4
+ 10  20 180          .  .  #
+```
+
+
+## 2. Otsu: let the computer pick the threshold
+
+- Otsu is a method that looks at the histogram and finds the number that best splits it into a dark group and a bright group.
+
+```
+how many pixels
+  │  ▆▆                           ▆▆
+  │  ████                       ██████
+  │ ██████                     ████████
+  │████████▄                 ▄██████████
+  └──────────────────┼─────────────────── pixel value
+     dark pixels     t      bright pixels
+                     Otsu puts t in the valley
+```
+(Slides: Otsu tries every t and picks the one where the spread of values (variance) **inside** each group is smallest. Small spread = each group is tight = a clean split.)
+
+- `t = otsu(gray)` → then `binary = gray > t`
+- The exam asks "What is the threshold found by Otsu?": just print `t`.
+
+## 3. Histogram stretch: use the full brightness range
+
+- Why: if an image only uses a narrow range (e.g. 32–208), stretching spreads it out → more contrast.
+- Moves the darkest pixel to a new min and the brightest to a new max, everything else in between in a straight line.
+- "minimum 0.1 and maximum 0.6" → `s = stretch(gray, 0.1, 0.6)`
+- Formula if you need it: `new = (old − min) / (max − min) * (new_max − new_min) + new_min`
+  - `old` = pixel value now, `new` = pixel value after
+  - `min`, `max` = darkest / brightest value in the image now
+  - `new_min`, `new_max` = the range you want (from the question)
+  - `(old − min) / (max − min)` = where the pixel sits between darkest and brightest, as 0–1
+
+Slide example (week 3 p33): image values go from 32 to 208, stretch to 0–255:
+
+```
+before:   0 ──────[32 ················ 208]────── 255
+after:    [0 ································ 255]
+
+pixel 120 → (120 − 32) / (208 − 32) · 255 = 88 / 176 · 255 = 127.5
+```
+
+
+## 4. Colour rules (RGB / HSV)
+
+- "Red letters: R > 100 and G < 100 and B < 100" → `(rgb[...,0] > 100) & (rgb[...,1] < 100) & (rgb[...,2] < 100)`
+  - `rgb[...,0]` = red channel of every pixel. `&` = "and" for every pixel. The brackets are required
+- RGB is hard for "which colour is it?". HSV splits colour into hue (which colour) and value (brightness), so e.g. "all yellow pixels" is one rule on H
+- HSV: `hsv = color.rgb2hsv(rgb)`, then `hsv[...,0]` = H (which colour), `hsv[...,1]` = S (how strong), `hsv[...,2]` = V (brightness). All 0–1.
+
+## 5. Filters: replace each pixel by something computed from its neighbours
+
+| Filter | What it does | Code |
+|---|---|---|
+| mean | average of neighbours → blur | `ndimage.uniform_filter` |
+| median | middle value of neighbours → removes salt-and-pepper noise, keeps edges | `median(gray, footprint=np.ones((8, 8)))` |
+| Gaussian | weighted average (close neighbours count more) → smooth blur. sigma (σ) = blur width: bigger = blurrier | `gaussian(gray, sigma=3)` |
+| Prewitt / Sobel | finds **edges** (where brightness changes fast). Output is big at edges, ~0 in flat areas | `prewitt(gray)` (edges in all directions), `prewitt_h(gray)` (horizontal edges only) |
+
+Imports: `from skimage.filters import median, gaussian, prewitt, prewitt_h`
+Median vs mean on a 3 × 3 neighbourhood with one noisy pixel:
+
+```
+neighbourhood       sorted values                         median   mean
+ 10  12  11
+ 13 [250] 12   →    10 11 11 12 12 13 14 15 250      →     12      38.7
+ 14  11  15                     ↑ middle value
+```
+The median ignores the noise (12 fits its neighbours). The mean gets pulled up by the 250.
+
+Edge filter idea (Prewitt): big output where the brightness **jumps**:
+
+```
+row of pixels:   10  10  10  10  200  200  200
+edge strength:    0   0   0  high high  0    0
+```
+
+
+## 6. Morphology: clean up a black/white image
+
+Morphology = changing the shape of the white areas in a binary image.
+Think of a small shape, usually a disk, the **structuring element**. You slide it over every pixel and look at what is under it.
+Example with a 3 × 3 square as structuring element (in code: `square(3)`; `disk(1)` is a small plus shape, so results differ a bit) (`.` = black (False) · `#` = white (True)):
+
+```
+original                 erosion                  dilation
+. . . . . . .            . . . . . . .            # # # # # # .
+. # # # # . .            . . . . . . .            # # # # # # .
+. # # # # . .     →      . . # # . . .            # # # # # # #
+. # # # # # .            . . . . . . .            # # # # # # #
+. . . . . . .            . . . . . . .            # # # # # # #
+
+erosion: a pixel stays white only if the WHOLE square around it is white
+dilation: a pixel becomes white if ANY pixel in the square is white
+```
+
+Opening and closing (`.` = black (False) · `#` = white (True)):
+
+```
+opening = erosion, then dilation          closing = dilation, then erosion
+removes small white specks                fills small black holes
+
+before         after                      before         after
+# # # . #      # # # . .                  # # # # #      # # # # #
+# # # . .  →   # # # . .                  # . # # #  →   # # # # #
+# # # . .      # # # . .                  # # # . #      # # # # #
+        ↑ 1-pixel speck gone                ↑ 1-pixel holes filled
+```
+
+
+| Operation | What it does | Use it for |
+|---|---|---|
+| erosion | white shrinks (disk must fit inside white) | remove thin lines, separate touching objects |
+| dilation | white grows | fill small gaps |
+| opening | erosion then dilation | remove small white noise, keep big objects |
+| closing | dilation then erosion | fill small black holes inside objects |
+
+`clean = morph(binary, ("close", 3), ("erode", 6))`: closing with `disk(3)`, then erosion with `disk(6)`, **in this order**.
+
+## How the exam asks it
+
+- "How many foreground pixels after …?" → do every step, then `.sum()`
+- "What is the threshold found by Otsu?" → `otsu(gray)`
+- "What is the pixel value at (row, col) after filtering?" → filter, then `img_as_ubyte(result)[row, col]` if they say "convert to bytes" (`img_as_ubyte` turns 0–1 floats into 0–255 whole numbers)
+- "What is the average after stretching?" → `stretch(...).mean()`
+
+## Worked example (2025-2 candy)
+
+> "Convert to gray. Threshold 0.6, pixels **below** are foreground. How many foreground pixels? Also compute Otsu."
+
+```python
+gray = load_gray("candy.jpg")
+fg = gray < 0.6          # below!
+fg.sum()                 # 572 790  → answer "between 550.000 and 600.000" ✓
+otsu(gray)               # 0.45     → answer "between 0.40 and 0.50" ✓
+```
+
+## From the course
+
+| Topic | Slides | Exercise |
+|---|---|---|
+| Histogram stretch (formula p33) | [week 3](../../Lecture-Slides/week03a-pixelwise-colour.pdf#page=29) p29–37 | `lecture03` section 3 |
+| Thresholding, Otsu ("minimises combined variance", p61) | [week 3](../../Lecture-Slides/week03a-pixelwise-colour.pdf#page=61) p61 | `lecture03` section 5 |
+| Colour / HSV | week 3 | `lecture01` sections 6–8, `lecture03` section 5 |
+| Mean / median / Gaussian filters | [week 4](../../Lecture-Slides/week04-filtering-morphology.pdf#page=17) p17–57 | `lecture04` sections 1–6 |
+| Edge filters (Prewitt) | [week 4](../../Lecture-Slides/week04-filtering-morphology.pdf#page=79) p79–81 | `lecture04` sections 7–8 |
+| Erosion, dilation, opening, closing | [week 4](../../Lecture-Slides/week04-filtering-morphology.pdf#page=103) p103–135 | `lecture04b` sections 1–5 |
+
+## Traps
+
+- Steps in the wrong order give a different answer: close-then-erode ≠ erode-then-close
+- "Radius 3" means `disk(3)`. "Square footprint of size 8" means `np.ones((8, 8))`
+- `gaussian` returns floats. When asked for a byte value use `img_as_ubyte(...)`
+- Median on a uint8 image stays 0–255, median on a float image stays 0–1
