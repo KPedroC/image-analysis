@@ -438,13 +438,15 @@ def dp_accumulator(cost, zero_border_cols=False):
     return acc
 
 
-def dp_path(acc):
-    """Backtrack the minimal path from the last row. Returns column index per row."""
+def dp_path(acc, zero_border_cols=False):
+    """Backtrack the minimal path from the last row. Returns column index per row.
+    zero_border_cols: never use the first/last column (match dp_accumulator)."""
     rows, cols = acc.shape
-    path = [int(np.argmin(acc[-1]))]
+    first, last = (1, cols - 1) if zero_border_cols else (0, cols)
+    path = [first + int(np.argmin(acc[-1, first:last]))]
     for r in range(rows - 2, -1, -1):
         c = path[-1]
-        lo, hi = max(c - 1, 0), min(c + 2, cols)
+        lo, hi = max(c - 1, first), min(c + 2, last)
         path.append(lo + int(np.argmin(acc[r, lo:hi])))
     return path[::-1]
 
