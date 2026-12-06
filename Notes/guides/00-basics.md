@@ -22,20 +22,41 @@ gray image (5 × 5)          what you see
  10  10  10  10  10
 ```
 
-A colour image = 3 grids stacked. Each grid is called a **channel**. Example: a 1 × 3 image with a red, a yellow and a blue pixel:
+A colour image = 3 grids stacked. Each grid is called a **channel**. Every pixel has 3 numbers (0–255): how much red, green and blue light it has.
+Example: a 1 × 3 image with a red, a yellow and a blue pixel:
 
 ```
             col 0   col 1   col 2
-rgb[...,0]   255     255      0      ← red grid
-rgb[...,1]     0     255      0      ← green grid
-rgb[...,2]     0       0    255      ← blue grid
+rgb[...,0]   200     230     20      ← red grid:   how much red each pixel has
+rgb[...,1]    30     220     40      ← green grid: how much green each pixel has
+rgb[...,2]    20      20    150      ← blue grid:  how much blue each pixel has
              red    yellow   blue    ← what you see (red + green light = yellow)
 
-rgb[0, 1] = [255, 255, 0]   → the yellow pixel
+rgb[0, 1] = [230, 220, 20]   → all 3 numbers of the yellow pixel
 ```
 
-- `rgb[..., 0]`: the `...` means "all rows and all columns"; the last number picks the channel (0 = red).
-- `rgb[0, 1]`: row 0, column 1 → you get all 3 channel values of that one pixel.
+- `rgb[..., 0]` **reads** the red number of every pixel. It changes nothing; you get a gray image of "how red" each pixel is.
+  - `...` = all rows and all columns (same as `rgb[:, :, 0]`)
+  - the last number picks **which** of the 3 numbers: 0 = red, 1 = green, 2 = blue. It is not a value: each pixel keeps its own amount (here 200, 230, 20)
+- `rgb[0, 1]`: row 0, column 1 → you get all 3 numbers of that one pixel.
+- Then e.g. `rgb[..., 0] > 100` asks: "which pixels have a lot of red?"
+
+### Picking parts of an image (slicing)
+
+The brackets are always `[rows, cols, channel]`. `:` = everything along that axis, `a:b` = from a up to (not including) b.
+
+```python
+rgb[:, :, 0]          # all rows, all cols, red        (= rgb[..., 0])
+rgb[5, :, :]          # row 5 only: one line of pixels, all 3 colours
+rgb[:, 7]             # column 7 only (channel left out = all 3)
+rgb[10:50, 20:80]     # crop: rows 10–49, cols 20–79
+rgb[10:50, 20:80, 1]  # same crop, green only
+rgb[::2, ::2]         # every 2nd row and col → half-size image
+rgb[..., ::-1]        # channels reversed: RGB ↔ BGR (OpenCV webcam scripts load BGR)
+gray[mask]            # only the pixels where mask is True (CT, classifiers)
+```
+
+- Trap: `10:50` stops **before** 50 → rows 10–49 = 40 rows.
 
 ## Words you need
 
@@ -97,6 +118,24 @@ quick_look(img)                  # prints shape, type, min, max, mean and shows 
 binary = img > 0.5               # threshold → True/False image
 binary.sum()                     # how many True (foreground) pixels (True counts as 1)
 ```
+
+### Where does a function come from?
+
+- **No prefix** (`stretch`, `otsu`, `morph`, `blob_table`, `dice`, `pca_table`…) → our own `exam_helpers.py`. Not part of any library. Each one is a few lines around the libraries below; open the file to see exactly what it does.
+- **With a prefix** (`np.`, `io.`, `measure.`, `filters.`, `sitk.`…) → a real library, as used in the course exercises.
+
+If a helper ever breaks, the plain library version does the same:
+
+| Helper | Plain library version |
+|---|---|
+| `load_gray(p)` | `color.rgb2gray(io.imread(p))` (only for colour images) |
+| `load_dicom(p)` | `pydicom.dcmread(p).pixel_array.astype(float)` |
+| `stretch(img, a, b)` | `exposure.rescale_intensity(img.astype(float), out_range=(a, b))` |
+| `otsu(img)` | `filters.threshold_otsu(img)` |
+| `morph(b, ("close", 3))` | `morphology.closing(b, morphology.disk(3))` |
+| `blob_table(b)` | `measure.label(b)`, then `measure.regionprops(...)` |
+| `dice(a, b)` | `2 * (a & b).sum() / (a.sum() + b.sum())` |
+| `warp_ubyte(img, t)` | `img_as_ubyte(transform.warp(img, t.inverse))` |
 
 ## Check first, every time
 

@@ -19,6 +19,8 @@ On their own they're easy. The exam chains several of them.
 
 ## 1. Threshold: make a black/white image
 
+📑 Slides: [week 3 p57–59](../../Lecture-Slides/week03a-pixelwise-colour.pdf#page=57) (thresholding, choosing T from the histogram)
+
 - Pick a number (the threshold). Pixels above it become white (True), the rest black (False).
 - `binary = gray > 0.6` or "between": `threshold(img, lo=100, hi=250)` (keeps `100 < value < 250`, strict)
 - Count white pixels: `binary.sum()`
@@ -34,6 +36,8 @@ gray                 gray > 100           count
 
 
 ## 2. Otsu: let the computer pick the threshold
+
+📑 Slides: [week 3 p61](../../Lecture-Slides/week03a-pixelwise-colour.pdf#page=61)
 
 - Otsu is a method that looks at the histogram and finds the number that best splits it into a dark group and a bright group.
 
@@ -54,6 +58,8 @@ how many pixels
 
 ## 3. Histogram stretch: use the full brightness range
 
+📑 Slides: [week 3 p29–37](../../Lecture-Slides/week03a-pixelwise-colour.pdf#page=29) (formula p33)
+
 - Why: if an image only uses a narrow range (e.g. 32–208), stretching spreads it out → more contrast.
 - Moves the darkest pixel to a new min and the brightest to a new max, everything else in between in a straight line.
 - "minimum 0.1 and maximum 0.6" → `s = stretch(gray, 0.1, 0.6)`
@@ -63,24 +69,48 @@ how many pixels
   - `new_min`, `new_max` = the range you want (from the question)
   - `(old − min) / (max − min)` = where the pixel sits between darkest and brightest, as 0–1
 
-Slide example (week 3 p33): image values go from 32 to 208, stretch to 0–255:
+Slide example (week 3 p33): the darkest pixel in the image is 32, the brightest is 208. Stretch to 0–255.
+The stretch is applied to the **whole image at once**: every pixel goes through the same formula. To see what it does, here are three example pixels, picked by their **value** (not their position):
 
 ```
 before:   0 ──────[32 ················ 208]────── 255
 after:    [0 ································ 255]
 
-pixel 120 → (120 − 32) / (208 − 32) · 255 = 88 / 176 · 255 = 127.5
+a pixel with value  32 → (32  − 32) / 176 · 255 =   0      darkest stays darkest
+a pixel with value 120 → (120 − 32) / 176 · 255 = 127.5    halfway stays halfway
+a pixel with value 208 → (208 − 32) / 176 · 255 = 255      brightest becomes 255
+                                (176 = 208 − 32)
 ```
+
+In the exam: stretch the whole image, then read off what they ask, e.g. `s[10, 20]` (one pixel) or `s.mean()`.
 
 
 ## 4. Colour rules (RGB / HSV)
 
-- "Red letters: R > 100 and G < 100 and B < 100" → `(rgb[...,0] > 100) & (rgb[...,1] < 100) & (rgb[...,2] < 100)`
-  - `rgb[...,0]` = red channel of every pixel. `&` = "and" for every pixel. The brackets are required
-- RGB is hard for "which colour is it?". HSV splits colour into hue (which colour) and value (brightness), so e.g. "all yellow pixels" is one rule on H
-- HSV: `hsv = color.rgb2hsv(rgb)`, then `hsv[...,0]` = H (which colour), `hsv[...,1]` = S (how strong), `hsv[...,2]` = V (brightness). All 0–1.
+📑 Slides: [week 3 p68–80](../../Lecture-Slides/week03a-pixelwise-colour.pdf#page=68) (RGB p68, colour thresholding p80)
+
+A colour pixel is 3 numbers: Red, Green, Blue (each 0–255). A colour rule thresholds each one, combined with "and".
+
+*"Find the red letters: R > 100, G < 100, B < 100"*
+
+```
+pixel     R    G    B     R>100  G<100  B<100
+red     200   30   20       ✓      ✓      ✓    →  # kept
+white   250  250  250       ✓      ✗      ✗    →  . dropped
+yellow  230  220   20       ✓      ✗      ✓    →  . dropped
+```
+
+```python
+R, G, B = rgb[..., 0], rgb[..., 1], rgb[..., 2]   # how much red / green / blue each pixel has (see 00 · Basics)
+red = (R > 100) & (G < 100) & (B < 100)        # & = "and"; brackets required
+```
+
+**HSV** = same colour as 3 other numbers (0–1): H = which colour (0 red · 0.17 yellow · 0.33 green · 0.67 blue), S = how strong, V = how bright.
+Handy when the rule is about one colour ("yellow" ≈ one rule on H). Code: `hsv = color.rgb2hsv(rgb)`, then threshold `hsv[..., 0]` etc. the same way.
 
 ## 5. Filters: replace each pixel by something computed from its neighbours
+
+📑 Slides: [week 4 p16–57](../../Lecture-Slides/week04-filtering-morphology.pdf#page=16) (median p16, mean p49) · edges/Prewitt [week 4 p79–81](../../Lecture-Slides/week04-filtering-morphology.pdf#page=79)
 
 | Filter | What it does | Code |
 |---|---|---|
@@ -109,6 +139,8 @@ edge strength:    0   0   0  high high  0    0
 
 
 ## 6. Morphology: clean up a black/white image
+
+📑 Slides: [week 4 p94–135](../../Lecture-Slides/week04-filtering-morphology.pdf#page=94) (dilation p94, erosion p103, opening/closing p127–135)
 
 Morphology = changing the shape of the white areas in a binary image.
 Think of a small shape, usually a disk, the **structuring element**. You slide it over every pixel and look at what is under it.
@@ -172,11 +204,11 @@ otsu(gray)               # 0.45     → answer "between 0.40 and 0.50" ✓
 | Topic | Slides | Exercise |
 |---|---|---|
 | Histogram stretch (formula p33) | [week 3](../../Lecture-Slides/week03a-pixelwise-colour.pdf#page=29) p29–37 | `lecture03` section 3 |
-| Thresholding, Otsu ("minimises combined variance", p61) | [week 3](../../Lecture-Slides/week03a-pixelwise-colour.pdf#page=61) p61 | `lecture03` section 5 |
-| Colour / HSV | week 3 | `lecture01` sections 6–8, `lecture03` section 5 |
+| Thresholding, Otsu ("minimises combined variance", p61) | [week 3](../../Lecture-Slides/week03a-pixelwise-colour.pdf#page=57) p57–61 | `lecture03` section 5 |
+| Colour / HSV | [week 3](../../Lecture-Slides/week03a-pixelwise-colour.pdf#page=68) p68–80 | `lecture01` sections 6–8, `lecture03` section 5 |
 | Mean / median / Gaussian filters | [week 4](../../Lecture-Slides/week04-filtering-morphology.pdf#page=17) p17–57 | `lecture04` sections 1–6 |
 | Edge filters (Prewitt) | [week 4](../../Lecture-Slides/week04-filtering-morphology.pdf#page=79) p79–81 | `lecture04` sections 7–8 |
-| Erosion, dilation, opening, closing | [week 4](../../Lecture-Slides/week04-filtering-morphology.pdf#page=103) p103–135 | `lecture04b` sections 1–5 |
+| Erosion, dilation, opening, closing | [week 4](../../Lecture-Slides/week04-filtering-morphology.pdf#page=94) p94–135 | `lecture04b` sections 1–5 |
 
 ## Traps
 
