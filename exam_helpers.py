@@ -61,7 +61,7 @@ def show(*imgs, titles=None, cmap="gray"):
     plt.show()
 
 
-# ---------------------------------------------------------------- 15. pixelwise / morphology
+# ---------------------------------------------------------------- 1. pixelwise / morphology
 
 def stretch(img, vmin=0.0, vmax=1.0):
     """Linear gray-scale stretch so the image min → vmin and max → vmax."""
@@ -93,7 +93,7 @@ def morph(bin_img, *steps):
     return out
 
 
-# ---------------------------------------------------------------- 4. BLOB analysis
+# ---------------------------------------------------------------- 3. BLOB analysis
 
 def blob_table(bin_img, rgb=None, intensity=None):
     """Label BLOBs and return (label_img, DataFrame) with area, perimeter, circularity, centroid (row, col).
@@ -141,7 +141,7 @@ def dice(a, b):
     return 2 * np.sum(a & b) / (a.sum() + b.sum())
 
 
-# ---------------------------------------------------------------- 5. pixel classifiers
+# ---------------------------------------------------------------- 4. pixel classifiers
 
 def class_stats(**classes):
     """class_stats(liver=vals1, kidney=vals2) → {name: (mean, std)} (np.std, ddof=0)."""
@@ -174,7 +174,7 @@ def param_classify(img, *class_values):
     return np.argmax(pdfs, axis=0)
 
 
-# ---------------------------------------------------------------- 8. LDA
+# ---------------------------------------------------------------- 9. LDA
 
 def lda_fit(X, y):
     """Course LDA (lecture06b/data/LDA.py). Returns W (k × (m+1)), first column is the constant."""
@@ -214,7 +214,7 @@ def lda_two_class(mu1, mu2, cov, x):
     return y, 2 if y > 0 else 1
 
 
-# ---------------------------------------------------------------- 1. PCA on a data table
+# ---------------------------------------------------------------- 5. PCA on a data table
 
 def pca_table(x, scale="std", ddof=0):
     """scale: "std" (divide by std), "minmax" (divide by max−min) or None. Covariance via np.cov, eig sorted.
@@ -241,7 +241,7 @@ def n_components_for(cum, fraction):
     return int(np.argmax(np.asarray(cum) >= fraction) + 1)
 
 
-# ---------------------------------------------------------------- 2. PCA on images
+# ---------------------------------------------------------------- 6. PCA on images
 
 def image_matrix(images):
     """List of image arrays or paths → (X: n × pixels float in original scale, image shape)."""
@@ -276,7 +276,7 @@ def furthest_pair(points):
     return int(i), int(j)
 
 
-# ---------------------------------------------------------------- 6. change detection
+# ---------------------------------------------------------------- 7. change detection
 
 def update_background(frames, alpha, bg=None):
     """bg = alpha * bg + (1 - alpha) * frame for each frame. Starts from frames[0] if bg is None."""
@@ -288,7 +288,7 @@ def update_background(frames, alpha, bg=None):
     return bg
 
 
-# ---------------------------------------------------------------- 10/11. landmarks and 2D transforms
+# ---------------------------------------------------------------- 11/12. landmarks and 2D transforms
 
 def landmark_ssd(a, b):
     return np.sum((np.asarray(a, float) - np.asarray(b, float)) ** 2)
@@ -350,7 +350,7 @@ def sample_bilinear(img, pts_xy):
     return ndimage.map_coordinates(img.astype(float), [pts[:, 1], pts[:, 0]], order=1)
 
 
-# ---------------------------------------------------------------- 13. metrics
+# ---------------------------------------------------------------- 14. metrics
 
 def metrics(TP=None, FP=None, FN=None, TN=None):
     out = {}
@@ -366,10 +366,11 @@ def metrics(TP=None, FP=None, FN=None, TN=None):
     return out
 
 
-# ---------------------------------------------------------------- 9. NCC
+# ---------------------------------------------------------------- 10. NCC
 
 def ncc(a, b, mask=None, subtract_mean=True, degrees=False):
-    """Normalised correlation. subtract_mean=False gives the plain cosine Σab / √(Σa²Σb²) (Elastix eq. as printed).
+    """Normalised correlation. subtract_mean=False: plain cosine Σab / √(Σa²Σb²) (course slides).
+    subtract_mean=True: Elastix eq. 2.6.
     degrees=True returns arccos(ncc) in degrees."""
     a, b = np.asarray(a, float), np.asarray(b, float)
     if mask is not None:
@@ -381,7 +382,7 @@ def ncc(a, b, mask=None, subtract_mean=True, degrees=False):
     return np.degrees(np.arccos(np.clip(value, -1, 1))) if degrees else value
 
 
-# ---------------------------------------------------------------- 7. gradient descent
+# ---------------------------------------------------------------- 8. gradient descent
 
 def numeric_grad(f, h=1e-6):
     """Gradient function from a cost function (central differences), if deriving by hand is risky."""
@@ -473,7 +474,7 @@ def system_fps(width, height, bytes_per_pixel=3, bandwidth_MBps=None, proc_ms=No
     return min(fps.values())
 
 
-# ---------------------------------------------------------------- 12. 3D (SimpleITK)
+# ---------------------------------------------------------------- 13. 3D (SimpleITK)
 
 def rotation_matrix(pitch, roll, yaw, deg=True):
     """4×4 homogeneous rotation as in lecture09: pitch about x, roll about y, yaw about z (R = Rx @ Ry @ Rz)."""
