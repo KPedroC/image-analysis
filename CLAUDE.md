@@ -49,7 +49,8 @@ No build system or linter. Tests: `pytest` from the repo root
 - `Notes/` — `exam-overview.md` (topic sections 1–17), `exam-index.md` (past questions by exam
   and type), `guides/NN-topic.md` (beginner guide per topic, same numbers; see its README).
 - `Lecture-Slides/` — course slides as `weekNN[a|b]-topic.pdf`.
-- When changing a helper, keep the template, notes, and solution script in sync and rerun the
+- When changing a helper, keep the template, notes, solution script and the import list in the
+  `my-solution.ipynb` starters in sync, and rerun the
   smoke test (`pytest` runs it too).
 
 ## Commits
