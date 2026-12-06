@@ -40,13 +40,14 @@ No build system or linter. Tests: `pytest` from the repo root
   `Notes/exam-overview.md`. Images are `img[row, col]`; points are `(x, y) = (col, row)`.
 - `exam_template.ipynb` — one `## N. Topic` markdown + code cell per question type (own numbering,
   not the overview's), each with a `# --- parameters` block on top. Imports `exam_helpers` and
-  reads `Exams/data/...`, so run from the repo root.
-- `Exams/` — past exam PDFs (`YYYY-1-spring`/`YYYY-2-fall`), practice data in `Exams/data/`
-  (2024-1-spring, 2025-2-fall), worked solutions in `Exams/solutions/`.
-  `python Exams/solutions/2025-2-fall.py <data_dir>` checks the helpers against the official key
+  reads `Exams/<exam>/data/...`, so run from the repo root.
+- `Exams/YYYY-1-spring|YYYY-2-fall/` — one folder per past exam: the PDF (same name, with answers), and where
+  available `data/`, `course-solution.py` (the course's script, run from that folder) and
+  `my-solution.ipynb` (own work: starter that runs from its folder, `D = "data/"`). Data so far: 2023-2-fall, 2024-1-spring, 2025-2-fall.
+  `python Exams/2025-2-fall/smoke-test.py` checks the helpers against the official key
   (smoke test).
 - `Notes/` — `exam-overview.md` (topic sections 1–17), `exam-index.md` (past questions by exam
-  and type), `themes/NN-topic.md` (beginner guide per topic, same numbers; see its README).
+  and type), `guides/NN-topic.md` (beginner guide per topic, same numbers; see its README).
 - `Lecture-Slides/` — course slides as `weekNN[a|b]-topic.pdf`.
 - When changing a helper, keep the template, notes, and solution script in sync and rerun the
   smoke test (`pytest` runs it too).
