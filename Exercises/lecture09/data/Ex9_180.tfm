@@ -1,0 +1,7 @@
+#Insight Transform File V1.0
+#Transform 0
+Transform: CompositeTransform_double_3_3
+#Transform 1
+Transform: Euler3DTransform_double_3_3
+Parameters: 32.46321459526445 0.00005658719989509139 0.000008826075685748862 -0.0008885301542249533 0.0038673010511266087 -0.0011425846439938004
+FixedParameters: -33.5 -63.5 40.5 0
