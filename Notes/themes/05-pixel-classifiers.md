@@ -1,0 +1,80 @@
+# 05 · Pixel classifiers (minimum distance and parametric)
+
+**In one sentence:** use example pixels from each class to find the gray value that best separates the classes.
+
+## The idea
+
+- You get example pixels of each class (e.g. "black stripes" and "white stripes"), usually via mask images.
+- Each class has a typical value (its **mean**) and a spread (its **standard deviation**).
+- You want a threshold: below it → class A, above it → class B.
+- Two ways to pick it:
+
+| Method | How the threshold is found | When to use |
+|---|---|---|
+| **minimum distance** | halfway between the two means | "minimum distance classifier" |
+| **parametric** | where the two bell curves (Gaussians) cross | "parametric classifier", "Gaussian" |
+
+```
+   class A            class B
+     /\                 /\
+    /  \       |       /  \        minimum distance: | halfway between the peaks
+   /    \      |      /    \       parametric: where the curves cross
+ ---------------------------
+```
+
+If one class is much wider (bigger std), the parametric threshold moves toward the narrower class.
+
+## Words you need
+
+| Word | Meaning |
+|---|---|
+| mean (μ) | average value of the class pixels |
+| std (σ) | standard deviation: how spread out the values are |
+| Gaussian / normal distribution | the bell curve defined by μ and σ |
+| class range | the values belonging to a class: from one threshold to the next, e.g. black = [0, 124]. Slides write `[0, 60], ]60, 100], ]100, 255]`: `]` means the end value is not included |
+
+## How the exam asks it
+
+- "What is the threshold / class limit between A and B?"
+- "What is the class range for class X?"
+- "What are the mean and std of class X?"
+- "How many pixels inside the mask are classified as X?"
+- 🖼 "Which image shows the classification?"
+
+## How to solve it
+
+Template: **5. Pixel classifiers**. Put each class's training values in `classes = {...}`. It prints the means, stds, both thresholds and pixel counts.
+
+```python
+v1 = img[load_mask("classA.png")].astype(float)
+v2 = img[load_mask("classB.png")].astype(float)
+class_stats(A=v1, B=v2)
+min_dist_thresholds(v1, v2)      # halfway between means
+gauss_thresholds(v1, v2)         # where the Gaussians cross
+```
+
+## Worked example (2024-1 zebra)
+
+> "Train a parametric classifier on the white and black stripe masks. What is the class range for black? What are mean and std of white?"
+
+```python
+img = load_gray("Zebra.png")              # gray stored as RGB → raw 0–255 kept
+black = img[load_mask("Zebra_blackStripes.png")]
+white = img[load_mask("Zebra_whiteStripes.png")]
+class_stats(black=black, white=white)     # black 33.4 ± 36.7, white 186.6 ± 23.6 → "[180,190] and [20,30]" ✓
+gauss_thresholds(black, white)            # 124 → black class range [0, 124] ✓
+min_dist_thresholds(black, white)         # 110 (what a minimum-distance question would want)
+```
+
+## From the course
+
+- Slides: [week 7](../../Lecture-Slides/week07-pixel-classification.pdf#page=14): minimum distance p14–16, parametric p28–43, class-range quiz p39
+- Exercise: `exercise/lecture06/lect-6.ipynb`: section 2 (minimum distance), section 3 (parametric, finding where the Gaussians cross)
+
+## Traps
+
+- Three classes → two thresholds. The middle class range is between them
+- Use the original gray values, not a 0–1 conversion, if the question's numbers are 0–255
+- Training values can come as masks, as values in a label image (`roi == 90`), or as text files (`np.loadtxt`)
+
+Practice: [exam-index](../exam-index.md), row "Pixel classifiers".
