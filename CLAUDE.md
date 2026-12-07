@@ -44,7 +44,9 @@ No build system or linter. Tests: `pytest` from the repo root
   reads `Exams/<exam>/data/...`, so run from the repo root.
 - `Exams/YYYY-1-spring|YYYY-2-fall/` — one folder per past exam: the PDF (same name, with answers), and where
   available `data/`, `course-solution.py` (the course's script, run from that folder) and
-  `my-solution.ipynb` (own work: starter that runs from its folder, `D = "data/"`). Data so far: 2023-2-fall, 2024-1-spring, 2025-2-fall.
+  `my-solution.ipynb` (own work: starter that runs from its folder, `D = "data/"`). All ten exams have `data/` and the course
+  script: `course-solution.m` (Matlab) for 2021-1, 2021-2 and 2022-1, `course-solution.py` for the rest; Matlab helpers
+  and `LDA.py` sit next to the script. In 2021-2, 2022-1 and 2024-2 the course script's paths were changed to point at `data/`.
   `python Exams/2025-2-fall/smoke-test.py` checks the helpers against the official key
   (smoke test).
 - `Notes/` — `exam-overview.md` (topic sections 1–17), `exam-index.md` (past questions by exam
