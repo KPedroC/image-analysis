@@ -60,7 +60,8 @@ for r, c in cand[["row", "col"]].values.astype(int):
     crop = mm[r - 50:r + 50, c - 50:c + 50]
     if crop.shape[:2] == (100, 100):
         crops.append(crop)
-X, shape = image_matrix(crops)
+X = np.array([c.astype(float).ravel() for c in crops])   # one flattened crop per row
+shape = crops[0].shape
 show(X.mean(axis=0).reshape(shape).astype(np.uint8), titles=["average candy crop (key: brown)"])
 i, j = furthest_pair(X)
 show(crops[i], crops[j], titles=["largest SSD pair", "(key: yellow and dark brown)"])
@@ -69,8 +70,8 @@ show(crops[i], crops[j], titles=["largest SSD pair", "(key: yellow and dark brow
 tiger = load_gray(f"{D}/tiger/Tiger.png")
 roi = io.imread(f"{D}/tiger/ROI_Tiger.png")
 c1, c2 = tiger[roi == 90].astype(float), tiger[roi == 165].astype(float)
-class_stats(stripes=c1, other=c2)
-show(param_classify(tiger, c1, c2) == 0, titles=["parametric: class 1 (stripes) white"])
+print(f"stripes: mean={c1.mean():.2f} std={c1.std():.2f} | other: mean={c2.mean():.2f} std={c2.std():.2f}")
+show(norm.pdf(tiger, c1.mean(), c1.std()) > norm.pdf(tiger, c2.mean(), c2.std()), titles=["parametric: class 1 (stripes) white"])
 X_lda = np.r_[c1, c2][:, None]
 y_lda = np.r_[np.zeros(len(c1)), np.ones(len(c2))]
 W = lda_fit(X_lda, y_lda)

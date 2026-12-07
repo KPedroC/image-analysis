@@ -72,7 +72,7 @@ Perfect overlap → 1. No overlap → 0.
 
 Template: `exam_template.ipynb` → **3. CT / DICOM segmentation**. Fill in:
 1. the `.dcm` file and the GT mask
-2. limits: either fixed numbers from the text (`lo, hi = 100, 250`) or from an ROI (`roi = load_mask(...)`, `k_std = 1`)
+2. limits: either fixed numbers from the text (`lo, hi = 100, 250`) or from an ROI (`roi = io.imread(...) > 0`, `k_std = 1`)
 3. morphology steps in the order given
 4. area / perimeter limits for the BLOB filter (area = pixel count, perimeter = outline length, see 03)
 
@@ -84,7 +84,7 @@ The cell prints everything: limits, BLOB count, min/max area, HU stats, DICE.
 
 ```python
 img = pydicom.dcmread("1-353.dcm").pixel_array.astype(float)
-gt = load_mask("vertebra_gt.png")
+gt = io.imread("vertebra_gt.png") > 0
 seg = closing(img > 200, footprint=disk(3))         # threshold, then closing with disk(3)
 lab, df = blob_table(seg)                         # number the BLOBs + table of their areas: 30 BLOBs, areas 1 … 1467
 seg, kept = keep_blobs(lab, df, area=(500, None)) # keep area > 500 (None = no upper limit): 1 BLOB left

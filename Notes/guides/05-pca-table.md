@@ -92,7 +92,7 @@ PC4  ████                   7.4 %
 | "Value at row 0 after scaling" | `p["data"][0, col]` |
 | "Covariance at (0, 0)" / "max abs value" / "average" | `p["cov"][0, 0]`, `np.abs(p["cov"]).max()`, `p["cov"].mean()` |
 | "% explained by the first k" | `p["cum"][k - 1] * 100` |
-| "How many components for 97%" | `n_components_for(p["cum"], 0.97)` |
+| "How many components for 97%" | `np.argmax(p["cum"] >= 0.97) + 1` (first k that reaches 97%) |
 | "Coordinates of the first sample in PCA space" | `p["proj"][0]` |
 | "Max / min / range on PC1" | `p["proj"][:, 0].max()` … |
 | "Average PC1 value of group A" | `p["proj"][groups == A, 0].mean()` (`groups` = the label column, e.g. producer) |

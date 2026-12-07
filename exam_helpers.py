@@ -7,11 +7,14 @@ A helper exists only where it saves several steps or hides a trap (sorting, x/y 
 coordinates). If one library call or numpy line does the job, use that call directly: the imports
 below make the common ones available through `from exam_helpers import *`, e.g.
     pydicom.dcmread(p).pixel_array.astype(float)              # CT slice in HU
+    io.imread(p) > 0                                          # ROI / mask file as True/False
     rescale_intensity(img.astype(float), out_range=(lo, hi))  # linear histogram stretch
     threshold_otsu(gray)                                      # Otsu threshold
     (img > lo) & (img < hi)                                   # threshold with two limits
     closing(binary, footprint=disk(3))                        # morphology: erosion / dilation / opening / closing
     2 * (a & b).sum() / (a.sum() + b.sum())                   # DICE
+    np.sum((a - b) ** 2)                                      # SSD (images or landmarks)
+    PCA(n_components=5).fit(X)                                # PCA on images (sklearn)
 """
 import numpy as np
 import pandas as pd
@@ -25,6 +28,7 @@ from skimage.exposure import rescale_intensity
 from skimage.filters import threshold_otsu, prewitt, prewitt_h, prewitt_v, sobel, gaussian, median
 from skimage.morphology import disk, ball, footprint_rectangle, erosion, dilation, opening, closing
 from skimage.transform import SimilarityTransform, EuclideanTransform, AffineTransform, warp
+from sklearn.decomposition import PCA
 
 
 # ---------------------------------------------------------------- loading / looking
@@ -47,19 +51,6 @@ def load_gray(path):
             return rgb[..., 0]
         return color.rgb2gray(rgb)
     return img
-
-
-def load_mask(path):
-    """Load a mask / ROI image as True/False.
-
-    Args:
-        path: image file (black = background, anything non-zero = inside)
-
-    Returns:
-        2D bool array.
-    """
-    img = io.imread(path)
-    return (img.max(axis=-1) if img.ndim == 3 else img) > 0
 
 
 def quick_look(img, title=""):
@@ -155,34 +146,6 @@ def keep_blobs(label_img, df, area=None, perimeter=None, circularity=None):
 
 # ---------------------------------------------------------------- 4. pixel classifiers
 
-def class_stats(**classes):
-    """Mean and std of each class (np.std, ddof=0).
-
-    Args:
-        **classes: name=values, e.g. class_stats(liver=ct[liver_roi], kidney=ct[kidney_roi])
-
-    Returns:
-        {name: (mean, std)}; also prints them.
-    """
-    out = {name: (np.mean(v), np.std(v)) for name, v in classes.items()}
-    for name, (m, s) in out.items():
-        print(f"{name}: mean={m:.3f} std={s:.3f} n={len(classes[name])}")
-    return out
-
-
-def min_dist_thresholds(*class_values):
-    """Minimum distance classifier: thresholds halfway between neighbouring class means.
-
-    Args:
-        *class_values: the pixel values of each class, in any order
-
-    Returns:
-        thresholds (sorted), one fewer than the number of classes.
-    """
-    means = np.sort([np.mean(v) for v in class_values])
-    return (means[:-1] + means[1:]) / 2
-
-
 def gauss_thresholds(*class_values, step=0.01):
     """Parametric (Gaussian) classifier: where the most likely class changes.
 
@@ -200,20 +163,6 @@ def gauss_thresholds(*class_values, step=0.01):
         flip = np.where(np.diff(norm.pdf(r, m1, s1) > norm.pdf(r, m2, s2)))[0]
         out.append(r[flip[0]] if len(flip) else np.nan)
     return np.array(out)
-
-
-def param_classify(img, *class_values):
-    """Give every pixel the class with the highest Gaussian probability.
-
-    Args:
-        img: gray image
-        *class_values: the training values of each class
-
-    Returns:
-        label image, 0 = first class given, 1 = second, …
-    """
-    pdfs = [norm.pdf(img, np.mean(v), np.std(v)) for v in class_values]
-    return np.argmax(pdfs, axis=0)
 
 
 # ---------------------------------------------------------------- 9. LDA
@@ -317,72 +266,7 @@ def pca_table(x, scale="std", ddof=0):
     return res
 
 
-def n_components_for(cum, fraction):
-    """How many PCs are needed to explain at least `fraction` of the variance.
-
-    Args:
-        cum: cumulative explained variance (pca_table(...)["cum"])
-        fraction: e.g. 0.97 for 97 %
-    """
-    return int(np.argmax(np.asarray(cum) >= fraction) + 1)
-
-
 # ---------------------------------------------------------------- 6. PCA on images
-
-def image_matrix(images):
-    """Stack images into one data matrix for PCA (one image per row).
-
-    Args:
-        images: list of file paths or image arrays, all the same size
-
-    Returns:
-        (X, shape); X is n × (number of pixels), float in the original scale; shape = one image's shape.
-    """
-    arrs = [io.imread(i) if isinstance(i, str) else i for i in images]
-    return np.array([a.astype(float).ravel() for a in arrs]), arrs[0].shape
-
-
-def image_pca(X, n_components):
-    """PCA on images with sklearn.
-
-    Args:
-        X: from image_matrix
-        n_components: how many PCs to keep
-
-    Returns:
-        (pca, mean, proj)
-            pca: fitted sklearn PCA (pca.components_[0] = PC1, reshape to the image shape to view it)
-            mean: the average image as a flat row
-            proj: each image's coordinates in PCA space (rows = images, column 0 = PC1)
-    """
-    from sklearn.decomposition import PCA
-    pca = PCA(n_components=n_components).fit(X)
-    print("explained %:", np.round(pca.explained_variance_ratio_ * 100, 2))
-    return pca, X.mean(axis=0), pca.transform(X)
-
-
-def ssd(a, b):
-    """Sum of squared differences between two images or vectors. 0 = identical.
-
-    Args:
-        a, b: arrays of the same size
-    """
-    return np.sum((np.asarray(a, float) - np.asarray(b, float)) ** 2)
-
-
-def nearest(points, query, components=None):
-    """Index of the row in `points` closest to `query` (Euclidean distance).
-
-    Args:
-        points: one row per item, e.g. proj from image_pca
-        query: one item, e.g. a new image's projection
-        components: optional list of columns to compare on, e.g. [0] = only PC1
-    """
-    points, query = np.atleast_2d(points), np.ravel(query)
-    if components is not None:
-        points, query = points[:, components], query[components]
-    return int(np.argmin(np.linalg.norm(points - query, axis=1)))
-
 
 def furthest_pair(points):
     """Indices (i, j) of the two rows furthest apart (Euclidean distance).
@@ -419,27 +303,6 @@ def update_background(frames, alpha, bg=None):
 
 # ---------------------------------------------------------------- 11/12. landmarks and 2D transforms
 
-def landmark_ssd(a, b):
-    """Landmark alignment error F = sum of squared distances between matching points.
-
-    Args:
-        a, b: (x, y) points, same order in both (point i matches point i)
-    """
-    return np.sum((np.asarray(a, float) - np.asarray(b, float)) ** 2)
-
-
-def optimal_translation(src, dst):
-    """Translation that best moves src onto dst: mean(dst) − mean(src).
-
-    Args:
-        src, dst: (x, y) points, same order in both
-
-    Returns:
-        (tx, ty)
-    """
-    return np.mean(dst, axis=0) - np.mean(src, axis=0)
-
-
 def fit_transform(src, dst, kind="similarity"):
     """Fit a transform that moves the src points onto the dst points.
 
@@ -455,21 +318,11 @@ def fit_transform(src, dst, kind="similarity"):
     tform = cls.from_estimate(src, dst) if hasattr(cls, "from_estimate") else cls()
     if not hasattr(cls, "from_estimate"):
         tform.estimate(src, dst)
-    print(f"F before={landmark_ssd(src, dst):.2f} after={landmark_ssd(tform(src), dst):.2f}")
+    print(f"F before={np.sum((src - dst) ** 2):.2f} after={np.sum((tform(src) - dst) ** 2):.2f}")
     if kind != "affine":
         print(f"rotation={np.degrees(tform.rotation):.3f} deg translation={tform.translation}"
               + (f" scale={tform.scale:.4f}" if kind == "similarity" else ""))
     return tform
-
-
-def warp_ubyte(img, tform):
-    """Warp an image with a fitted transform, as the exams do, and convert to uint8 0–255.
-
-    Args:
-        img: the moving image
-        tform: from fit_transform (src = moving, dst = fixed)
-    """
-    return img_as_ubyte(warp(img, tform.inverse))
 
 
 def landmarks_from_label_image(label_img):
@@ -703,47 +556,7 @@ def dp_path(acc, zero_border_cols=False):
     return path[::-1]
 
 
-def hough_rho(x, y, theta_deg):
-    """Hough line distance ρ = x·cos θ + y·sin θ.
-
-    Args:
-        x, y: point (x = col, y = row)
-        theta_deg: angle θ in degrees
-    """
-    t = np.radians(theta_deg)
-    return x * np.cos(t) + y * np.sin(t)
-
-
 # ---------------------------------------------------------------- 16. frame rate
-
-def system_fps(width, height, bytes_per_pixel=3, megabytes_per_second=None, processing_ms=None, camera_fps=None):
-    """Frame rate of a camera + computer system = the slower of transfer and processing.
-
-    Args:
-        width, height: image size in pixels (order doesn't matter)
-        bytes_per_pixel: 3 for RGB (1 byte per channel), 1 for gray
-        megabytes_per_second: connection speed in megabytes per second (1 MB = 10⁶ bytes)
-        processing_ms: time to analyse one image, in milliseconds
-        camera_fps: instead of bandwidth: the camera's fps (then also prints the needed bandwidth)
-
-    Returns:
-        system fps; also prints both fps values.
-
-    Example:
-        system_fps(2400, 1200, bytes_per_pixel=3, megabytes_per_second=35, processing_ms=130)   # use keywords
-    """
-    frame_bytes = width * height * bytes_per_pixel
-    fps = {}
-    if megabytes_per_second is not None:
-        fps["transfer"] = megabytes_per_second * 1e6 / frame_bytes
-    if camera_fps is not None:
-        fps["transfer"] = camera_fps
-        print(f"bandwidth = {camera_fps * frame_bytes / 1e6:.2f} MB/s")
-    if processing_ms is not None:
-        fps["processing"] = 1000 / processing_ms
-    print(fps, "→ system fps =", min(fps.values()))
-    return min(fps.values())
-
 
 # ---------------------------------------------------------------- 13. 3D (SimpleITK)
 

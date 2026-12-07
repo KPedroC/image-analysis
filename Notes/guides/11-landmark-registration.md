@@ -64,10 +64,10 @@ Each row can do everything the rows above it can. More freedom → F after is th
 Template: **8. Landmark registration**.
 
 ```python
-landmark_ssd(src, dst)                        # F before
-optimal_translation(src, dst)                 # best shift only
-tform = fit_transform(src, dst, "similarity") # prints F after, scale, rotation, translation
-warped = warp_ubyte(img, tform)               # uses tform.inverse, like the exam
+np.sum((src - dst) ** 2)                      # F before
+dst.mean(axis=0) - src.mean(axis=0)           # optimal translation: best shift only
+tform = fit_transform(src, dst, "similarity") # helper: prints F after, scale, rotation, translation
+warped = img_as_ubyte(warp(img, tform.inverse))   # note the inverse, like the exam
 warped[row, col]
 ```
 
@@ -90,7 +90,7 @@ tform = fit_transform(src, dst, "euclidean")   # F after = 21 120 ✓
 ## Traps
 
 - Points are (x, y) = (col, row). Pixel lookups are `img[row, col]`
-- The exam says to warp with `tform.inverse`: `warp_ubyte` does that. (Warping fills each output pixel by looking up where it came from, so it needs the backwards transform)
+- The exam says to warp with `tform.inverse`: `warp(img, tform.inverse)`. (Warping fills each output pixel by looking up where it came from, so it needs the backwards transform)
 - `tform.rotation` is in radians (π radians = 180°). `fit_transform` prints degrees
 - Source → destination direction matters: swap them and you get the inverse transform
 

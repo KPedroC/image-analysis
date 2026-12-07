@@ -70,11 +70,15 @@ PC2
 Template: **2. PCA on images**. Give it the list of files and (optionally) the new photo. It prints all the usual answers with file names.
 
 ```python
-X, shape = image_matrix(files)               # rows = photos, values 0–255; shape = original image size
-pca, mean_img, proj = image_pca(X, n_components=5)   # proj = PCA coordinates, one row per photo
+imgs = [io.imread(f) for f in files]
+X = np.array([im.astype(float).ravel() for im in imgs])   # one flattened photo per row, values 0–255
+mean_img = X.mean(axis=0)                    # average image (reshape with imgs[0].shape to look at it)
+pca = PCA(n_components=5).fit(X)
+pca.explained_variance_ratio_                # share of variation per PC
+proj = pca.transform(X)                      # PCA coordinates, one row per photo
 q = pca.transform(io.imread(new).astype(float).ravel()[None])[0]   # project the new photo ([None] = make it a 1-row table)
-files[nearest(proj, q)]                      # closest photo
-files[nearest(proj, q, [1])]                 # closest using only PC2
+files[np.argmin(np.linalg.norm(proj - q, axis=1))]          # closest photo
+files[np.argmin(np.abs(proj[:, 1] - q[1]))]                 # closest using only PC2
 ```
 
 ## Worked example (2024-1 flowers)
@@ -82,8 +86,8 @@ files[nearest(proj, q, [1])]                 # closest using only PC2
 > "Compute 5 PCs of 15 flower photos. How much does PC1 explain? Which two flowers are furthest apart on PC1?"
 
 ```python
-X, shape = image_matrix(sorted(glob.glob("flowers/flower*.jpg")))
-pca, mean_img, proj = image_pca(X, 5)       # PC1: 48.8 %
+X = np.array([io.imread(f).astype(float).ravel() for f in sorted(glob.glob("flowers/flower*.jpg"))])
+pca = PCA(n_components=5).fit(X); proj = pca.transform(X)   # PC1: 48.8 %
 # PC1 min/max → flower12 and flower10 ✓
 ```
 

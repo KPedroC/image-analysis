@@ -73,11 +73,12 @@ black class range = [0, 124]      white class range = ]124, 255]
 Template: **5. Pixel classifiers**. Put each class's training values in `classes = {...}`. It prints the means, stds, both thresholds and pixel counts.
 
 ```python
-v1 = img[load_mask("classA.png")].astype(float)   # training values of class A
-v2 = img[load_mask("classB.png")].astype(float)
-class_stats(A=v1, B=v2)          # mean and std of each class
-min_dist_thresholds(v1, v2)      # halfway between means
-gauss_thresholds(v1, v2)         # where the Gaussians cross
+v1 = img[io.imread("classA.png") > 0].astype(float)   # training values of class A
+v2 = img[io.imread("classB.png") > 0].astype(float)
+m1, s1 = v1.mean(), v1.std()     # mean and std of each class
+m2, s2 = v2.mean(), v2.std()
+(m1 + m2) / 2                    # minimum distance: halfway between the means
+gauss_thresholds(v1, v2)         # parametric: where the Gaussians cross (helper)
 ```
 
 ## Worked example (2024-1 zebra)
@@ -86,11 +87,11 @@ gauss_thresholds(v1, v2)         # where the Gaussians cross
 
 ```python
 img = load_gray("Zebra.png")              # gray stored as RGB → raw 0–255 kept
-black = img[load_mask("Zebra_blackStripes.png")]
-white = img[load_mask("Zebra_whiteStripes.png")]
-class_stats(black=black, white=white)     # (mean ± std) black 33.4 ± 36.7, white 186.6 ± 23.6 → "[180,190] and [20,30]" ✓
+black = img[io.imread("Zebra_blackStripes.png") > 0]
+white = img[io.imread("Zebra_whiteStripes.png") > 0]
+black.mean(), black.std(), white.mean(), white.std()     # (mean ± std) black 33.4 ± 36.7, white 186.6 ± 23.6 → "[180,190] and [20,30]" ✓
 gauss_thresholds(black, white)            # 124 → black class range [0, 124] ✓
-min_dist_thresholds(black, white)         # 110 (what a minimum-distance question would want)
+(black.mean() + white.mean()) / 2         # 110 (what a minimum-distance question would want)
 ```
 
 ## From the course

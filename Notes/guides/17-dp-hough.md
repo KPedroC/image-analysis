@@ -83,7 +83,7 @@ Every dot "votes" for all lines through it. The line with the most votes is the 
 
 ### Example (2022-2)
 
-At θ = 151°: point (3, 6) → ρ = 3·cos151° + 6·sin151° = −2.62 + 2.91 = 0.29. Code: `hough_rho(3, 6, 151)`.
+At θ = 151°: point (3, 6) → ρ = 3·cos151° + 6·sin151° = −2.62 + 2.91 = 0.29. Code: `t = np.radians(151); 3 * np.cos(t) + 6 * np.sin(t)`.
 
 ## From the course
 
@@ -94,5 +94,5 @@ At θ = 151°: point (3, 6) → ρ = 3·cos151° + 6·sin151° = −2.62 + 2.91 
 
 - DP: the first row is just the cost (nothing above it)
 - DP: at the image edges only 2 pixels above exist (unless the question zeros the border columns)
-- Hough: θ in degrees in the question, radians in numpy (`hough_rho` converts)
+- Hough: θ in degrees in the question, radians in numpy (`np.radians(θ)` converts)
 - Hough: points are (x, y) = (col, row), not (row, col)

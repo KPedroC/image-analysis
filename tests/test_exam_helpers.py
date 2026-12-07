@@ -65,9 +65,7 @@ def test_blob_table_and_keep_blobs():
 
 def test_thresholds_symmetric_classes():
     a, b = [0, 2], [10, 12]  # means 1 and 11, equal std
-    assert min_dist_thresholds(a, b) == approx([6])
     assert gauss_thresholds(a, b) == approx([6], abs=0.02)
-    assert param_classify(np.array([5.0, 7.0]), a, b).tolist() == [0, 1]
 
 
 # ---------------------------------------------------------------- LDA
@@ -95,15 +93,8 @@ def test_pca_points_on_a_line():
     assert abs(p["vecs"][:, 0]) == approx(np.array([1, 2]) / np.sqrt(5))
 
 
-def test_n_components_for():
-    assert n_components_for([0.5, 0.9, 1.0], 0.9) == 2
-    assert n_components_for([0.5, 0.9, 1.0], 0.91) == 3
-
-
-def test_nearest_and_furthest_pair():
+def test_furthest_pair():
     pts = np.array([[0, 0], [1, 3], [10, 0]])
-    assert nearest(pts, [9, 0]) == 2
-    assert nearest(pts, [9, 4], components=[1]) == 1
     assert furthest_pair(pts) == (0, 2)
 
 
@@ -124,10 +115,6 @@ def test_fit_transform_recovers_similarity():
     assert tform.scale == approx(2)
     assert tform.rotation == approx(np.pi / 2)
     assert tform.translation == approx([3, 4])
-
-
-def test_optimal_translation():
-    assert optimal_translation([[0, 0], [2, 2]], [[1, 3], [3, 5]]) == approx([1, 3])
 
 
 def test_landmarks_from_label_image_are_xy():
@@ -200,17 +187,7 @@ def test_dp_zero_border_cols_never_uses_borders():
     assert dp_path(acc, zero_border_cols=True) == [2, 1, 2]
 
 
-def test_hough_rho():
-    assert hough_rho(3, 7, 0) == approx(3)
-    assert hough_rho(3, 7, 90) == approx(7)
-
-
 # ---------------------------------------------------------------- frame rate / 3D
-
-def test_system_fps_takes_slowest():
-    assert system_fps(1000, 1000, bytes_per_pixel=1, megabytes_per_second=30, processing_ms=50) == approx(20)
-    assert system_fps(1000, 1000, bytes_per_pixel=1, megabytes_per_second=10, processing_ms=50) == approx(10)
-
 
 def test_rotation_matrix_pitch_rotates_y_to_z():
     R = rotation_matrix(90, 0, 0)

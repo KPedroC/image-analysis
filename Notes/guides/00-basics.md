@@ -127,6 +127,7 @@ binary.sum()                     # how many True (foreground) pixels (True count
 |---|---|
 | load a photo | `io.imread(p)` (add `[..., :3]` if it has a 4th transparency channel) |
 | load a CT slice | `pydicom.dcmread(p).pixel_array.astype(float)` (Hounsfield units) |
+| load an ROI / mask file | `io.imread(p) > 0` (label images with several values: `io.imread(p) == 90`) |
 | linear stretch | `rescale_intensity(img.astype(float), out_range=(a, b))` |
 | Otsu | `threshold_otsu(img)` |
 | threshold between two values | `(img > a) & (img < b)` |
@@ -136,10 +137,9 @@ binary.sum()                     # how many True (foreground) pixels (True count
 | Helper (no prefix, from `exam_helpers.py`) | What it saves you |
 |---|---|
 | `load_gray(p)` | handles gray images saved as 3 equal channels |
-| `load_mask(p)` | ROI/mask files in any format → True/False |
 | `blob_table(b)` | `measure.label` + `regionprops` + a table of area, perimeter, circularity… |
 | `pca_table(x)` | centre, scale, covariance, eigenvectors **sorted**, projections |
-| `warp_ubyte(img, t)` | `img_as_ubyte(transform.warp(img, t.inverse))`: the inverse is easy to forget |
+| `lda_fit`, `gauss_thresholds`, `ncc`, `dp_accumulator`, … | maths or loops that are easy to get wrong; see each guide |
 
 Open `exam_helpers.py` (or `help(name)`) to see exactly what a helper does.
 
