@@ -220,8 +220,8 @@ def test_hough_rho():
 # ---------------------------------------------------------------- frame rate / 3D
 
 def test_system_fps_takes_slowest():
-    assert system_fps(1000, 1000, bytes_per_pixel=1, bandwidth_MBps=30, proc_ms=50) == approx(20)
-    assert system_fps(1000, 1000, bytes_per_pixel=1, bandwidth_MBps=10, proc_ms=50) == approx(10)
+    assert system_fps(1000, 1000, bytes_per_pixel=1, megabytes_per_second=30, processing_ms=50) == approx(20)
+    assert system_fps(1000, 1000, bytes_per_pixel=1, megabytes_per_second=10, processing_ms=50) == approx(10)
 
 
 def test_rotation_matrix_pitch_rotates_y_to_z():

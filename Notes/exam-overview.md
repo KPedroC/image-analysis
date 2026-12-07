@@ -110,7 +110,7 @@ Building blocks used inside most scenarios:
 
 ```python
 gray = rgb2gray(rgb)                                    # float [0, 1]
-s = (gray - gray.min()) / (gray.max() - gray.min()) * (vmax - vmin) + vmin   # linear stretch
+s = (gray - gray.min()) / (gray.max() - gray.min()) * (new_max - new_min) + new_min   # linear stretch
 t = threshold_otsu(gray)
 hsv = rgb2hsv(rgb); h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
 red = (rgb[..., 0] > 100) & (rgb[..., 1] < 100) & (rgb[..., 2] < 100)       # on uint8

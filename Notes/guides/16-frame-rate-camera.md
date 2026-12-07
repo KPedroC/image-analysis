@@ -50,7 +50,7 @@ system fps         = the smaller of the two
 
 Reverse question (2023-1): camera sends 6.25 images/s of 1600 × 800 RGB → bandwidth = images per second × bytes per image = 6.25 · 1600 · 800 · 3 = **24 MB/s** ✓
 
-Code: `system_fps(1024, 768, bandwidth_MBps=30, proc_ms=54)`
+Code: `system_fps(1024, 768, megabytes_per_second=30, processing_ms=54)`
 
 ## Camera size (older exams)
 
