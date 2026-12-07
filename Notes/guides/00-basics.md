@@ -121,7 +121,7 @@ binary.sum()                     # how many True (foreground) pixels (True count
 
 ### Real call or helper?
 
-**Rule:** if one library call or one numpy line does the step, use that call. A helper exists only where it saves several steps or hides a trap (sorting, x/y swaps, 1-based coordinates).
+**Rule:** write plain library/numpy code. The helpers in `exam_helpers.py` are being phased out topic by topic; the guides already converted show only plain code. Where a helper is still mentioned, it's a backup, and the guide shows the trap it hides (sorting, x/y swaps, 1-based coordinates).
 
 | Step | Real call (use this) |
 |---|---|
@@ -133,11 +133,11 @@ binary.sum()                     # how many True (foreground) pixels (True count
 | threshold between two values | `(img > a) & (img < b)` |
 | morphology | `erosion`, `dilation`, `opening`, `closing` with `footprint=disk(r)` |
 | DICE | `2 * (a & b).sum() / (a.sum() + b.sum())` |
+| BLOBs | `lab = measure.label(b)`, `props = measure.regionprops(lab)`, filter with a list, `np.isin(lab, keep)` (see 03) |
 
-| Helper (no prefix, from `exam_helpers.py`) | What it saves you |
+| Helper still around (backup) | What it saves you |
 |---|---|
 | `load_gray(p)` | handles gray images saved as 3 equal channels |
-| `blob_table(b)` | `measure.label` + `regionprops` + a table of area, perimeter, circularity… |
 | `pca_table(x)` | centre, scale, covariance, eigenvectors **sorted**, projections |
 | `lda_fit`, `gauss_thresholds`, `ncc`, `dp_accumulator`, … | maths or loops that are easy to get wrong; see each guide |
 

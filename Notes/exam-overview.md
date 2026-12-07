@@ -89,7 +89,7 @@ Otsu, histogram stretch, HSV, filters, erosion/dilation are **steps inside** the
 | They ask… | You compute |
 |---|---|
 | "How many foreground pixels" | `binary.sum()` |
-| "How many BLOBs" | number of rows in `blob_table` |
+| "How many BLOBs" | `len(measure.regionprops(measure.label(binary)))` |
 | "class range" | lower and upper gray value for that class (between the thresholds) |
 | "threshold … minimum distance" | halfway between the two class means |
 | "threshold … parametric" | where the two Gaussian curves cross |

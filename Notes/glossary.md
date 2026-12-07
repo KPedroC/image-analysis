@@ -57,7 +57,7 @@ It's the most flexible of the 2D transforms in the course: rigid ⊂ similarity 
 
 ### area (of a BLOB)
 **In short:** how many pixels a BLOB has.
-A BLOB made of 3 × 4 white pixels has area 12. In code: `regionprops(...)[i].area`, or the `area` column from `blob_table`. Exams often say "keep BLOBs with area between 1000 and 5000".
+A BLOB made of 3 × 4 white pixels has area 12. In code: `p.area` for each `p` in `measure.regionprops(lab)`. Exams often say "keep BLOBs with area between 1000 and 5000".
 → [guide 03](guides/03-blob-analysis.md)
 
 ### average image
@@ -96,7 +96,7 @@ You get one from a threshold: `binary = gray > 0.5`. White (True) is the foregro
 
 ### BLOB
 **In short:** one separate connected white spot in a binary image.
-"Binary Large OBject". If a binary image shows 5 white coins that don't touch, it has 5 BLOBs. BLOB analysis = find every BLOB, number it, and measure it (area, perimeter, position…). In code: `measure.label(binary)` numbers them, `measure.regionprops(...)` measures them, or use the helper `blob_table(binary)`.
+"Binary Large OBject". If a binary image shows 5 white coins that don't touch, it has 5 BLOBs. BLOB analysis = find every BLOB, number it, and measure it (area, perimeter, position…). In code: `measure.label(binary)` numbers them, `measure.regionprops(...)` measures them.
 → [guide 03](guides/03-blob-analysis.md)
 
 ### border (BLOBs touching the border)

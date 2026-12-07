@@ -60,17 +60,30 @@ binary image            labelled
 
 ## How to solve it
 
-Template: **4. BLOB analysis on a photo**. Fill in: the image, how to make it binary, morphology steps, filter limits.
+Three steps: label → measure → keep. `clean` = your binary image after morphology.
 
 ```python
-lab, df = blob_table(clean, rgb=rgb)       # lab = labelled image; df = table, one row per BLOB: area, perimeter, circularity, row, col, mean_R …
-kept_img, kept = keep_blobs(lab, df, area=(100, None), circularity=(0.7, None))   # kept_img = mask of kept BLOBs, kept = their rows
-len(df), len(kept)                         # counts before / after
-df["area"].max()                           # largest area
+lab = measure.label(clean)              # labelled image: 0 = background, 1..N = BLOB number
+props = measure.regionprops(lab)        # list, one entry per BLOB
+print("BLOBs:", len(props))             # count before filtering
+
+def circ(p):                            # exam formula: 1 = circle
+    return 2 * np.sqrt(np.pi * p.area) / p.perimeter
+
+keep = [p.label for p in props if p.area > 100 and circ(p) > 0.7]   # strict limits from the text
+print("BLOBs kept:", len(keep))
+kept_img = np.isin(lab, keep)           # mask of only the kept BLOBs → plt.imshow(kept_img)
 ```
 
-- `clean` = your binary image after morphology. `rgb=rgb` adds each BLOB's average colour (`mean_R`, `mean_G`, `mean_B`).
-- `(100, None)` means "larger than 100, no upper limit". `(lo, hi)` keeps `lo < value < hi`.
+Each `p` in `props` has what you need:
+
+| You want | Code |
+|---|---|
+| area / perimeter | `p.area`, `p.perimeter` |
+| centre | `p.centroid` → `(row, col)` |
+| its label number | `p.label` |
+| its pixels in another image | `img[lab == p.label]` → e.g. `.mean()` for average colour/gray |
+| largest area | `max(p.area for p in props)` |
 
 ## Worked example (2025-2 candy on conveyor belt)
 
@@ -80,8 +93,11 @@ df["area"].max()                           # largest area
 gray = load_gray("mm.jpg")
 clean = closing(gray < 0.65, footprint=disk(3))   # threshold, then morphology in order (see 01)
 clean = erosion(clean, footprint=disk(1))
-lab, df = blob_table(clean)                 # 147 BLOBs → "between 140 and 150" ✓
-_, kept = keep_blobs(lab, df, area=(100, None), circularity=(0.7, None))   # 42 → "between 40 and 45" ✓
+lab = measure.label(clean)
+props = measure.regionprops(lab)            # len(props) = 147 BLOBs → "between 140 and 150" ✓
+keep = [p.label for p in props
+        if p.area > 100 and 2 * np.sqrt(np.pi * p.area) / p.perimeter > 0.7]
+len(keep)                                   # 42 → "between 40 and 45" ✓
 ```
 
 ## From the course
@@ -92,8 +108,9 @@ _, kept = keep_blobs(lab, df, area=(100, None), circularity=(0.7, None))   # 42 
 ## Traps
 
 - Centroid is `(row, col)`, not `(x, y)`. For distances to the image centre use `np.array(img.shape) / 2`, which is also `(row, col)`
-- "Larger than" is strict (`>`): `keep_blobs` uses strict limits
-- Always look at the kept BLOBs (`show(kept_img)`): it catches a wrong threshold direction
+- "Larger than" is strict (`>`), "between" is `lo < value < hi`
+- A 1-pixel BLOB can have perimeter 0 → circularity divides by zero. Filter on area first (`p.area > 100 and …`), and Python never computes the second part
+- Always look at the kept BLOBs (`plt.imshow(kept_img)`): it catches a wrong threshold direction
 - The BLOB count depends a lot on morphology. Follow the text exactly
 
 Practice: [exam-index](../exam-index.md), row "BLOB analysis".

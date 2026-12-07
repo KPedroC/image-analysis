@@ -70,13 +70,33 @@ Perfect overlap → 1. No overlap → 0.
 
 ## How to solve it
 
-Template: `exam_template.ipynb` → **3. CT / DICOM segmentation**. Fill in:
-1. the `.dcm` file and the GT mask
-2. limits: either fixed numbers from the text (`lo, hi = 100, 250`) or from an ROI (`roi = io.imread(...) > 0`, `k_std = 1`)
-3. morphology steps in the order given
-4. area / perimeter limits for the BLOB filter (area = pixel count, perimeter = outline length, see 03)
+Plain code, top to bottom. Change the file names, numbers and morphology order to match the text:
 
-The cell prints everything: limits, BLOB count, min/max area, HU stats, DICE.
+```python
+ct = pydicom.dcmread(D + "slice.dcm").pixel_array.astype(float)   # HU values as a float image
+roi = io.imread(D + "roi.png") > 0      # expert's ROI → True/False
+gt = io.imread(D + "gt.png") > 0        # ground truth, for DICE
+
+vals = ct[roi]                          # HU values of just the ROI pixels (flat list)
+mu, sd = vals.mean(), vals.std()
+lo, hi = mu - 3 * sd, mu + 3 * sd       # "mean ± 3 std": the k comes from the text
+# or fixed limits from the text:  lo, hi = 100, 250
+
+seg = (ct > lo) & (ct < hi)             # threshold "between" (strict)
+seg = closing(seg, footprint=disk(3))   # morphology in the order given
+seg = opening(seg, footprint=disk(5))
+
+lab = measure.label(seg)                # number the BLOBs 1, 2, 3, …
+props = measure.regionprops(lab)        # one entry per BLOB: .area, .perimeter, .centroid …
+print("BLOBs before filtering:", len(props))
+keep = [p.label for p in props if 2000 < p.area < 5000]   # strict limits from the text
+seg = np.isin(lab, keep)                # mask of only the kept BLOBs
+
+dice = 2 * (seg & gt).sum() / (seg.sum() + gt.sum())
+print("DICE:", dice)
+```
+
+Extra answers: `[p.area for p in props]` gives every area (use `min`/`max`), `ct[seg].mean()` / `np.median(ct[seg])` give HU under your final mask.
 
 ## Worked example (2024-1 vertebra)
 
@@ -86,8 +106,11 @@ The cell prints everything: limits, BLOB count, min/max area, HU stats, DICE.
 img = pydicom.dcmread("1-353.dcm").pixel_array.astype(float)
 gt = io.imread("vertebra_gt.png") > 0
 seg = closing(img > 200, footprint=disk(3))         # threshold, then closing with disk(3)
-lab, df = blob_table(seg)                         # number the BLOBs + table of their areas: 30 BLOBs, areas 1 … 1467
-seg, kept = keep_blobs(lab, df, area=(500, None)) # keep area > 500 (None = no upper limit): 1 BLOB left
+lab = measure.label(seg)                          # number the BLOBs
+props = measure.regionprops(lab)                  # 30 BLOBs
+areas = [p.area for p in props]                   # min(areas), max(areas) → 1 … 1467
+keep = [p.label for p in props if p.area > 500]   # 1 BLOB left
+seg = np.isin(lab, keep)
 2 * (seg & gt).sum() / (seg.sum() + gt.sum())     # 0.73 → "between 0.70 and 0.75" ✓
 img[seg].mean(), img[seg].std()                   # HU under the final mask: 374, 224 → "[350, 400] and [220, 230]" ✓
 ```
