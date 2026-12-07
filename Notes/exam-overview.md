@@ -4,6 +4,7 @@ Based on 10 past exams in `Exams/` (2021–2025). Focus: 2024–2025.
 
 - **Start here at the exam:** `exam_template.ipynb` (repo root). One cell per question type: copy the cell, change the parameters block, read off the answers
 - **New to a topic? Beginner guides per theme:** [guides/](guides/README.md)
+- **Unknown word? Glossary A–Z:** [glossary.md](glossary.md)
 - **Past questions by exam and by type:** [exam-index.md](exam-index.md)
 - Code: `exam_helpers.py` (repo root), one function per topic below
 - Past exam data for practice: `Exams/2023-2-fall/data/`, `Exams/2024-1-spring/data/`, `Exams/2025-2-fall/data/`

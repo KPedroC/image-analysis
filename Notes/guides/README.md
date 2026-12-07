@@ -1,6 +1,6 @@
 # Theme guides
 
-Beginner guides, one per exam theme.
+Beginner guides, one per exam theme. Unknown word? Look it up in the [glossary](../glossary.md).
 
 ## 📖 Reading order: start here
 
