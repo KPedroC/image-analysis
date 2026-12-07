@@ -67,7 +67,7 @@ photo → gray → threshold → (morphology) → (clear border) → label → m
 ```
 
 **1. Gray + threshold: which side is foreground?**
-The text tells you: "below the threshold = foreground" → `gray < t`. Then sanity-check it against the picture: dark objects on a white background must become True. Pick the wrong side and the *background* becomes your BLOB.
+The text tells you: "below the threshold = foreground" → `gray < t`. Then sanity-check it against the picture: dark objects on a white background must become True. Pick the wrong side and the *background* becomes your BLOB. Full explanation + how to check: [guide 01, "Which side"](01-pixelwise-filters-morphology.md#which-side--or-).
 
 ```python
 gray = color.rgb2gray(rgb)              # float 0–1

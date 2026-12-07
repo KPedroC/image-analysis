@@ -94,6 +94,37 @@ gray                 gray > 100           count
  10  20 180          .  .  #
 ```
 
+### Which side: `<` or `>`?
+
+A threshold asks **one yes/no question per pixel**:
+- `gray > t` asks "brighter than t?", so **bright** pixels become True (white)
+- `gray < t` asks "darker than t?", so **dark** pixels become True (white). It paints the dark spots white:
+
+```
+photo (gray)          gray < 0.5          shown with plt.imshow
+0.9  0.9  0.9         F  F  F             ⬛ ⬛ ⬛
+0.9  0.1  0.9   →     F  T  F      →      ⬛ ⬜ ⬛    ← the dark spot is now white
+0.9  0.9  0.9         F  F  F             ⬛ ⬛ ⬛
+```
+
+**White in the binary image means "what I'm looking for"**, not "was bright in the photo". So pick the side your objects are on:
+
+| Objects | Background | Foreground = |
+|---|---|---|
+| dark (figures, letters, holds) | light (plate, paper) | `gray < t` |
+| light (coins, cells, stars) | dark (table, sky) | `gray > t` |
+
+The text often says it directly ("pixels below the threshold are foreground" → `<`). How *many* objects there are doesn't matter, only how bright they are.
+
+**Check you picked right:**
+
+```python
+plt.imshow(binary); plt.show()   # your objects should be WHITE, the background black
+print(binary.mean())             # fraction of foreground: small objects → expect a small number
+```
+
+A white background with black holes, or `binary.mean()` near 0.9, means you picked the wrong side. Flip the `<` / `>`.
+
 
 ## 2. Otsu: let the computer pick the threshold
 

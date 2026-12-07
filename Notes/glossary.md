@@ -301,7 +301,7 @@ It's a little True/False array. `disk(3)` = a filled circle of radius 3 (7 × 7 
 
 ### foreground
 **In short:** the pixels you care about: True / white in a mask.
-Which pixels are foreground is decided by the question: "pixels below 0.6 are foreground" → `gray < 0.6`. So foreground doesn't have to be the bright part of the photo.
+Which pixels are foreground is decided by the question: "pixels below 0.6 are foreground" → `gray < 0.6`. So foreground doesn't have to be the bright part of the photo. How to pick the side and check it: [guide 01](guides/01-pixelwise-filters-morphology.md#which-side--or-).
 → [guide 00](guides/00-basics.md)
 
 ### forward mapping
