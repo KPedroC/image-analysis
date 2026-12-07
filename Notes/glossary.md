@@ -3,6 +3,7 @@
 A lookup book for every word you meet in the course and the exam. Use **Ctrl+F** to find a word.
 Each entry starts with a one-line **In short**, then explains it in plain words. Where it helps, there's
 a tiny example and the line of code. The link at the end (→ guide NN) goes to the guide that teaches the topic.
+For Python/numpy lines that confuse (masks, `max(key=…)`, uint8 wrap-around …) see the [Python cheat sheet](python-cheatsheet.md).
 
 [0–9 & symbols](#09--symbols) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x)
 

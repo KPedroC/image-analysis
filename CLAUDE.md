@@ -61,7 +61,7 @@ No build system or linter. Tests: `pytest` from the repo root
   and `LDA.py` sit next to the script. In 2021-2, 2022-1 and 2024-2 the course script's paths were changed to point at `data/`.
   `python Exams/2025-2-fall/smoke-test.py` checks the helpers against the official key
   (smoke test).
-- `Notes/` — `glossary.md` (every term A–Z in plain words; add new terms there too), `exam-overview.md` (topic sections 1–17), `exam-index.md` (past questions by exam
+- `Notes/` — `glossary.md` (every term A–Z in plain words; add new terms there too), `python-cheatsheet.md` (Python/numpy patterns that confuse; add new ones there), `exam-overview.md` (topic sections 1–17), `exam-index.md` (past questions by exam
   and type), `guides/NN-topic.md` (beginner guide per topic, same numbers; see its README).
 - `Lecture-Slides/` — course slides as `weekNN[a|b]-topic.pdf`.
 - When changing a helper, keep the template, notes, solution script and the import list in the

@@ -1,6 +1,6 @@
 # Theme guides
 
-Beginner guides, one per exam theme. Unknown word? Look it up in the [glossary](../glossary.md).
+Beginner guides, one per exam theme. Unknown word? Look it up in the [glossary](../glossary.md). Confusing Python line? See the [Python cheat sheet](../python-cheatsheet.md).
 
 ## 📖 Reading order: start here
 

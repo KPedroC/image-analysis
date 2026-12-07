@@ -30,6 +30,7 @@ conda env update -f environment.yml --prune   # only needed when environment.yml
 
 - **Learn a topic:** [Notes/guides/](Notes/guides/README.md), in reading order
 - **Look up a word:** [Notes/glossary.md](Notes/glossary.md), every term A–Z in plain words
+- **Confusing Python line?** [Notes/python-cheatsheet.md](Notes/python-cheatsheet.md): masks, `img[mask]`, list comprehensions, `max(key=…)`, uint8 vs float
 - **Recognise a question:** [Notes/exam-overview.md](Notes/exam-overview.md)
 - **Past questions by type:** [Notes/exam-index.md](Notes/exam-index.md)
 - **Practise by topic (2021–2023):** open `Theme-Solutions/NN-topic.ipynb`: one section per past question of that type
