@@ -6,6 +6,64 @@
 Small tools you use in almost every exam question: make an image black and white, blur it, find edges, clean up spots.
 On their own they're easy. The exam chains several of them.
 
+## How to solve it: the chain in 6 moves
+
+A question in this topic is a list of steps. Find each one in the text, in order, and make the decision written next to it. Sections 1–6 below explain each tool in detail.
+
+```
+load → (gray / colour) → (stretch / filter) → threshold → (morphology) → read off the answer
+```
+
+**1. Load: what kind of numbers do you have?**
+`io.imread` gives the raw file: usually uint8 (0–255), with 3 channels if it's a colour photo. Check it, because the thresholds in the text must fit the range:
+
+```python
+rgb = io.imread(D + "photo.jpg")[..., :3]   # [..., :3] drops a 4th transparency channel if there is one
+print(rgb.dtype, rgb.shape, rgb.min(), rgb.max())
+```
+
+The text says 0.6 → you need a float image (0–1). The text says 100 → uint8 (0–255).
+
+**2. Gray or colour: what does the text ask for?**
+- "Convert to gray" → `gray = color.rgb2gray(rgb)`: always float 0–1
+- "R > 100 and B < 50" → stay in RGB: `R = rgb[..., 0]` …
+- "hue", "saturation", "value" → `hsv = color.rgb2hsv(rgb)`: all three channels are 0–1
+
+**3. Change the pixel values (only if asked): stretch or filter**
+- "Linear histogram stretch to [0.2, 0.8]" → `rescale_intensity(gray.astype(float), out_range=(0.2, 0.8))`
+- "Median filter, size 5" → `median(gray, footprint=np.ones((5, 5)))`
+- "Gaussian, sigma 3" → `gaussian(gray, sigma=3)`
+- "Prewitt" → `prewitt(gray)` or `prewitt_h(gray)`; often the question asks for the max **absolute** value: `np.abs(edges).max()`
+
+**4. Threshold: which number, and which side?**
+- Fixed number → `gray > 0.6`. Read "above" / "below" carefully: "pixels **below** are foreground" → `gray < 0.6`
+- "Otsu" → `t = threshold_otsu(gray)`, then **you** still choose `>` or `<`
+- "Between" → `(img > a) & (img < b)`, with brackets
+- Colour rules → one comparison per channel joined with `&`
+
+Sanity check: `plt.imshow(binary)`. The objects you want should be white.
+
+**5. Morphology: in the exact order of the text**
+
+```python
+b = closing(binary, footprint=disk(3))   # "closing with a disk of radius 3"
+b = erosion(b, footprint=disk(1))        # "then erosion with radius 1"
+```
+
+Swapping the order gives a different answer.
+
+**6. Read off the answer: what exactly do they want?**
+
+| They ask | Code |
+|---|---|
+| number of foreground pixels | `b.sum()` |
+| average value after the stretch | `s.mean()` |
+| value of one pixel | `img[row, col]`: row first! |
+| "as a byte" / "converted to uint8" | `img_as_ubyte(result)[row, col]` |
+| the Otsu threshold | `print(t)` |
+
+Full example: the 2023-2 holiday photo cell in [`Theme-Solutions/01-pixelwise-filters-morphology.ipynb`](../../Theme-Solutions/01-pixelwise-filters-morphology.ipynb).
+
 ## Words you need
 
 | Word | Meaning |

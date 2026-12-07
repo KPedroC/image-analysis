@@ -68,34 +68,82 @@ Perfect overlap → 1. No overlap → 0.
 4. "What is the DICE score?"
 5. Sometimes "median HU under your mask" or "area in cm²"
 
-## How to solve it
+## How to solve it: the pipeline in 6 moves
 
-Plain code, top to bottom. Change the file names, numbers and morphology order to match the text:
+The text usually gives a numbered list of steps. Match each one to a move:
+
+```
+load → ROI statistics → limits → threshold "between" → morphology → BLOBs → DICE
+```
+
+**1. Load: which file is which?**
+The text names the files. An "expert annotation" or "ROI" is a mask file: load it with `> 0` to get True/False.
 
 ```python
-ct = pydicom.dcmread(D + "slice.dcm").pixel_array.astype(float)   # HU values as a float image
-roi = io.imread(D + "roi.png") > 0      # expert's ROI → True/False
-gt = io.imread(D + "gt.png") > 0        # ground truth, for DICE
+ct = pydicom.dcmread(D + "slice.dcm").pixel_array.astype(float)   # 2D grid of HU values
+liver_roi = io.imread(D + "LiverROI.png") > 0                      # True = the expert's liver pixels
+```
 
-vals = ct[roi]                          # HU values of just the ROI pixels (flat list)
+Decide which mask does which job:
+- **Sample ROI** → only for computing μ and σ (step 2)
+- **Ground truth** → only for DICE (step 6). The DICE step in the text names it.
+- Sometimes it's the **same file for both jobs** (2023-1 abdominal: `LiverROI.png`), sometimes two files (2023-2 heart: `BloodROI.png` and `BloodGT.png`)
+
+**2. ROI statistics: values inside the mask only**
+
+```python
+vals = ct[liver_roi]          # flat list: one HU value per liver pixel
 mu, sd = vals.mean(), vals.std()
-lo, hi = mu - 3 * sd, mu + 3 * sd       # "mean ± 3 std": the k comes from the text
-# or fixed limits from the text:  lo, hi = 100, 250
+```
 
-seg = (ct > lo) & (ct < hi)             # threshold "between" (strict)
-seg = closing(seg, footprint=disk(3))   # morphology in the order given
-seg = opening(seg, footprint=disk(5))
+`ct[mask]` keeps only the pixels where the mask is True. Taking the mean of the whole `ct` instead would mix in air and bone.
 
-lab = measure.label(seg)                # number the BLOBs 1, 2, 3, …
-props = measure.regionprops(lab)        # one entry per BLOB: .area, .perimeter, .centroid …
+**3. Limits: which k?**
+"Average minus/plus the standard deviation" → k = 1. "μ ± 3σ" → k = 3. Fixed numbers in the text → use them directly.
+
+```
+          lo        μ        hi
+  ─────────┼────────┼────────┼─────────→ HU
+           |<─ k·σ ─>|<─ k·σ ─>|
+                kept as organ
+```
+
+```python
+lo, hi = mu - 1 * sd, mu + 1 * sd
+```
+
+**4. Threshold "between": a new True/False image, same size as `ct`**
+
+```python
+seg = (ct > lo) & (ct < hi)   # brackets required; strict "between"
+```
+
+Nothing is removed from `ct`: every pixel just gets a yes/no. The 2D shape is kept, because morphology and BLOBs need to know which pixels are neighbours.
+
+**5. Morphology: copy the text's steps one by one, in order**
+
+```python
+seg = dilation(seg, footprint=disk(3))
+seg = erosion(seg, footprint=disk(10))
+seg = dilation(seg, footprint=disk(10))
+```
+
+**6. BLOBs, then DICE**
+Same code as guide 03: label → measure → keep. "Remove area < 1500 or area > 7000" means keep the opposite.
+
+```python
+lab = measure.label(seg)
+props = measure.regionprops(lab)
 print("BLOBs before filtering:", len(props))
-keep = [p.label for p in props if 2000 < p.area < 5000]   # strict limits from the text
-seg = np.isin(lab, keep)                # mask of only the kept BLOBs
+keep = [p.label for p in props if 1500 <= p.area <= 7000 and p.perimeter >= 300]
+seg = np.isin(lab, keep)
 
-print("DICE:", dice(seg, gt))           # helper = 2 * (seg & gt).sum() / (seg.sum() + gt.sum())
+print("DICE:", dice(seg, liver_roi))   # helper = 2 * (seg & gt).sum() / (seg.sum() + gt.sum())
 ```
 
 Extra answers: `[p.area for p in props]` gives every area (use `min`/`max`), `ct[seg].mean()` / `np.median(ct[seg])` give HU under your final mask.
+
+Full examples: the 2023-2 heart CT and 2023-1 abdominal CT cells in [`Theme-Solutions/02-ct-segmentation.ipynb`](../../Theme-Solutions/02-ct-segmentation.ipynb).
 
 ## Worked example (2024-1 vertebra)
 
