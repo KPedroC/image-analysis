@@ -31,7 +31,8 @@ conda env update -f environment.yml --prune   # only needed when environment.yml
 - **Learn a topic:** [Notes/guides/](Notes/guides/README.md), in reading order
 - **Recognise a question:** [Notes/exam-overview.md](Notes/exam-overview.md)
 - **Past questions by type:** [Notes/exam-index.md](Notes/exam-index.md)
-- **Solve an exam:** open `Exams/<exam>/my-solution.ipynb` and paste cells from `exam_template.ipynb`
+- **Practise by topic (2021–2023):** open `Theme-Solutions/NN-topic.ipynb`: one section per past question of that type
+- **Solve a full exam (2024–2025):** open `Exams/<exam>/my-solution.ipynb` and paste cells from `exam_template.ipynb`
 
 ## Layout
 
@@ -39,7 +40,8 @@ conda env update -f environment.yml --prune   # only needed when environment.yml
 |---|---|
 | `Exercises/lectureNN/` | Weekly exercise notebooks + data |
 | `Lecture-Slides/` | Slides per week |
-| `Exams/<exam>/` | Exam PDF (with answers), `data/`, `course-solution.py`, `my-solution.ipynb` |
+| `Theme-Solutions/` | Own work on 2021–2023 questions, one notebook per topic |
+| `Exams/<exam>/` | Exam PDF (with answers), `data/`, `course-solution.py`, `my-solution.ipynb` (2024–2025) |
 | `exam_helpers.py` | Ready-made functions per question type (`help(name)` for inputs) |
 | `exam_template.ipynb` | One cell per question type |
 | `Notes/` | Overview, question index, beginner guides |
