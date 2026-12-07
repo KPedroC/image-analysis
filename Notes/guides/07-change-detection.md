@@ -81,7 +81,7 @@ bg.max()                                   # 1475 → "between 1400 and 1600" �
 ## From the course
 
 - Slides: [week 2](../../Lecture-Slides/week02-acquisition-change-detection.pdf#page=66) p66–92: frame rates p68, background update formula p81, change detection program p82
-- Exercise: `exercise/lecture02b/lect-2b.ipynb`: image differencing and background subtraction
+- Exercise: `Exercises/lecture02b/lect-2b.ipynb`: image differencing and background subtraction
 
 ## Traps
 

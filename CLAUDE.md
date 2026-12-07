@@ -19,12 +19,12 @@ No build system or linter. Tests: `pytest` from the repo root
 
 ## Structure and conventions
 
-- `exercise/lectureNN[b]/lect-N[b].ipynb` — one notebook per lecture; `b` marks the second exercise
+- `Exercises/lectureNN[b]/lect-N[b].ipynb` — one notebook per lecture; `b` marks the second exercise
   of a lecture (e.g. `lecture04b/lect-4b.ipynb`).
-- `exercise/lectureNN[b]/data/` — files the notebook reads, downloaded from the course page. Accessed
+- `Exercises/lectureNN[b]/data/` — files the notebook reads, downloaded from the course page. Accessed
   via `in_dir = "data/"`, so run notebooks from their own directory (Jupyter's default). `lecture02`
   has no data folder. `lecture06b/data/LDA.py` is a helper module the notebook imports.
-- `exercise/lectureNN[b]/*.py` — standalone OpenCV webcam/video scripts from the course
+- `Exercises/lectureNN[b]/*.py` — standalone OpenCV webcam/video scripts from the course
   (`lecture02b`, `03`, `04`, `07`); run directly, not from the notebook.
 - Notebook layout:
   - First cell: a code cell with all imports.

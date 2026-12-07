@@ -94,7 +94,7 @@ min_dist_thresholds(black, white)         # 110 (what a minimum-distance questio
 ## From the course
 
 - Slides: [week 7](../../Lecture-Slides/week07-pixel-classification.pdf#page=14): minimum distance p14–16, parametric p28–43, class-range quiz p39
-- Exercise: `exercise/lecture06/lect-6.ipynb`: section 2 (minimum distance), section 3 (parametric, finding where the Gaussians cross)
+- Exercise: `Exercises/lecture06/lect-6.ipynb`: section 2 (minimum distance), section 3 (parametric, finding where the Gaussians cross)
 
 ## Traps
 

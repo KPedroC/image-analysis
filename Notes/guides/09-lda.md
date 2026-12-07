@@ -93,7 +93,7 @@ lda_posterior(W, new_samples)                    # columns: P(class 1), P(class 
 ## From the course
 
 - Slides: [week 7](../../Lecture-Slides/week07-pixel-classification.pdf#page=59) p59–69: LDA formula (p62, p64), Fisher's LDA (p66), quiz with Σ = 2·I (p62)
-- Exercise: `exercise/lecture06b/lect-6b.ipynb`: LDA on MRI brain data with `LDA.py` (same function as `lda_fit`)
+- Exercise: `Exercises/lecture06b/lect-6b.ipynb`: LDA on MRI brain data with `LDA.py` (same function as `lda_fit`)
 
 ## Traps
 

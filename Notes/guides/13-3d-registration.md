@@ -60,7 +60,7 @@ ortho view = 3 cuts through the middle of the block:
 
 ## How to solve it
 
-Template: **14. 3D registration**, plus the full exercise in `exercise/lecture09`.
+Template: **14. 3D registration**, plus the full exercise in `Exercises/lecture09`.
 
 ```python
 import SimpleITK as sitk
@@ -79,7 +79,7 @@ np.mean((a[mask] - b[mask]) ** 2)                    # MSE in mask
 ## From the course
 
 - Slides: [week 10](../../Lecture-Slides/week10-advanced-registration.pdf#page=16) p16–32 (3D rotations, homogeneous matrices), p37–38 (MSD and NCC)
-- Exercise: `exercise/lecture09/lect-9.ipynb`: all sections (ortho view, affine transform, registration, combining matrices)
+- Exercise: `Exercises/lecture09/lect-9.ipynb`: all sections (ortho view, affine transform, registration, combining matrices)
 
 ## Traps
 

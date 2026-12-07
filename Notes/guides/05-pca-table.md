@@ -112,7 +112,7 @@ p["cum"][4] * 100      # 81.3 %  (index 4 = first five PCs together)
 ## From the course
 
 - Slides: [PCA tutorial](../../Lecture-Slides/week01b-pca-tutorial.pdf): covariance, eigenvectors p32, explained variance p34
-- Exercise: `exercise/lecture01b/lect-1b.ipynb`: iris data. Section 2 (covariance by hand), section 3 (PCA with `np.linalg.eig` and with sklearn)
+- Exercise: `Exercises/lecture01b/lect-1b.ipynb`: iris data. Section 2 (covariance by hand), section 3 (PCA with `np.linalg.eig` and with sklearn)
 
 ## Traps
 

@@ -80,7 +80,7 @@ Steps for "how many pixels wide is the fish?":
 ## From the course
 
 - Slides: [week 2](../../Lecture-Slides/week02-acquisition-change-detection.pdf#page=23): lens and focal length p23–25, `1/g + 1/b = 1/f` and `B/b = G/g` p37, system frame rate p68
-- Exercise: `exercise/lecture02/lect-2.ipynb`: computing camera parameters
+- Exercise: `Exercises/lecture02/lect-2.ipynb`: computing camera parameters
 
 ## Traps
 

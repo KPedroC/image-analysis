@@ -94,7 +94,7 @@ sample_bilinear(img, apply_h(np.linalg.inv(M), pts))   # values via the inverse
 ## From the course
 
 - Slides: [week 9](../../Lecture-Slides/week09-geometric-transforms-registration.pdf#page=15) (transform types p7–15, bilinear interpolation p41–45), [week 10](../../Lecture-Slides/week10-advanced-registration.pdf#page=25) p25–32 (homogeneous coordinates and matrices)
-- Exercise: `exercise/lecture07/lect-7.ipynb`: sections 1–5 (rotation, Euclidean, inverse, similarity, swirl)
+- Exercise: `Exercises/lecture07/lect-7.ipynb`: sections 1–5 (rotation, Euclidean, inverse, similarity, swirl)
 
 ## Traps
 

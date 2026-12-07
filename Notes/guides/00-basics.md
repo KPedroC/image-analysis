@@ -147,7 +147,7 @@ Run `quick_look(img)` and look at **max**:
 ## From the course
 
 - Slides: [week 1 intro](../../Lecture-Slides/week01a-intro.pdf): images and pixels, 16-bit images and Hounsfield units (p80)
-- Exercise: `exercise/lecture01/lect-1.ipynb`: sections 1–8 (loading, colour maps, histograms, pixel coordinates, colour channels)
+- Exercise: `Exercises/lecture01/lect-1.ipynb`: sections 1–8 (loading, colour maps, histograms, pixel coordinates, colour channels)
 
 ## Traps
 

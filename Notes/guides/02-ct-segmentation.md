@@ -93,7 +93,7 @@ img[seg].mean(), img[seg].std()                   # HU under the final mask: 374
 ## From the course
 
 - Slides: [week 7 pixel classification](../../Lecture-Slides/week07-pixel-classification.pdf) (CT tissue classes), [week 1](../../Lecture-Slides/week01a-intro.pdf#page=80) p80 (Hounsfield units)
-- Exercise: `exercise/lecture06/lect-6.ipynb`: the spleen finder. Section 1 (explore a CT scan), 4 (object segmentation), 5 (DICE), 6 (test set). Almost the same pipeline as the exam
+- Exercise: `Exercises/lecture06/lect-6.ipynb`: the spleen finder. Section 1 (explore a CT scan), 4 (object segmentation), 5 (DICE), 6 (test set). Almost the same pipeline as the exam
 
 ## Traps
 

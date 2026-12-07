@@ -88,7 +88,7 @@ pca, mean_img, proj = image_pca(X, 5)       # PC1: 48.8 %
 ## From the course
 
 - Slides: [PCA on images](../../Lecture-Slides/week03b-pca-images.pdf) (faces: PC1 explains 40%, p11), [PCA tutorial](../../Lecture-Slides/week01b-pca-tutorial.pdf)
-- Exercise: `exercise/lecture08/lect-8.ipynb`: the cats. Section 3 (mean cat), 4 (find a similar cat with SSD), 5–7 (PCA, cats in PCA space, identification)
+- Exercise: `Exercises/lecture08/lect-8.ipynb`: the cats. Section 3 (mean cat), 4 (find a similar cat with SSD), 5–7 (PCA, cats in PCA space, identification)
 
 ## Traps
 

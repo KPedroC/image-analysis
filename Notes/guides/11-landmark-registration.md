@@ -83,7 +83,7 @@ tform = fit_transform(src, dst, "euclidean")   # F after = 21 120 ✓
 ## From the course
 
 - Slides: [week 9](../../Lecture-Slides/week09-geometric-transforms-registration.pdf#page=56) p56–88: landmarks, objective function F (p66–69), quiz computing F (p73)
-- Exercise: `exercise/lecture07/lect-7.ipynb`: section 6 (landmark-based registration: F before/after, `SimilarityTransform`, warp)
+- Exercise: `Exercises/lecture07/lect-7.ipynb`: section 6 (landmark-based registration: F before/after, `SimilarityTransform`, warp)
 
 ## Traps
 

@@ -84,7 +84,7 @@ _, kept = keep_blobs(lab, df, area=(100, None), circularity=(0.7, None))   # 42 
 ## From the course
 
 - Slides: [week 6 BLOB analysis](../../Lecture-Slides/week06-blob-analysis.pdf): connectivity p5–12, features (area, compactness, perimeter) p19–25, circularity p26–31
-- Exercise: `exercise/lecture05/lect-5.ipynb`: LEGO classification and cell counting (threshold → morphology → label → filter by area/circularity)
+- Exercise: `Exercises/lecture05/lect-5.ipynb`: LEGO classification and cell counting (threshold → morphology → label → filter by area/circularity)
 
 ## Traps
 

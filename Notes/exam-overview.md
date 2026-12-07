@@ -8,7 +8,7 @@ Based on 10 past exams in `Exams/` (2021–2025). Focus: 2024–2025.
 - Code: `exam_helpers.py` (repo root), one function per topic below
 - Past exam data for practice: `Exams/2023-2-fall/data/`, `Exams/2024-1-spring/data/`, `Exams/2025-2-fall/data/`
 - Worked example: `Exams/2025-2-fall/smoke-test.py`. It solves 17/17 numeric questions and doubles as a smoke test (`python Exams/2025-2-fall/smoke-test.py`)
-- Fallback if a helper breaks: the recipes in this file and the `exercise/` notebooks are plain code without the helpers
+- Fallback if a helper breaks: the recipes in this file and the `Exercises/` notebooks are plain code without the helpers
 
 ## Format
 
