@@ -136,7 +136,7 @@ seg = closing(seg, footprint=disk(3)); seg = opening(seg, footprint=disk(5))
 lab = measure.label(seg); props = measure.regionprops(lab)
 keep = [p.label for p in props if a_min < p.area < a_max and p.perimeter > p_min]
 seg = np.isin(lab, keep)
-dice = 2 * (seg & gt).sum() / (seg.sum() + gt.sum())
+dice(seg, gt)    # helper: 2 * (seg & gt).sum() / (seg.sum() + gt.sum())
 area_cm2 = seg.sum() * 0.078 * 0.078                    # pixel 0.78 mm → 0.078 cm
 ```
 

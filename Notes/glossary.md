@@ -189,7 +189,7 @@ If PC1 explains 60% and PC2 25%, then the first two together explain 85%. In cod
 
 ### DICE score
 **In short:** how well two masks overlap, from 0 (not at all) to 1 (identical).
-`DICE = 2 · (pixels in both) / (pixels in A + pixels in B)`. Example: your mask has 100 pixels, the expert's has 100, and 80 of them are shared → DICE = 2 · 80 / 200 = 0.8. In code: `2 * (seg & gt).sum() / (seg.sum() + gt.sum())`.
+`DICE = 2 · (pixels in both) / (pixels in A + pixels in B)`. Example: your mask has 100 pixels, the expert's has 100, and 80 of them are shared → DICE = 2 · 80 / 200 = 0.8. In code: `dice(seg, gt)` (helper in `exam_helpers.py`), which computes `2 * (seg & gt).sum() / (seg.sum() + gt.sum())`.
 → [guide 02](guides/02-ct-segmentation.md)
 
 ### DICOM (`.dcm`)

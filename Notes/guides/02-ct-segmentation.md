@@ -92,8 +92,7 @@ print("BLOBs before filtering:", len(props))
 keep = [p.label for p in props if 2000 < p.area < 5000]   # strict limits from the text
 seg = np.isin(lab, keep)                # mask of only the kept BLOBs
 
-dice = 2 * (seg & gt).sum() / (seg.sum() + gt.sum())
-print("DICE:", dice)
+print("DICE:", dice(seg, gt))           # helper = 2 * (seg & gt).sum() / (seg.sum() + gt.sum())
 ```
 
 Extra answers: `[p.area for p in props]` gives every area (use `min`/`max`), `ct[seg].mean()` / `np.median(ct[seg])` give HU under your final mask.
@@ -111,7 +110,7 @@ props = measure.regionprops(lab)                  # 30 BLOBs
 areas = [p.area for p in props]                   # min(areas), max(areas) → 1 … 1467
 keep = [p.label for p in props if p.area > 500]   # 1 BLOB left
 seg = np.isin(lab, keep)
-2 * (seg & gt).sum() / (seg.sum() + gt.sum())     # 0.73 → "between 0.70 and 0.75" ✓
+dice(seg, gt)                                    # 0.73 → "between 0.70 and 0.75" ✓
 img[seg].mean(), img[seg].std()                   # HU under the final mask: 374, 224 → "[350, 400] and [220, 230]" ✓
 ```
 

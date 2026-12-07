@@ -43,6 +43,16 @@ def test_real_calls_used_instead_of_helpers():
     assert np.array_equal(erosion(dilated, footprint=disk(1)), img)
 
 
+# ---------------------------------------------------------------- CT
+
+def test_dice():
+    a = np.array([0, 1, 1, 1, 0, 0], bool)   # guide 02 example, one row: A = 3, B = 3, both = 2
+    b = np.array([0, 0, 1, 1, 1, 0], bool)
+    assert dice(a, b) == approx(2 * 2 / 6)
+    assert dice(a, a) == 1
+    assert dice(np.array([0, 255, 255]), np.array([0, 1, 1])) == 1   # 0/255 and 0/1 masks both work
+
+
 # ---------------------------------------------------------------- BLOBs
 
 def two_squares():

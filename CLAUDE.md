@@ -44,7 +44,7 @@ No build system or linter. Tests: `pytest` from the repo root
 - Plain calls are the standard: new code examples use skimage/numpy/scipy/sklearn directly, never
   `exam_helpers`. The helpers are a backup being phased out topic by topic; when a topic comes up,
   convert its guide section and template cell to plain code (name the trap a helper hid, e.g. sort
-  after `np.linalg.eig`). Don't add new helpers.
+  after `np.linalg.eig`). Only add a helper when the user asks for one (e.g. `dice`).
 - In code examples (answers, notes, guides, template), pass arguments by keyword wherever the function
   allows it: `rescale_intensity(gray, out_range=(0.2, 0.8))`, `dilation(binary, footprint=disk(8))`,
   not `dilation(binary, disk(8))`. The first argument (the image/data) can stay positional.

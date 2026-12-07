@@ -132,7 +132,7 @@ binary.sum()                     # how many True (foreground) pixels (True count
 | Otsu | `threshold_otsu(img)` |
 | threshold between two values | `(img > a) & (img < b)` |
 | morphology | `erosion`, `dilation`, `opening`, `closing` with `footprint=disk(r)` |
-| DICE | `2 * (a & b).sum() / (a.sum() + b.sum())` |
+| DICE | `dice(a, b)` (helper) = `2 * (a & b).sum() / (a.sum() + b.sum())` |
 | BLOBs | `lab = measure.label(b)`, `props = measure.regionprops(lab)`, filter with a list, `np.isin(lab, keep)` (see 03) |
 
 | Helper still around (backup) | What it saves you |

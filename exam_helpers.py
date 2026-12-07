@@ -12,7 +12,6 @@ below make the common ones available through `from exam_helpers import *`, e.g.
     threshold_otsu(gray)                                      # Otsu threshold
     (img > lo) & (img < hi)                                   # threshold with two limits
     closing(binary, footprint=disk(3))                        # morphology: erosion / dilation / opening / closing
-    2 * (a & b).sum() / (a.sum() + b.sum())                   # DICE
     np.sum((a - b) ** 2)                                      # SSD (images or landmarks)
     PCA(n_components=5).fit(X)                                # PCA on images (sklearn)
 """
@@ -81,6 +80,21 @@ def show(*imgs, titles=None, cmap="gray"):
 
 
 # ---------------------------------------------------------------- 1. pixelwise / morphology
+
+# ---------------------------------------------------------------- 2. CT segmentation
+
+def dice(a, b):
+    """DICE overlap of two True/False masks: 2·|A∩B| / (|A| + |B|). 1 = perfect, 0 = no overlap.
+
+    Args:
+        a, b: masks of the same shape, e.g. your segmentation and the ground truth
+
+    Returns:
+        float between 0 and 1
+    """
+    a, b = np.asarray(a, bool), np.asarray(b, bool)
+    return 2 * (a & b).sum() / (a.sum() + b.sum())
+
 
 # ---------------------------------------------------------------- 3. BLOB analysis
 
