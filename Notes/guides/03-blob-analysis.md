@@ -58,22 +58,65 @@ binary image            labelled
 - "Which letters are left after filtering?" → show the image and read it
 - "Average colour inside each BLOB", "distance of each centre to the image centre"
 
-## How to solve it
+## How to solve it: the pipeline in 6 moves
 
-Three steps: label → measure → keep. `clean` = your binary image after morphology.
+Every BLOB question is some version of this chain. Find each step in the text, in order:
+
+```
+photo → gray → threshold → (morphology) → (clear border) → label → measure → filter / count
+```
+
+**1. Gray + threshold: which side is foreground?**
+The text tells you: "below the threshold = foreground" → `gray < t`. Then sanity-check it against the picture: dark objects on a white background must become True. Pick the wrong side and the *background* becomes your BLOB.
 
 ```python
-lab = measure.label(clean)              # labelled image: 0 = background, 1..N = BLOB number
-props = measure.regionprops(lab)        # list, one entry per BLOB
-print("BLOBs:", len(props))             # count before filtering
+gray = color.rgb2gray(rgb)              # float 0–1
+binary = gray < t                       # or > t, or an RGB rule: (r < 60) & (g < 200) & (b < 100)
+```
 
-def circ(p):                            # exam formula: 1 = circle
+**2. Otsu = just a number.** `t = threshold_otsu(gray)` picks the threshold for you. You still choose `<` or `>` yourself.
+
+**3. Morphology**, if the text asks for it, in the text's order (see 01): `binary = closing(binary, footprint=disk(3))`.
+
+**4. clear_border: remove anything touching the image edge** (only when the text says so):
+
+```
+before            after clear_border
+1 1 0 0 0         0 0 0 0 0        ← touches the edge: gone
+1 0 0 1 1         0 0 0 1 1
+0 0 0 1 1         0 0 0 1 1        ← fully inside: stays
+0 0 0 0 0         0 0 0 0 0
+```
+
+```python
+from skimage.segmentation import clear_border
+binary = clear_border(binary)
+```
+
+**5. label + measure: connectivity decides what "touching" means**
+- 8-connectivity (default, `connectivity=2`): diagonal neighbours touch
+- 4-connectivity (`connectivity=1`): only up, down, left and right
+
+```python
+lab = measure.label(binary, connectivity=2)   # 0 = background, 1..N = BLOB number
+props = measure.regionprops(lab)              # list, one entry per BLOB
+print("BLOBs:", len(props))                   # count before filtering
+largest = max(props, key=lambda p: p.area)    # the BLOB itself → largest.perimeter, largest.centroid …
+```
+
+**6. Filter: "remove X" means keep the opposite**
+"Remove area < 100 or circularity < 0.7" → keep `area >= 100 and circ >= 0.7`. Every `<` becomes `>=`, and every `or` becomes `and`.
+
+```python
+def circ(p):                            # exam formula: 1 = circle, smaller = long / ragged
     return 2 * np.sqrt(np.pi * p.area) / p.perimeter
 
-keep = [p.label for p in props if p.area > 100 and circ(p) > 0.7]   # strict limits from the text
+keep = [p.label for p in props if p.area > 100 and circ(p) > 0.7]   # limits from the text
 print("BLOBs kept:", len(keep))
 kept_img = np.isin(lab, keep)           # mask of only the kept BLOBs → plt.imshow(kept_img)
 ```
+
+Full example: the 2022-2 mini figures cell in [`Theme-Solutions/03-blob-analysis.ipynb`](../../Theme-Solutions/03-blob-analysis.ipynb).
 
 Each `p` in `props` has what you need:
 
@@ -83,7 +126,8 @@ Each `p` in `props` has what you need:
 | centre | `p.centroid` → `(row, col)` |
 | its label number | `p.label` |
 | its pixels in another image | `img[lab == p.label]` → e.g. `.mean()` for average colour/gray |
-| largest area | `max(p.area for p in props)` |
+| largest area (just the number) | `max(p.area for p in props)` |
+| the largest BLOB itself | `max(props, key=lambda p: p.area)` → then `.perimeter`, `.centroid` … |
 
 ## Worked example (2025-2 candy on conveyor belt)
 
