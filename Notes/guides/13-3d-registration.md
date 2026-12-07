@@ -68,7 +68,8 @@ vol = sitk.ReadImage("brain.nii.gz")
 imshow_orthogonal_view(vol)
 R = rotation_matrix(pitch=-30, roll=0, yaw=10)       # example angles: use the ones in the question. 4×4, lecture09 convention
 arr = sitk.GetArrayFromImage(vol)                    # to numpy for masks / MSE / NCC
-mask = morph(arr > otsu(arr), ("close", 5), ("erode", 3))   # 3D → uses ball()
+mask = morph(bin_img=arr > otsu(arr), op="close", radius=5)   # 3D → uses ball()
+mask = morph(bin_img=mask, op="erode", radius=3)
 np.mean((a[mask] - b[mask]) ** 2)                    # MSE in mask
 ```
 

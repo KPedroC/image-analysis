@@ -76,7 +76,8 @@ df["area"].max()                           # largest area
 
 ```python
 gray = load_gray("mm.jpg")
-clean = morph(gray < 0.65, ("close", 3), ("erode", 1))   # threshold, then morphology in order (see 01)
+clean = morph(bin_img=gray < 0.65, op="close", radius=3)   # threshold, then morphology in order (see 01)
+clean = morph(bin_img=clean, op="erode", radius=1)
 lab, df = blob_table(clean)                 # 147 BLOBs → "between 140 and 150" ✓
 _, kept = keep_blobs(lab, df, area=(100, None), circularity=(0.7, None))   # 42 → "between 40 and 45" ✓
 ```

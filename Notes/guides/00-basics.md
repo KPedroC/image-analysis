@@ -132,7 +132,7 @@ If a helper ever breaks, the plain library version does the same:
 | `load_dicom(p)` | `pydicom.dcmread(p).pixel_array.astype(float)` |
 | `stretch(img, a, b)` | `exposure.rescale_intensity(img.astype(float), out_range=(a, b))` |
 | `otsu(img)` | `filters.threshold_otsu(img)` |
-| `morph(b, ("close", 3))` | `morphology.closing(b, morphology.disk(3))` |
+| `morph(bin_img=b, op="close", radius=3)` | `morphology.closing(b, morphology.disk(3))` |
 | `blob_table(b)` | `measure.label(b)`, then `measure.regionprops(...)` |
 | `dice(a, b)` | `2 * (a & b).sum() / (a.sum() + b.sum())` |
 | `warp_ubyte(img, t)` | `img_as_ubyte(transform.warp(img, t.inverse))` |

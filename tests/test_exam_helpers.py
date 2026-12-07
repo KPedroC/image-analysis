@@ -52,6 +52,16 @@ def test_morph_dilate_then_erode():
     assert np.array_equal(morph(dilated, ("erode", 1)), img)
 
 
+def test_morph_op_radius_keywords():
+    img = np.zeros((7, 7), bool)
+    img[3, 3] = True
+    assert np.array_equal(morph(bin_img=img, op="dilate", radius=1), morph(img, ("dilate", 1)))
+    with pytest.raises(ValueError, match="unknown operation 'dilation'"):
+        morph(bin_img=img, op="dilation", radius=1)
+    with pytest.raises(ValueError, match="radius="):
+        morph(bin_img=img, op="dilate")
+
+
 # ---------------------------------------------------------------- BLOBs
 
 def two_squares():

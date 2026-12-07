@@ -83,7 +83,7 @@ The cell prints everything: limits, BLOB count, min/max area, HU stats, DICE.
 ```python
 img = load_dicom("1-353.dcm")
 gt = load_mask("vertebra_gt.png")
-seg = morph(img > 200, ("close", 3))             # threshold, then closing with disk(3)
+seg = morph(bin_img=img > 200, op="close", radius=3)   # threshold, then closing with disk(3)
 lab, df = blob_table(seg)                         # number the BLOBs + table of their areas: 30 BLOBs, areas 1 … 1467
 seg, kept = keep_blobs(lab, df, area=(500, None)) # keep area > 500 (None = no upper limit): 1 BLOB left
 dice(seg, gt)                                     # 0.73 → "between 0.70 and 0.75" ✓

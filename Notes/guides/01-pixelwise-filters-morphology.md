@@ -179,7 +179,7 @@ before         after                      before         after
 | opening | erosion then dilation | remove small white noise, keep big objects |
 | closing | dilation then erosion | fill small black holes inside objects |
 
-`clean = morph(binary, ("close", 3), ("erode", 6))`: closing with `disk(3)`, then erosion with `disk(6)`, **in this order**.
+`clean = morph(bin_img=binary, op="close", radius=3)`, then `clean = morph(bin_img=clean, op="erode", radius=6)`: closing with `disk(3)`, then erosion with `disk(6)`, **in this order**.
 
 ## How the exam asks it
 

@@ -39,6 +39,9 @@ No build system or linter. Tests: `pytest` from the repo root
 
 - `exam_helpers.py` — functions grouped by exam topic, section comments numbered like
   `Notes/exam-overview.md`. Images are `img[row, col]`; points are `(x, y) = (col, row)`.
+- In code examples (answers, notes, guides, template), pass arguments by keyword wherever the function
+  allows it: `stretch(gray, new_min=0.2, new_max=0.8)`, `binary_dilation(binary, footprint=disk(8))`,
+  not `stretch(gray, 0.2, 0.8)`. The first argument (the image/data) can stay positional.
 - `exam_template.ipynb` — one `## N. Topic` markdown + code cell per question type (own numbering,
   not the overview's), each with a `# --- parameters` block on top. Imports `exam_helpers` and
   reads `Exams/<exam>/data/...`, so run from the repo root.

@@ -156,24 +156,41 @@ def threshold(img, lo=None, hi=None):
     return out
 
 
-def morph(bin_img, *steps):
-    """Apply morphology steps in order. Disk in 2D, ball in 3D.
+MORPH_OPS = {
+    "close": closing,    # dilate, then erode: fills small holes and gaps
+    "open": opening,     # erode, then dilate: removes small specks
+    "erode": erosion,    # white shrinks
+    "dilate": dilation,  # white grows
+}
+
+
+def morph(bin_img, *steps, op=None, radius=None):
+    """Morphology with a disk (2D) or ball (3D) of the given radius.
 
     Args:
         bin_img: black/white image
-        *steps: (operation, radius) pairs; operation is "close", "open", "erode" or "dilate"
+        op: "close", "open", "erode" or "dilate"
+        radius: radius of the disk/ball
+        *steps: several (op, radius) pairs at once, run left to right (older style, still works)
 
     Returns:
         bool image.
 
     Example:
-        morph(b, ("close", 3), ("erode", 6))   # first close with disk(3), then erode with disk(6)
+        b = morph(bin_img=b, op="close", radius=3)   # one step per call, in the question's order
+        b = morph(bin_img=b, op="erode", radius=6)
+        morph(b, ("close", 3), ("erode", 6))         # same, older style
     """
-    ops = {"close": closing, "open": opening, "erode": erosion, "dilate": dilation}
+    if op is not None:
+        if radius is None:
+            raise ValueError("morph needs radius= together with op=")
+        steps = (*steps, (op, radius))
     out = bin_img.astype(bool)
-    for op, radius in steps:
-        footprint = disk(radius) if out.ndim == 2 else ball(radius)
-        out = ops[op](out, footprint).astype(bool)
+    for step_op, step_radius in steps:
+        if step_op not in MORPH_OPS:
+            raise ValueError(f"unknown operation {step_op!r}; use one of {list(MORPH_OPS)}")
+        footprint = disk(step_radius) if out.ndim == 2 else ball(step_radius)
+        out = MORPH_OPS[step_op](out, footprint).astype(bool)
     return out
 
 
