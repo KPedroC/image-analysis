@@ -12,7 +12,8 @@ No build system or linter. Tests: `pytest` from the repo root
 
 ## Environment
 
-- Conda env `image-analysis` under `~/miniforge3-dtu` (set in `.vscode/settings.json`).
+- Conda env `image-analysis` (Linux: `~/miniforge3-dtu`, Windows: `~/Miniconda3`). Pick it per machine
+  with VS Code's "Python: Select Interpreter"; `.vscode/settings.json` holds no machine paths.
 - `environment.yml` lists the packages, pinned to versions that pass `pytest` (solves on Linux and Windows). Create the env with
   `conda env create -f environment.yml`; add new packages there (pinned) when a notebook needs them.
 - Run notebooks with Jupyter (VS Code notebook UI or `jupyter lab`/`jupyter notebook`).

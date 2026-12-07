@@ -1,5 +1,6 @@
 """Hand-checkable cases for exam_helpers, plus the 2025-2 smoke test against the official key.
 Run from the repo root: pytest"""
+import os
 import re
 import subprocess
 import sys
@@ -255,7 +256,9 @@ def in_key(value, key):
 
 @pytest.mark.skipif(not (SMOKE.parent / "data").exists(), reason="2025-2 data missing")
 def test_smoke_2025_2_fall():
-    out = subprocess.run([sys.executable, str(SMOKE)], capture_output=True, text=True, cwd=REPO, timeout=600)
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8"}  # Windows pipes default to cp1252
+    out = subprocess.run([sys.executable, str(SMOKE)], capture_output=True, text=True, encoding="utf-8",
+                         cwd=REPO, env=env, timeout=600)
     assert out.returncode == 0, out.stderr
     rows = [line for line in out.stdout.splitlines() if "| key:" in line]
     assert len(rows) == 17
