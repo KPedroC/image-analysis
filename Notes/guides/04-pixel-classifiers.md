@@ -1,5 +1,7 @@
 # 04 · Pixel classifiers (minimum distance and parametric)
 
+**Practise:** [`Theme-Solutions/04-pixel-classifiers.ipynb`](../../Theme-Solutions/04-pixel-classifiers.ipynb): past 2021–2023 questions of this type, data already loaded.
+
 **What is this?**
 You want to sort pixels into groups, like "dark stripe" or "light stripe". You get example pixels of each group.
 From the examples you work out a cut-off number: below it is group A, above it is group B. The exam asks for that number.

@@ -1,5 +1,7 @@
 # 11 · Landmark registration
 
+**Practise:** [`Theme-Solutions/11-landmark-registration.ipynb`](../../Theme-Solutions/11-landmark-registration.ipynb): past 2021–2023 questions of this type, data already loaded.
+
 **What is this?**
 Someone marked the same spots on two pictures (like the tip of a nose). You want to move one picture so its spots land on the other's.
 You measure how far apart the spots are before and after moving. That measure is F, and smaller is better.

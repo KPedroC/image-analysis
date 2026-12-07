@@ -1,5 +1,7 @@
 # 08 · Gradient descent
 
+**Practise:** [`Theme-Solutions/08-gradient-descent.ipynb`](../../Theme-Solutions/08-gradient-descent.ipynb): past 2021–2023 questions of this type, data already loaded.
+
 **What is this?**
 You want the lowest point of a function. Picture yourself standing on a hill in thick fog.
 You feel which way is downhill and take a step, again and again until you reach the bottom. The exam asks where you are after some steps, or how many steps it takes.

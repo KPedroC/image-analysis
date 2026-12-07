@@ -1,5 +1,7 @@
 # 10 · NCC (normalised correlation coefficient)
 
+**Practise:** [`Theme-Solutions/10-ncc.ipynb`](../../Theme-Solutions/10-ncc.ipynb): past 2021–2023 questions of this type, data already loaded.
+
 **What is this?**
 NCC is one number that says how alike two images are.
 1 means the same pattern, 0 means nothing in common. Multiplying all pixels by the same number (e.g. a copy at half brightness) doesn't change it.

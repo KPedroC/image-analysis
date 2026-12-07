@@ -17,13 +17,13 @@ def check(name, value, expected):
 
 
 # ---- Candy sorting ------------------------------------------------------------
-rgb = load_rgb(f"{D}/candy/candy.jpg")
+rgb = io.imread(f"{D}/candy/candy.jpg")[..., :3]
 gray = load_gray(f"{D}/candy/candy.jpg")
 fg = gray < 0.6
 check("candy: foreground pixels (<0.6)", fg.sum(), "550.000–600.000")
-check("candy: Otsu threshold", round(otsu(gray), 3), "0.40–0.50")
+check("candy: Otsu threshold", round(threshold_otsu(gray), 3), "0.40–0.50")
 
-clean = morph(fg, ("close", 3), ("erode", 6))
+clean = erosion(closing(fg, footprint=disk(3)), footprint=disk(6))
 lab, df = blob_table(clean, rgb=rgb)
 check("candy: BLOBs after cleaning", len(df), "35–40")
 check("candy: 0.75 quantile of mean B", round(np.quantile(df["mean_B"], 0.75), 2), "65–75")
@@ -34,20 +34,20 @@ check("candy: PCA first 3 explain %", round(p["cum"][2] * 100, 2), "80–85")
 # Visual questions (PCA scatter, |PC1|>1.5 & |PC2|>2 BLOBs, furthest pair): plot p["proj"][:, :2] with --plot
 
 # ---- Change detection on CT ---------------------------------------------------
-train = [load_dicom(f"{D}/ct/1-0{i}.dcm") for i in range(20, 31)]
-test = load_dicom(f"{D}/ct/1-040.dcm")
+train = [pydicom.dcmread(f"{D}/ct/1-0{i}.dcm").pixel_array.astype(float) for i in range(20, 31)]
+test = pydicom.dcmread(f"{D}/ct/1-040.dcm").pixel_array.astype(float)
 bg = update_background(train, alpha=0.85)
 check("ct: max of background", round(bg.max(), 1), "1400–1600")
 check("ct: |test - bg| > 400 pixels", int((np.abs(test - bg) > 400).sum()), "8000–9000")
 bg_bin, test_bin = bg > 400, test > 400
-check("ct: DICE(bg>400, test>400)", round(dice(bg_bin, test_bin), 3), "0.20–0.30")
+check("ct: DICE(bg>400, test>400)", round(2 * (bg_bin & test_bin).sum() / (bg_bin.sum() + test_bin.sum()), 3), "0.20–0.30")
 _, ov = blob_table(bg_bin & test_bin)
 check("ct: largest overlap BLOB area", int(ov["area"].max()), "300–400")
 
 # ---- Candy quality control ----------------------------------------------------
-mm = load_rgb(f"{D}/candy/mm.jpg")
+mm = io.imread(f"{D}/candy/mm.jpg")[..., :3]
 mm_gray = load_gray(f"{D}/candy/mm.jpg")
-mm_bin = morph(mm_gray < 0.65, ("close", 3), ("erode", 1))
+mm_bin = erosion(closing(mm_gray < 0.65, footprint=disk(3)), footprint=disk(1))
 mm_lab, mm_df = blob_table(mm_bin)
 check("mm: BLOBs", len(mm_df), "140–150")
 cand_bin, cand = keep_blobs(mm_lab, mm_df, area=(100, None), circularity=(0.7, None))

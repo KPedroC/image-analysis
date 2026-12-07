@@ -1,5 +1,7 @@
 # 07 · Change detection
 
+**Practise:** [`Theme-Solutions/07-change-detection.ipynb`](../../Theme-Solutions/07-change-detection.ipynb): past 2021–2023 questions of this type, data already loaded.
+
 **What is this?**
 A camera looks at a scene that mostly stays the same. You keep a picture of what it normally looks like (the background).
 Each new picture is compared with the background. Pixels that are very different have changed: something moved there.
@@ -72,10 +74,10 @@ The "frames" here are CT slices (`.dcm` = DICOM medical image files, see [02 · 
 > "Background starts as 1-020.dcm, update with 1-021 … 1-030, α = 0.85. Max of the background? Compare 1-040 with it, threshold 400: how many changed pixels?"
 
 ```python
-frames = [load_dicom(f"1-0{i}.dcm") for i in range(20, 31)]
+frames = [pydicom.dcmread(f"1-0{i}.dcm").pixel_array.astype(float) for i in range(20, 31)]
 bg = update_background(frames, 0.85)
 bg.max()                                   # 1475 → "between 1400 and 1600" ✓
-(np.abs(load_dicom("1-040.dcm") - bg) > 400).sum()   # 8438 → "between 8000 and 9000" ✓
+(np.abs(pydicom.dcmread("1-040.dcm").pixel_array.astype(float) - bg) > 400).sum()   # 8438 → "between 8000 and 9000" ✓
 ```
 
 ## From the course

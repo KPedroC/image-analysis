@@ -1,5 +1,7 @@
 # 12 · 2D transforms: rotate, move, scale
 
+**Practise:** [`Theme-Solutions/12-2d-transforms.ipynb`](../../Theme-Solutions/12-2d-transforms.ipynb): past 2021–2023 questions of this type, data already loaded.
+
 **What is this?**
 Move, turn or resize a whole picture, or just some points in it.
 Each move can be written as a small table of numbers (a matrix). Doing two moves after each other = multiplying their tables.

@@ -33,33 +33,14 @@ def test_load_gray_keeps_gray_stored_as_rgb(tmp_path):
 
 # ---------------------------------------------------------------- pixelwise / morphology
 
-def test_stretch():
-    assert stretch(np.array([2, 4, 6])) == approx([0, 0.5, 1])
-    assert stretch(np.array([2, 4, 6]), 10, 20) == approx([10, 15, 20])
-
-
-def test_threshold_is_strict():
-    img = np.array([1, 2, 3])
-    assert threshold(img, lo=1, hi=3).tolist() == [False, True, False]
-    assert threshold(img, lo=1).tolist() == [False, True, True]
-
-
-def test_morph_dilate_then_erode():
+def test_real_calls_used_instead_of_helpers():
+    # the pixelwise steps use library calls directly; check they behave as the notes say
+    assert rescale_intensity(np.array([2.0, 4, 6]), out_range=(10, 20)) == approx([10, 15, 20])
     img = np.zeros((7, 7), bool)
     img[3, 3] = True
-    dilated = morph(img, ("dilate", 1))
-    assert dilated.sum() == 5  # disk(1) is a plus
-    assert np.array_equal(morph(dilated, ("erode", 1)), img)
-
-
-def test_morph_op_radius_keywords():
-    img = np.zeros((7, 7), bool)
-    img[3, 3] = True
-    assert np.array_equal(morph(bin_img=img, op="dilate", radius=1), morph(img, ("dilate", 1)))
-    with pytest.raises(ValueError, match="unknown operation 'dilation'"):
-        morph(bin_img=img, op="dilation", radius=1)
-    with pytest.raises(ValueError, match="radius="):
-        morph(bin_img=img, op="dilate")
+    dilated = dilation(img, footprint=disk(1))
+    assert dilated.dtype == bool and dilated.sum() == 5  # disk(1) is a plus
+    assert np.array_equal(erosion(dilated, footprint=disk(1)), img)
 
 
 # ---------------------------------------------------------------- BLOBs
@@ -78,10 +59,6 @@ def test_blob_table_and_keep_blobs():
     assert (big["row"], big["col"]) == (6, 6)
     kept_img, kept = keep_blobs(lab, df, area=(5, None))
     assert len(kept) == 1 and kept_img.sum() == 9
-
-
-def test_dice():
-    assert dice(np.array([1, 1, 0, 0]), np.array([1, 0, 1, 0])) == 0.5
 
 
 # ---------------------------------------------------------------- pixel classifiers

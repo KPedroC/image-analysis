@@ -1,5 +1,7 @@
 # 17 · Dynamic programming path and Hough transform
 
+**Practise:** [`Theme-Solutions/17-dp-hough.ipynb`](../../Theme-Solutions/17-dp-hough.ipynb): past 2021–2023 questions of this type, data already loaded.
+
 ## Part 1: shortest path (dynamic programming)
 
 **What is this?**

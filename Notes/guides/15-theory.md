@@ -1,5 +1,7 @@
 # 15 · Theory: facts for the no-code questions
 
+**Practise:** [`Theme-Solutions/15-theory.ipynb`](../../Theme-Solutions/15-theory.ipynb): past 2021–2023 questions of this type, data already loaded.
+
 **What is this?**
 One to three questions per exam need no code. They test whether you know what each method is used for.
 Learn the one-line description of each method below. The "why" column helps you reason instead of memorising.

@@ -108,34 +108,40 @@ gray (0–1)                gray > 0.5              binary.sum()
 ```
 
 
-`exam_helpers.py` (repo root) holds ready-made functions like `load_gray`, `otsu`, `blob_table`:
+`from exam_helpers import *` gives you the libraries plus a few ready-made helpers:
 
 ```python
 from exam_helpers import *
-img = load_gray("photo.png")     # colour → gray (0–1). Gray file → unchanged (0–255)
-rgb = load_rgb("photo.png")      # keeps colour: rgb[..., 0] = red, [..., 1] = green, [..., 2] = blue
+rgb = io.imread("photo.png")     # the file as stored: colour → (rows, cols, 3), gray → (rows, cols), 0–255
+img = load_gray("photo.png")     # helper: colour → gray (0–1). Gray file → unchanged (0–255)
 quick_look(img)                  # prints shape, type, min, max, mean and shows the image
 binary = img > 0.5               # threshold → True/False image
 binary.sum()                     # how many True (foreground) pixels (True counts as 1)
 ```
 
-### Where does a function come from?
+### Real call or helper?
 
-- **No prefix** (`stretch`, `otsu`, `morph`, `blob_table`, `dice`, `pca_table`…) → our own `exam_helpers.py`. Not part of any library. Each one is a few lines around the libraries below; open the file to see exactly what it does.
-- **With a prefix** (`np.`, `io.`, `measure.`, `filters.`, `sitk.`…) → a real library, as used in the course exercises.
+**Rule:** if one library call or one numpy line does the step, use that call. A helper exists only where it saves several steps or hides a trap (sorting, x/y swaps, 1-based coordinates).
 
-If a helper ever breaks, the plain library version does the same:
-
-| Helper | Plain library version |
+| Step | Real call (use this) |
 |---|---|
-| `load_gray(p)` | `color.rgb2gray(io.imread(p))` (only for colour images) |
-| `load_dicom(p)` | `pydicom.dcmread(p).pixel_array.astype(float)` |
-| `stretch(img, a, b)` | `exposure.rescale_intensity(img.astype(float), out_range=(a, b))` |
-| `otsu(img)` | `filters.threshold_otsu(img)` |
-| `morph(bin_img=b, op="close", radius=3)` | `morphology.closing(b, morphology.disk(3))` |
-| `blob_table(b)` | `measure.label(b)`, then `measure.regionprops(...)` |
-| `dice(a, b)` | `2 * (a & b).sum() / (a.sum() + b.sum())` |
-| `warp_ubyte(img, t)` | `img_as_ubyte(transform.warp(img, t.inverse))` |
+| load a photo | `io.imread(p)` (add `[..., :3]` if it has a 4th transparency channel) |
+| load a CT slice | `pydicom.dcmread(p).pixel_array.astype(float)` (Hounsfield units) |
+| linear stretch | `rescale_intensity(img.astype(float), out_range=(a, b))` |
+| Otsu | `threshold_otsu(img)` |
+| threshold between two values | `(img > a) & (img < b)` |
+| morphology | `erosion`, `dilation`, `opening`, `closing` with `footprint=disk(r)` |
+| DICE | `2 * (a & b).sum() / (a.sum() + b.sum())` |
+
+| Helper (no prefix, from `exam_helpers.py`) | What it saves you |
+|---|---|
+| `load_gray(p)` | handles gray images saved as 3 equal channels |
+| `load_mask(p)` | ROI/mask files in any format → True/False |
+| `blob_table(b)` | `measure.label` + `regionprops` + a table of area, perimeter, circularity… |
+| `pca_table(x)` | centre, scale, covariance, eigenvectors **sorted**, projections |
+| `warp_ubyte(img, t)` | `img_as_ubyte(transform.warp(img, t.inverse))`: the inverse is easy to forget |
+
+Open `exam_helpers.py` (or `help(name)`) to see exactly what a helper does.
 
 ## Check first, every time
 

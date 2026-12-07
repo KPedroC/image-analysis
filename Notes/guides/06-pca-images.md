@@ -1,5 +1,7 @@
 # 06 · PCA on images
 
+**Practise:** [`Theme-Solutions/06-pca-images.ipynb`](../../Theme-Solutions/06-pca-images.ipynb): past 2021–2023 questions of this type, data already loaded.
+
 **What is this?**
 The same PCA as in [05 · PCA on a table](05-pca-table.md), but each row of the table is a whole photo.
 Reminder: PCA finds the few directions in which the rows differ the most, and gives each row a coordinate along them.

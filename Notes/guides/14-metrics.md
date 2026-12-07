@@ -1,5 +1,7 @@
 # 14 · Metrics: how good is a detector?
 
+**Practise:** [`Theme-Solutions/14-metrics.ipynb`](../../Theme-Solutions/14-metrics.ipynb): past 2021–2023 questions of this type, data already loaded.
+
 **What is this?**
 A detector (a program that says "yes, this is a cell" or "no") finds things, but sometimes it's wrong: it misses some, and it finds some that aren't there.
 You compare it to the right answers (from an expert) and turn the counts into scores between 0 and 1 (or percentages).

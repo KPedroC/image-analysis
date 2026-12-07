@@ -1,5 +1,7 @@
 # 02 · CT segmentation + DICE
 
+**Practise:** [`Theme-Solutions/02-ct-segmentation.ipynb`](../../Theme-Solutions/02-ct-segmentation.ipynb): past 2021–2023 questions of this type, data already loaded.
+
 **What is this?**
 A CT scan is a 3D X-ray of the body, viewed as 2D slices (images). In a CT scan, each organ has its own brightness. So you can cut out an organ by keeping only the pixels in its brightness range.
 Then you clean up the result and check it against an expert's drawing. The check gives a score from 0 (no match) to 1 (perfect): the DICE score.
@@ -27,7 +29,7 @@ CT slice → threshold "between" → clean (morphology) → BLOBs → keep right
 
 | Word | Meaning |
 |---|---|
-| DICOM (`.dcm`) | the scan file. `load_dicom(path)` gives the pixel values |
+| DICOM (`.dcm`) | the scan file. `pydicom.dcmread(path).pixel_array.astype(float)` gives the pixel values |
 | Hounsfield units (HU) | the scale of CT values = how dense the tissue is (week 1 slides): air −1000, fat ≈ −120, water 0, bone 400+. Soft tissue / organs sit a bit above 0 |
 | mask | True/False image, same size as the scan. True (white) = the pixels of interest (see 00) |
 | ROI (region of interest) | a mask image: white where the expert marked a tissue. `img[roi]` = the HU values of just those pixels |
@@ -81,12 +83,12 @@ The cell prints everything: limits, BLOB count, min/max area, HU stats, DICE.
 > "Pixels with HU above 200 are foreground. Closing with disk radius 3. BLOB analysis; keep BLOBs with area above 500. What are the min/max areas? What is the DICE?"
 
 ```python
-img = load_dicom("1-353.dcm")
+img = pydicom.dcmread("1-353.dcm").pixel_array.astype(float)
 gt = load_mask("vertebra_gt.png")
-seg = morph(bin_img=img > 200, op="close", radius=3)   # threshold, then closing with disk(3)
+seg = closing(img > 200, footprint=disk(3))         # threshold, then closing with disk(3)
 lab, df = blob_table(seg)                         # number the BLOBs + table of their areas: 30 BLOBs, areas 1 … 1467
 seg, kept = keep_blobs(lab, df, area=(500, None)) # keep area > 500 (None = no upper limit): 1 BLOB left
-dice(seg, gt)                                     # 0.73 → "between 0.70 and 0.75" ✓
+2 * (seg & gt).sum() / (seg.sum() + gt.sum())     # 0.73 → "between 0.70 and 0.75" ✓
 img[seg].mean(), img[seg].std()                   # HU under the final mask: 374, 224 → "[350, 400] and [220, 230]" ✓
 ```
 
@@ -98,7 +100,7 @@ img[seg].mean(), img[seg].std()                   # HU under the final mask: 374
 ## Traps
 
 - Limits from an ROI use the **ROI** pixels (`img[roi]`), not the whole image
-- "Between t1 and t2" is strict: `t1 < value < t2` (`threshold(img, lo=t1, hi=t2)` does this)
+- "Between t1 and t2" is strict: `t1 < value < t2` (`(img > t1) & (img < t2)`)
 - Do the morphology in the exact order of the text
 - Area in cm²: number of pixels × area of one pixel. The question gives the pixel size, e.g. 0.78 mm = 0.078 cm → one pixel = 0.078 × 0.078 cm²
 - DICE needs both masks as True/False of the same shape

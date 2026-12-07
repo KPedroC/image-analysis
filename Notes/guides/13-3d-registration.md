@@ -1,5 +1,7 @@
 # 13 · 3D registration (SimpleITK)
 
+**Practise:** [`Theme-Solutions/13-3d-registration.ipynb`](../../Theme-Solutions/13-3d-registration.ipynb): past 2021–2023 questions of this type, data already loaded.
+
 **What is this?**
 The same as moving 2D pictures, but now with 3D scans (a stack of slices, like a loaf of bread).
 You turn and shift one scan until it lines up with another. You check the result by looking at three cuts through the middle.
@@ -68,8 +70,8 @@ vol = sitk.ReadImage("brain.nii.gz")
 imshow_orthogonal_view(vol)
 R = rotation_matrix(pitch=-30, roll=0, yaw=10)       # example angles: use the ones in the question. 4×4, lecture09 convention
 arr = sitk.GetArrayFromImage(vol)                    # to numpy for masks / MSE / NCC
-mask = morph(bin_img=arr > otsu(arr), op="close", radius=5)   # 3D → uses ball()
-mask = morph(bin_img=mask, op="erode", radius=3)
+mask = closing(arr > threshold_otsu(arr), footprint=ball(5))   # 3D → ball instead of disk
+mask = erosion(mask, footprint=ball(3))
 np.mean((a[mask] - b[mask]) ** 2)                    # MSE in mask
 ```
 

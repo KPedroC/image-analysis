@@ -117,7 +117,7 @@ red = (rgb[..., 0] > 100) & (rgb[..., 1] < 100) & (rgb[..., 2] < 100)       # on
 prewitt(gray), prewitt_h(gray)
 img_as_ubyte(gaussian(gray, sigma=3))
 median(gray, footprint=np.ones((8, 8)))
-binary_erosion / binary_dilation / binary_opening / binary_closing (bin_img, disk(r))
+erosion / dilation / opening / closing (bin_img, footprint=disk(r))    # skimage.morphology
 ```
 
 - "Above the threshold = foreground" vs "below": read carefully
@@ -131,11 +131,11 @@ img = dicom.dcmread(f).pixel_array               # course data is already in HU
 vals = img[io.imread(roi) > 0]
 mu, sd = vals.mean(), vals.std()
 seg = (img > mu - sd) & (img < mu + sd)          # or fixed limits from the text
-seg = binary_closing(seg, disk(3)); seg = binary_opening(seg, disk(5))
+seg = closing(seg, footprint=disk(3)); seg = opening(seg, footprint=disk(5))
 lab = measure.label(seg); props = measure.regionprops(lab)
 keep = [p.label for p in props if a_min < p.area < a_max and p.perimeter > p_min]
 seg = np.isin(lab, keep)
-dice = 1 - distance.dice(seg.ravel(), gt.ravel())      # scipy.spatial.distance
+dice = 2 * (seg & gt).sum() / (seg.sum() + gt.sum())
 area_cm2 = seg.sum() * 0.078 * 0.078                    # pixel 0.78 mm → 0.078 cm
 ```
 
@@ -328,7 +328,7 @@ vals = ndimage.map_coordinates(img, [rows, cols], order=1)   # bilinear
 **They usually ask:** which ortho view matches · affine matrix from roll/pitch/yaw + translation · estimated Euler parameters · MSE/NCC inside a mask · stitching/blending
 
 - Reuse `lecture09`: `imshow_orthogonal_view`, rotation matrix helpers, `ImageRegistrationMethod`
-- Masks on volumes: `sitk.GetArrayFromImage` → numpy → `threshold_otsu`, `binary_closing(ball(5))`, `binary_erosion(ball(3))`
+- Masks on volumes: `sitk.GetArrayFromImage` → numpy → `threshold_otsu`, `closing(mask, footprint=ball(5))`, `erosion(mask, footprint=ball(3))`
 - `transform.SetTranslation([...])` takes a list, not a numpy array
 - Seen in: 2023-1, 2023-2, 2024-1, 2025-2
 

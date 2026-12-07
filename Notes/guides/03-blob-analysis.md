@@ -1,5 +1,7 @@
 # 03 · BLOB analysis
 
+**Practise:** [`Theme-Solutions/03-blob-analysis.ipynb`](../../Theme-Solutions/03-blob-analysis.ipynb): past 2021–2023 questions of this type, data already loaded.
+
 **What is this?**
 After you make a black-and-white image, you have white spots. Each separate white spot is a BLOB.
 The computer can count the spots and measure each one (size, outline, roundness). Then you keep only the spots you want, like "only the round ones".
@@ -76,8 +78,8 @@ df["area"].max()                           # largest area
 
 ```python
 gray = load_gray("mm.jpg")
-clean = morph(bin_img=gray < 0.65, op="close", radius=3)   # threshold, then morphology in order (see 01)
-clean = morph(bin_img=clean, op="erode", radius=1)
+clean = closing(gray < 0.65, footprint=disk(3))   # threshold, then morphology in order (see 01)
+clean = erosion(clean, footprint=disk(1))
 lab, df = blob_table(clean)                 # 147 BLOBs → "between 140 and 150" ✓
 _, kept = keep_blobs(lab, df, area=(100, None), circularity=(0.7, None))   # 42 → "between 40 and 45" ✓
 ```

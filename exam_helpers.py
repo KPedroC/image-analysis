@@ -2,6 +2,16 @@
 
 Translate each step of a question 1:1 into a call. Section numbers match Notes/exam-overview.md.
 Conventions: images are indexed img[row, col]; points/landmarks are (x, y) = (col, row).
+
+A helper exists only where it saves several steps or hides a trap (sorting, x/y swaps, 1-based
+coordinates). If one library call or numpy line does the job, use that call directly: the imports
+below make the common ones available through `from exam_helpers import *`, e.g.
+    pydicom.dcmread(p).pixel_array.astype(float)              # CT slice in HU
+    rescale_intensity(img.astype(float), out_range=(lo, hi))  # linear histogram stretch
+    threshold_otsu(gray)                                      # Otsu threshold
+    (img > lo) & (img < hi)                                   # threshold with two limits
+    closing(binary, footprint=disk(3))                        # morphology: erosion / dilation / opening / closing
+    2 * (a & b).sum() / (a.sum() + b.sum())                   # DICE
 """
 import numpy as np
 import pandas as pd
@@ -10,25 +20,14 @@ from scipy import ndimage
 from scipy.stats import norm
 from skimage import io, measure, color
 from skimage.util import img_as_ubyte
-from skimage.filters import threshold_otsu
-from skimage.morphology import disk, ball, closing, opening, erosion, dilation
+import pydicom
+from skimage.exposure import rescale_intensity
+from skimage.filters import threshold_otsu, prewitt, prewitt_h, prewitt_v, sobel, gaussian, median
+from skimage.morphology import disk, ball, footprint_rectangle, erosion, dilation, opening, closing
 from skimage.transform import SimilarityTransform, EuclideanTransform, AffineTransform, warp
 
 
 # ---------------------------------------------------------------- loading / looking
-
-def load_rgb(path):
-    """Load a colour image as RGB (drops a 4th alpha channel if there is one).
-
-    Args:
-        path: image file, e.g. "data/candy.jpg"
-
-    Returns:
-        array (rows, cols, 3), usually uint8 0–255.
-    """
-    img = io.imread(path)
-    return img[..., :3] if img.ndim == 3 else img
-
 
 def load_gray(path):
     """Load an image as one gray channel.
@@ -48,19 +47,6 @@ def load_gray(path):
             return rgb[..., 0]
         return color.rgb2gray(rgb)
     return img
-
-
-def load_dicom(path):
-    """Load one CT slice (.dcm).
-
-    Args:
-        path: DICOM file, e.g. "data/1-001.dcm"
-
-    Returns:
-        2D float array in Hounsfield units (air −1000, water 0, bone 400+).
-    """
-    import pydicom
-    return pydicom.dcmread(path).pixel_array.astype(float)
 
 
 def load_mask(path):
@@ -104,95 +90,6 @@ def show(*imgs, titles=None, cmap="gray"):
 
 
 # ---------------------------------------------------------------- 1. pixelwise / morphology
-
-def stretch(img, new_min=0.0, new_max=1.0):
-    """Linear histogram stretch: darkest pixel → new_min, brightest → new_max, the rest in a straight line.
-
-    Args:
-        img: gray image (any dtype)
-        new_min, new_max: the new range from the question, e.g. 0.1 and 0.6, or 0 and 255
-
-    Returns:
-        float image.
-
-    Example:
-        stretch(gray, 0.1, 0.6)
-    """
-    img = img.astype(float)
-    return (img - img.min()) / (img.max() - img.min()) * (new_max - new_min) + new_min
-
-
-def otsu(img):
-    """Otsu's automatic threshold (= skimage.filters.threshold_otsu).
-
-    Args:
-        img: gray image
-
-    Returns:
-        the threshold value. Foreground is then usually img > value.
-    """
-    return threshold_otsu(img)
-
-
-def threshold(img, lo=None, hi=None):
-    """Black/white image from one or two thresholds (strict: lo < img < hi).
-
-    Args:
-        img: gray image
-        lo: keep pixels above this (None = no lower limit)
-        hi: keep pixels below this (None = no upper limit)
-
-    Returns:
-        bool image, True = kept.
-
-    Example:
-        threshold(ct, lo=100, hi=250)
-    """
-    out = np.ones(img.shape, bool)
-    if lo is not None:
-        out &= img > lo
-    if hi is not None:
-        out &= img < hi
-    return out
-
-
-MORPH_OPS = {
-    "close": closing,    # dilate, then erode: fills small holes and gaps
-    "open": opening,     # erode, then dilate: removes small specks
-    "erode": erosion,    # white shrinks
-    "dilate": dilation,  # white grows
-}
-
-
-def morph(bin_img, *steps, op=None, radius=None):
-    """Morphology with a disk (2D) or ball (3D) of the given radius.
-
-    Args:
-        bin_img: black/white image
-        op: "close", "open", "erode" or "dilate"
-        radius: radius of the disk/ball
-        *steps: several (op, radius) pairs at once, run left to right (older style, still works)
-
-    Returns:
-        bool image.
-
-    Example:
-        b = morph(bin_img=b, op="close", radius=3)   # one step per call, in the question's order
-        b = morph(bin_img=b, op="erode", radius=6)
-        morph(b, ("close", 3), ("erode", 6))         # same, older style
-    """
-    if op is not None:
-        if radius is None:
-            raise ValueError("morph needs radius= together with op=")
-        steps = (*steps, (op, radius))
-    out = bin_img.astype(bool)
-    for step_op, step_radius in steps:
-        if step_op not in MORPH_OPS:
-            raise ValueError(f"unknown operation {step_op!r}; use one of {list(MORPH_OPS)}")
-        footprint = disk(step_radius) if out.ndim == 2 else ball(step_radius)
-        out = MORPH_OPS[step_op](out, footprint).astype(bool)
-    return out
-
 
 # ---------------------------------------------------------------- 3. BLOB analysis
 
@@ -254,16 +151,6 @@ def keep_blobs(label_img, df, area=None, perimeter=None, circularity=None):
     kept = df[keep]
     print(f"BLOBs kept: {len(kept)} of {len(df)}")
     return np.isin(label_img, kept["label"].values), kept
-
-
-def dice(a, b):
-    """DICE score = 2·|A and B| / (|A| + |B|). 1 = identical, 0 = no overlap.
-
-    Args:
-        a, b: two masks of the same size (e.g. your segmentation and the ground truth)
-    """
-    a, b = a.astype(bool), b.astype(bool)
-    return 2 * np.sum(a & b) / (a.sum() + b.sum())
 
 
 # ---------------------------------------------------------------- 4. pixel classifiers

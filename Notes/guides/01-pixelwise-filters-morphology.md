@@ -1,5 +1,7 @@
 # 01 · Building blocks: threshold, Otsu, stretch, filters, morphology
 
+**Practise:** [`Theme-Solutions/01-pixelwise-filters-morphology.ipynb`](../../Theme-Solutions/01-pixelwise-filters-morphology.ipynb): past 2021–2023 questions of this type, data already loaded.
+
 **What is this?**
 Small tools you use in almost every exam question: make an image black and white, blur it, find edges, clean up spots.
 On their own they're easy. The exam chains several of them.
@@ -22,7 +24,7 @@ On their own they're easy. The exam chains several of them.
 📑 Slides: [week 3 p57–59](../../Lecture-Slides/week03a-pixelwise-colour.pdf#page=57) (thresholding, choosing T from the histogram)
 
 - Pick a number (the threshold). Pixels above it become white (True), the rest black (False).
-- `binary = gray > 0.6` or "between": `threshold(img, lo=100, hi=250)` (keeps `100 < value < 250`, strict)
+- `binary = gray > 0.6` or "between": `(img > 100) & (img < 250)` (strict: `100 < value < 250`)
 - Count white pixels: `binary.sum()`
 
 `.` = black (False) · `#` = white (True):
@@ -53,7 +55,7 @@ how many pixels
 ```
 (Slides: Otsu tries every t and picks the one where the spread of values (variance) **inside** each group is smallest. Small spread = each group is tight = a clean split.)
 
-- `t = otsu(gray)` → then `binary = gray > t`
+- `t = threshold_otsu(gray)` → then `binary = gray > t`
 - The exam asks "What is the threshold found by Otsu?": just print `t`.
 
 ## 3. Histogram stretch: use the full brightness range
@@ -62,7 +64,7 @@ how many pixels
 
 - Why: if an image only uses a narrow range (e.g. 32–208), stretching spreads it out → more contrast.
 - Moves the darkest pixel to a new min and the brightest to a new max, everything else in between in a straight line.
-- "minimum 0.1 and maximum 0.6" → `s = stretch(gray, 0.1, 0.6)`
+- "minimum 0.1 and maximum 0.6" → `s = rescale_intensity(gray.astype(float), out_range=(0.1, 0.6))`
 - Formula if you need it: `new = (old − min) / (max − min) * (new_max − new_min) + new_min`
   - `old` = pixel value now, `new` = pixel value after
   - `min`, `max` = darkest / brightest value in the image now
@@ -179,14 +181,14 @@ before         after                      before         after
 | opening | erosion then dilation | remove small white noise, keep big objects |
 | closing | dilation then erosion | fill small black holes inside objects |
 
-`clean = morph(bin_img=binary, op="close", radius=3)`, then `clean = morph(bin_img=clean, op="erode", radius=6)`: closing with `disk(3)`, then erosion with `disk(6)`, **in this order**.
+`clean = closing(binary, footprint=disk(3))`, then `clean = erosion(clean, footprint=disk(6))`: closing with `disk(3)`, then erosion with `disk(6)`, **in this order**.
 
 ## How the exam asks it
 
 - "How many foreground pixels after …?" → do every step, then `.sum()`
-- "What is the threshold found by Otsu?" → `otsu(gray)`
+- "What is the threshold found by Otsu?" → `threshold_otsu(gray)`
 - "What is the pixel value at (row, col) after filtering?" → filter, then `img_as_ubyte(result)[row, col]` if they say "convert to bytes" (`img_as_ubyte` turns 0–1 floats into 0–255 whole numbers)
-- "What is the average after stretching?" → `stretch(...).mean()`
+- "What is the average after stretching?" → `rescale_intensity(...).mean()`
 
 ## Worked example (2025-2 candy)
 
@@ -196,7 +198,7 @@ before         after                      before         after
 gray = load_gray("candy.jpg")
 fg = gray < 0.6          # below!
 fg.sum()                 # 572 790  → answer "between 550.000 and 600.000" ✓
-otsu(gray)               # 0.45     → answer "between 0.40 and 0.50" ✓
+threshold_otsu(gray)     # 0.45     → answer "between 0.40 and 0.50" ✓
 ```
 
 ## From the course
