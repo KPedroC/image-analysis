@@ -68,18 +68,64 @@ black class range = [0, 124]      white class range = ]124, 255]
 - "How many pixels inside the mask are classified as X?"
 - 🖼 "Which image shows the classification?"
 
-## How to solve it
+## How to solve it: 5 moves
 
-Template: **5. Pixel classifiers**. Put each class's training values in `classes = {...}`. It prints the means, stds, both thresholds and pixel counts.
+```
+training values per class → mean + std → sort by mean → threshold (min-distance OR parametric) → class ranges / count
+```
+
+**1. Training values: one flat list per class**
+The examples come as masks (most common), as a label image (`roi == 90`) or as numbers in the text / a text file.
 
 ```python
-v1 = img[io.imread("classA.png") > 0].astype(float)   # training values of class A
-v2 = img[io.imread("classB.png") > 0].astype(float)
-m1, s1 = v1.mean(), v1.std()     # mean and std of each class
-m2, s2 = v2.mean(), v2.std()
-(m1 + m2) / 2                    # minimum distance: halfway between the means
-gauss_thresholds(v1, v2)         # parametric: where the Gaussians cross (helper)
+myo = ct[io.imread(D + "MyocardiumROI.png") > 0]    # HU values of the myocardium examples
+blood = ct[io.imread(D + "BloodROI.png") > 0]       # HU values of the blood examples
 ```
+
+Same `img[mask]` trick as in CT (02): the result is a flat list of values.
+
+**2. Mean and std per class**
+
+```python
+m1, s1 = myo.mean(), myo.std()
+m2, s2 = blood.mean(), blood.std()
+print("myo:", m1, s1, "blood:", m2, s2)
+```
+
+**3. Sort the classes by mean**
+Thresholds only go between **neighbouring** classes on the number line. With 3 classes (e.g. fat < liver < bone) you get 2 thresholds: fat|liver and liver|bone. Never fat|bone.
+
+```
+  fat         liver              bone
+───●────|──────●───────|───────────●───→ value
+       t1              t2
+```
+
+**4a. Minimum distance: halfway between the two means**
+A pixel goes to the class whose mean is closest. The switch point is exactly in the middle:
+
+```python
+t = (m1 + m2) / 2
+```
+
+**4b. Parametric: where the two bell curves cross**
+Each class becomes a bell curve (Gaussian) from its μ and σ. A pixel goes to the class whose curve is **higher** at its value. Try every value between the two means and find where the other curve takes over:
+
+```python
+# class A must be the one with the smaller mean
+r = np.arange(m1, m2, 0.01)          # candidate values from mean A to mean B
+a = norm.pdf(r, m1, s1)              # height of A's bell curve at each value
+b = norm.pdf(r, m2, s2)              # height of B's bell curve
+t = r[np.argmax(b > a)]              # first value where B is higher = the threshold
+print("parametric threshold:", t)
+```
+
+`np.argmax` on a True/False list gives the position of the **first True**. Some questions ask for the curve heights at one value ("value 38: what are the two Gaussians?"): that's just `norm.pdf(38, m1, s1)` and `norm.pdf(38, m2, s2)`.
+
+**5. Answer: class ranges or counts**
+- "Class range of A" → from the lower edge to `t`: e.g. black = [0, 124]
+- "How many pixels are classified as B?" → `((img > t1) & (img <= t2)).sum()`
+- 🖼 "Which image shows the classification?" → make the class masks and look with `plt.imshow`
 
 ## Worked example (2024-1 zebra)
 
@@ -90,7 +136,9 @@ img = load_gray("Zebra.png")              # gray stored as RGB → raw 0–255 k
 black = img[io.imread("Zebra_blackStripes.png") > 0]
 white = img[io.imread("Zebra_whiteStripes.png") > 0]
 black.mean(), black.std(), white.mean(), white.std()     # (mean ± std) black 33.4 ± 36.7, white 186.6 ± 23.6 → "[180,190] and [20,30]" ✓
-gauss_thresholds(black, white)            # 124 → black class range [0, 124] ✓
+r = np.arange(black.mean(), white.mean(), 0.01)
+t = r[np.argmax(norm.pdf(r, white.mean(), white.std()) > norm.pdf(r, black.mean(), black.std()))]
+t                                         # 124 → black class range [0, 124] ✓
 (black.mean() + white.mean()) / 2         # 110 (what a minimum-distance question would want)
 ```
 
