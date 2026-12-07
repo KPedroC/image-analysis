@@ -12,12 +12,19 @@ Course exercises and exam prep.
    git clone https://github.com/KPedroC/image-analysis.git
    cd image-analysis
    conda env create -f environment.yml
-   conda activate DTU-test
+   conda activate image-analysis
    pytest            # all tests passed = ready
    ```
-3. Open the folder in VS Code and pick the `DTU-test` interpreter/kernel.
+3. Open the folder in VS Code and pick the `image-analysis` interpreter/kernel.
 
 For the exam (offline): set up and run `pytest` beforehand.
+
+## Updating (other PC)
+
+```bash
+git pull
+conda env update -f environment.yml --prune   # only needed when environment.yml changed
+```
 
 ## Where to start
 

@@ -1,5 +1,5 @@
 # Versions pinned to the setup that passes `pytest`. Works on Linux, macOS and Windows.
-name: DTU-test
+name: image-analysis
 channels:
   - conda-forge
 dependencies:

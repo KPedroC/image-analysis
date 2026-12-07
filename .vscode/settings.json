@@ -2,7 +2,7 @@
     "python-envs.defaultEnvManager": "ms-python.python:conda",
     "python-envs.defaultPackageManager": "ms-python.python:conda",
     "python.condaPath": "/home/kpedroc/miniforge3-dtu/bin/conda",
-    "python.defaultInterpreterPath": "/home/kpedroc/miniforge3-dtu/envs/DTU-test/bin/python",
+    "python.defaultInterpreterPath": "/home/kpedroc/miniforge3-dtu/envs/image-analysis/bin/python",
     "python.testing.pytestArgs": ["tests"],
     "python.testing.pytestEnabled": true,
     "python.testing.unittestEnabled": false
