@@ -256,6 +256,31 @@ rescale_intensity(gray, out_range=(0.2, 0.8))
 
 Positional arguments must come before keyword arguments: `f(img, footprint=disk(3))` works, `f(footprint=disk(3), img)` doesn't.
 
+### `@` = matrix multiplication (many dot products at once)
+
+```python
+np.array([1, 2, 3]) @ np.array([4, 5, 6])   # 1·4 + 2·5 + 3·6 = 32 (dot product)
+projected = data @ vectors                  # (BLOBs × features) @ (features × PCs) → (BLOBs × PCs)
+```
+
+`*` is different: it multiplies element by element. For `@` the inner sizes must match: `(36 × 9) @ (9 × 9)` works.
+
+### Only the last line of a cell is shown
+
+```python
+np.quantile(mean_B, 0.75)        # in the middle of a cell: computed, but NOT shown
+print("Q4:", np.quantile(mean_B, 0.75))   # always shown
+```
+
+### Don't name a variable like a function
+
+```python
+closing = closing(binary, footprint=disk(3))   # ✗ closing is now an image, not the function
+closed = closing(binary, footprint=disk(3))    # ✓
+```
+
+After the ✗ line, the next `closing(...)` gives `'numpy.ndarray' object is not callable`. Fix the name, then restart the kernel.
+
 ### `**` = power, `np.sqrt` = square root
 
 ```python
