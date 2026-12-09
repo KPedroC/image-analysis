@@ -379,6 +379,7 @@ A dark photo has its bars piled up on the left, a bright one on the right. Otsu'
 ### homogeneous coordinates
 **In short:** writing a point (x, y) as (x, y, 1) so that shift, rotation and scaling can all be done with one 3 × 3 matrix.
 Without the extra 1, a shift can't be written as a matrix multiplication. With it, you can chain transforms by multiplying matrices: `M = R @ T` means "first T, then R" (read right to left).
+Many points at once: stack them as columns, `np.vstack([x, y, np.ones_like(x)])` (3 × N, each column is one point), then `M @ points` moves them all. The bottom 1 is not z; 3D uses (x, y, z, 1) and 4 × 4 matrices.
 → [guide 12](guides/12-2d-transforms.md)
 
 ### Hough space (θ, ρ)

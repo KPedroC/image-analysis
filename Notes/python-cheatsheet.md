@@ -45,6 +45,17 @@ x[-1]        # 14              → the last one
 img[0:50, 100:200]             # a crop: rows 0–49, columns 100–199
 ```
 
+### `.ravel()`: flatten an image to one long row
+
+```python
+img = np.array([[1, 2, 3],
+                [4, 5, 6]])
+img.ravel()                    # [1, 2, 3, 4, 5, 6] → row 0, then row 1, …
+```
+
+A 512 × 512 image becomes 262144 values. Image PCA needs this: one flattened image per row of the data matrix.
+`.flatten()` does the same.
+
 ---
 
 ## True/False masks
@@ -264,6 +275,17 @@ projected = data @ vectors                  # (BLOBs × features) @ (features ×
 ```
 
 `*` is different: it multiplies element by element. For `@` the inner sizes must match: `(36 × 9) @ (9 × 9)` works.
+
+### Points as columns: transform many points with one `@`
+
+```python
+rows, cols = np.where(roi == 1)
+points = np.vstack([cols, rows, np.ones_like(cols)])   # 3 × N: each column is one point (x, y, 1)
+moved = matrix @ points                               # (3 × 3) @ (3 × N) → 3 × N, all points at once
+moved[:2].T                                           # back to one (x, y) per row
+```
+
+Top row = x, middle = y, bottom = the homogeneous 1 (not z). `np.where` gives rows (y) first, so `cols` goes on top.
 
 ### Only the last line of a cell is shown
 
