@@ -80,6 +80,11 @@ The opposite of foreground. In change detection, "the background" also means the
 If you did it the other way (push every old pixel to its new place), some new pixels would get nothing and stay as holes. That's why `warp(img, tform.inverse)` takes the **inverse** transform.
 → [guide 12](guides/12-2d-transforms.md)
 
+### ball
+**In short:** the 3D version of `disk`: a filled sphere used as footprint for morphology on volumes.
+`ball(5)` = a sphere of radius 5 (11 × 11 × 11 box). Use it when the image is 3D (CT/MRI volume), `disk` when it's 2D. In code: `closing(volume_mask, footprint=ball(5))`.
+→ [footprint](#footprint--structuring-element), [guide 13](guides/13-3d-registration.md)
+
 ### bandwidth
 **In short:** how many bytes per second a cable or network can send.
 Example: 30 MB/s. An RGB image of 1000 × 1000 pixels is 3 000 000 bytes (3 MB), so this connection can send 10 images per second.
@@ -298,6 +303,7 @@ Used in camera questions with the lens equation `1/f = 1/g + 1/b` (g = object di
 ### footprint / structuring element
 **In short:** the small shape (stencil) that morphology and some filters slide over the image.
 It's a little True/False array. `disk(3)` = a filled circle of radius 3 (7 × 7 box), `np.ones((8, 8))` = an 8 × 8 square. `disk(1)` is a plus sign. The question always tells you which one.
+2D image → `disk(r)` (circle); 3D volume → `ball(r)` (sphere, same idea one dimension up). A disk on a volume gives an error.
 → [guide 01](guides/01-pixelwise-filters-morphology.md)
 
 ### foreground

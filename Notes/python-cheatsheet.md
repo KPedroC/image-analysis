@@ -72,6 +72,19 @@ img.ravel()                    # [1, 2, 3, 4, 5, 6] → row 0, then row 1, …
 A 512 × 512 image becomes 262144 values. Image PCA needs this: one flattened image per row of the data matrix.
 `.flatten()` does the same.
 
+### `.reshape(...)`: same values, new shape
+
+The values stay in the same order; only the rows/columns change. `-1` means "work this number out yourself".
+
+```python
+flat = np.array([1, 2, 3, 4, 5, 6])     # shape (6,)  → a plain list, no rows
+flat.reshape(1, -1)                      # [[1, 2, 3, 4, 5, 6]]  shape (1, 6) → 1 row
+flat.reshape(2, 3)                       # [[1, 2, 3], [4, 5, 6]] shape (2, 3)
+row.reshape(image_shape)                 # flat row → back to 200 × 200 × 3
+```
+
+sklearn's `fit`/`transform` always want a table (rows = samples). One image → `.reshape(1, -1)` makes it a table with 1 row.
+
 ---
 
 ## True/False masks
@@ -170,6 +183,18 @@ keep = [p.label for p in props if not (p.area < 100 or circ(p) < 0.7)]
 len(props)       # number of BLOBs
 len(keep)        # number kept
 ```
+
+### `names.index("Alcohol")`: find a column by its name
+
+Write the column names down in the order the exam lists them, then let Python count:
+
+```python
+names = ["Alcohol", "Malic acid", "Ash"]
+col = names.index("Alcohol")     # 0 → position in the list, counting from 0
+x[0, col]                        # first row, that column
+```
+
+Same for files: `screw_names.index("screws_007.jpg")` gives that photo's row in the data matrix.
 
 ### `for i, x in enumerate(...)`: loop with a counter
 
