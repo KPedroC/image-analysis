@@ -22,6 +22,8 @@ Points in the exam are often given as `(x, y)` = `(col, row)`, which is the **ot
 ```python
 gray.shape       # (480, 640)     → 480 rows, 640 columns
 rgb.shape        # (480, 640, 3)  → plus 3 colour channels
+data.shape       # (569, 30)      → 569 observations (rows), 30 features (columns)
+n_observations, n_features = data.shape   # unpack both at once
 ```
 
 ### `[..., 0]`: one colour channel
@@ -44,6 +46,20 @@ x[:2]        # [10, 11]        → from the start
 x[-1]        # 14              → the last one
 img[0:50, 100:200]             # a crop: rows 0–49, columns 100–199
 ```
+
+### `[:, 0]` / `[0, :]`: one column / one row of a table
+
+`:` alone means "all of them". The part before the comma picks rows, the part after picks columns.
+
+```python
+data = np.array([[1, 2, 3],
+                 [4, 5, 6]])
+data[:, 0]       # [1, 4]     → all rows, column 0
+data[0, :]       # [1, 2, 3]  → row 0, all columns (same as data[0])
+data[:, 0:2]     # columns 0 and 1 → [[1, 2], [4, 5]]
+```
+
+Typical uses: `projected[:, 0]` = every sample's PC1 value; `points[:, 0]` = all x's.
 
 ### `.ravel()`: flatten an image to one long row
 

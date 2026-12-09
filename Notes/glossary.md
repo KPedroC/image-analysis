@@ -272,6 +272,7 @@ For points a1↔b1, a2↔b2, …: F = (distance a1 to b1)² + (distance a2 to b2
 ### feature
 **In short:** one measured number per sample: one column of a data table.
 For cars: weight, length, horsepower. For a BLOB: area, perimeter, mean red. PCA and LDA work on features.
+In code: `n_observations, n_features = data.shape` (rows first, then columns).
 → [guide 05](guides/05-pca-table.md), [guide 09](guides/09-lda.md)
 
 ### filter
@@ -545,6 +546,7 @@ In code: `sitk.ReadImage(path)`; to get a numpy array: `sitk.GetArrayFromImage(i
 
 ### observation / sample
 **In short:** one row of a data table: one car, one flower, one patient.
+In code: `n_observations, n_features = data.shape` (rows first, then columns).
 → [guide 05](guides/05-pca-table.md)
 
 ### opening
