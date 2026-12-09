@@ -575,20 +575,54 @@ def dp_path(acc, zero_border_cols=False):
 # ---------------------------------------------------------------- 13. 3D (SimpleITK)
 
 def rotation_matrix(pitch, roll, yaw, deg=True):
-    """4×4 rotation matrix as in lecture09: R = Rx @ Ry @ Rz.
+    """Build the matrix that turns a 3D volume by three angles (same as lecture09 / the course scripts).
+
+    The three angles, each a turn around one axis:
+        pitch = around the x-axis  (nodding "yes")
+        roll  = around the y-axis  (tilting the head to the side)
+        yaw   = around the z-axis  (shaking "no")
+    Use 0 for an angle the question doesn't mention.
+
+    Order: the volume is turned by yaw first, then roll, then pitch.
+    So "yaw 10° followed by pitch −30°" is rotation_matrix(pitch=-30, roll=0, yaw=10).
 
     Args:
-        pitch: rotation about x
-        roll: rotation about y
-        yaw: rotation about z
-        deg: True = angles in degrees, False = radians
+        pitch: angle around x
+        roll: angle around y
+        yaw: angle around z
+        deg: True = the angles are in degrees (as in the exam text), False = radians
+
+    Returns:
+        4×4 matrix (rotation in the top-left 3×3, the rest is for shifts and stays empty).
+        SimpleITK wants only the 3×3 part: rotation_matrix(...)[:3, :3]
+
+    Example:
+        R = rotation_matrix(pitch=-30, roll=0, yaw=10)[:3, :3]
+        transform = sitk.AffineTransform(3)
+        transform.SetMatrix(R.T.flatten())   # transposed, as the course scripts do
     """
+    # 1. degrees → radians (np.cos and np.sin want radians)
     if deg:
-        pitch, roll, yaw = np.radians([pitch, roll, yaw])
-    Rx = np.array([[1, 0, 0, 0], [0, np.cos(pitch), -np.sin(pitch), 0], [0, np.sin(pitch), np.cos(pitch), 0], [0, 0, 0, 1]])
-    Ry = np.array([[np.cos(roll), 0, np.sin(roll), 0], [0, 1, 0, 0], [-np.sin(roll), 0, np.cos(roll), 0], [0, 0, 0, 1]])
-    Rz = np.array([[np.cos(yaw), -np.sin(yaw), 0, 0], [np.sin(yaw), np.cos(yaw), 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])
-    return Rx @ Ry @ Rz
+        pitch = np.radians(pitch)
+        roll = np.radians(roll)
+        yaw = np.radians(yaw)
+
+    # 2. one matrix per axis; the axis it turns around keeps its 1 and its 0s
+    turn_around_x = np.array([[1, 0, 0, 0],
+                              [0, np.cos(pitch), -np.sin(pitch), 0],
+                              [0, np.sin(pitch), np.cos(pitch), 0],
+                              [0, 0, 0, 1]])
+    turn_around_y = np.array([[np.cos(roll), 0, np.sin(roll), 0],
+                              [0, 1, 0, 0],
+                              [-np.sin(roll), 0, np.cos(roll), 0],
+                              [0, 0, 0, 1]])
+    turn_around_z = np.array([[np.cos(yaw), -np.sin(yaw), 0, 0],
+                              [np.sin(yaw), np.cos(yaw), 0, 0],
+                              [0, 0, 1, 0],
+                              [0, 0, 0, 1]])
+
+    # 3. combine: read right to left → z (yaw) first, then y (roll), then x (pitch)
+    return turn_around_x @ turn_around_y @ turn_around_z
 
 
 def imshow_orthogonal_view(sitk_image, origin=None, title=None):
