@@ -74,7 +74,8 @@ imgs = [io.imread(f) for f in files]
 X = np.array([im.astype(float).ravel() for im in imgs])   # one flattened photo per row, values 0–255
 mean_img = X.mean(axis=0)                    # average image (reshape with imgs[0].shape to look at it)
 pca = PCA(n_components=5).fit(X)
-pca.explained_variance_ratio_                # share of variation per PC
+pca.explained_variance_ratio_                # share of the TOTAL variation per PC (0–1)
+pca.explained_variance_ratio_[:2].sum() * 100   # "% of the total variation explained by the first two"
 proj = pca.transform(X)                      # PCA coordinates, one row per photo
 q = pca.transform(io.imread(new).astype(float).ravel()[None])[0]   # project the new photo ([None] = make it a 1-row table)
 files[np.argmin(np.linalg.norm(proj - q, axis=1))]          # closest photo

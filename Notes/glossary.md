@@ -191,7 +191,7 @@ With 4 features it's a 4 × 4 table. It describes the shape of the data cloud (h
 
 ### cumulative explained variance
 **In short:** the explained variance added up: "PC1 + PC2 + … + PCk together explain X%".
-If PC1 explains 60% and PC2 25%, then the first two together explain 85%. In code: `np.cumsum(expl)`. "How many components for 90%?" = the first k where the cumulative value reaches 90%.
+If PC1 explains 60% and PC2 25%, then the first two together explain 85%. In code: `np.cumsum(expl)`; with sklearn: `pca.explained_variance_ratio_[:2].sum() * 100` (first 2 PCs, in %). "How many components for 90%?" = the first k where the cumulative value reaches 90%.
 → [guide 05](guides/05-pca-table.md)
 
 ---
@@ -776,6 +776,11 @@ Too big → overshoots and zig-zags or blows up; too small → crawls.
 **In short:** the four ways a yes/no prediction can turn out.
 TP (true positive) = said yes, was yes: a correct find. FP (false positive) = said yes, was no: a false alarm. FN (false negative) = said no, was yes: a miss. TN (true negative) = said no, was no: correctly ignored.
 → [guide 14](guides/14-metrics.md)
+
+### total variation
+**In short:** all the spread in the data together: the sum of the variances of every feature (= the sum of all eigenvalues).
+"How much of the total variation do the first two components explain?" = [cumulative explained variance](#cumulative-explained-variance) at PC2: `pca.explained_variance_ratio_[:2].sum() * 100`. sklearn divides by the total of *all* the data, even with `n_components=6`, so the shares of the kept PCs can add up to less than 100%. Don't divide by their sum again.
+→ [guide 05](guides/05-pca-table.md), [guide 06](guides/06-pca-images.md)
 
 ### training values
 **In short:** example pixel values of a class, used to learn what that class looks like.
