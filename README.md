@@ -40,10 +40,10 @@ conda env update -f environment.yml --prune   # only needed when environment.yml
 
 | Path | What |
 |---|---|
-| `Exercises/lectureNN/` | Weekly exercise notebooks + data |
+| `Exercises/lectureNN/` | Weekly exercise notebooks (`lect-N.ipynb`, own work) + data + the course's `course-solution.ipynb` and `course-imports.md` |
 | `Lecture-Slides/` | Slides per week |
 | `Exams/<exam>/` | Exam PDF (with answers), `data/`, `course-solution.py`, `my-solution.ipynb` (own work, one section per scenario) |
-| `exam_helpers.py` | Ready-made functions per question type (`help(name)` for inputs) |
+| `course_functions.py` | The functions the course itself hands out (`LDA`, `imshow_orthogonal_view`, `show_comparison`, …), copied from its `imports_and_functions` pages |
 | `exam_template.ipynb` | One cell per question type |
 | `Notes/` | Overview, question index, beginner guides |
 | `tests/` | `pytest` checks for the helpers |

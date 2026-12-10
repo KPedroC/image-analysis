@@ -108,20 +108,23 @@ gray (0–1)                gray > 0.5              binary.sum()
 ```
 
 
-`from exam_helpers import *` gives you the libraries plus a few ready-made helpers:
+The first cell of `exam_template.ipynb` imports the libraries (skimage, numpy, scipy, sklearn, pydicom, SimpleITK) and the course's own functions:
 
 ```python
-from exam_helpers import *
 rgb = io.imread("photo.png")     # the file as stored: colour → (rows, cols, 3), gray → (rows, cols), 0–255
-img = load_gray("photo.png")     # helper: colour → gray (0–1). Gray file → unchanged (0–255)
-quick_look(img)                  # prints shape, type, min, max, mean and shows the image
-binary = img > 0.5               # threshold → True/False image
+print(rgb.shape, rgb.dtype, rgb.min(), rgb.max())   # look before you compute
+gray = color.rgb2gray(rgb[..., :3])   # colour photo → gray, float 0–1 ([..., :3] drops a 4th transparency channel)
+binary = gray > 0.5              # threshold → True/False image
 binary.sum()                     # how many True (foreground) pixels (True counts as 1)
 ```
 
-### Real call or helper?
+TRAP: some gray images are saved as 3 equal channels (shape `(rows, cols, 3)`, e.g. 2024-1 `Zebra.png`).
+Check `(rgb[..., 0] == rgb[..., 1]).all()`: if True and the question works in 0–255, take `rgb[..., 0]` instead of `rgb2gray`.
 
-**Rule:** write plain library/numpy code. The helpers in `exam_helpers.py` are being phased out topic by topic; the guides already converted show only plain code. Where a helper is still mentioned, it's a backup, and the guide shows the trap it hides (sorting, x/y swaps, 1-based coordinates).
+### Plain code, plus the course's functions
+
+**Rule:** write plain library/numpy code. The only ready-made functions are the ones the course itself hands out
+(its `imports_and_functions` pages), collected in `course_functions.py`; nothing there is our own.
 
 | Step | Real call (use this) |
 |---|---|
@@ -132,20 +135,20 @@ binary.sum()                     # how many True (foreground) pixels (True count
 | Otsu | `threshold_otsu(img)` |
 | threshold between two values | `(img > a) & (img < b)` |
 | morphology | `erosion`, `dilation`, `opening`, `closing` with `footprint=disk(r)` |
-| DICE | `dice(a, b)` (helper) = `2 * (a & b).sum() / (a.sum() + b.sum())` |
+| DICE | `2 * (a & b).sum() / (a.sum() + b.sum())` |
 | BLOBs | `lab = measure.label(b)`, `props = measure.regionprops(lab)`, filter with a list, `np.isin(lab, keep)` (see 03) |
 
-| Helper still around (backup) | What it saves you |
-|---|---|
-| `load_gray(p)` | handles gray images saved as 3 equal channels |
-| `pca_table(x)` | centre, scale, covariance, eigenvectors **sorted**, projections |
-| `lda_fit`, `gauss_thresholds`, `ncc`, `dp_accumulator`, … | maths or loops that are easy to get wrong; see each guide |
-
-Open `exam_helpers.py` (or `help(name)`) to see exactly what a helper does.
+| Course function (`course_functions.py`) | From | What it does |
+|---|---|---|
+| `LDA(X, y)` | lecture 6b | trains LDA → weights `W` (one row per class, column 0 = constant), see 09 |
+| `imshow_orthogonal_view(vol)` | lecture 9 | axial / coronal / sagittal slices of a 3D volume, see 13 |
+| `show_comparison(a, b, title)` / `plot_comparison` | lecture 5, 7 / 4b | two images side by side |
+| `overlay_slices`, `composite2affine` | lecture 9 | 3D overlay, combine SimpleITK transforms |
+| `read_landmark_file`, `align_and_crop_one_cat_to_destination_cat`, `create_u_byte_image_from_vector` | lecture 8 | cats: landmarks, alignment, vector → image |
 
 ## Check first, every time
 
-Run `quick_look(img)` and look at **max**:
+Print `img.shape, img.dtype, img.min(), img.max()` and look at **max**:
 - max ≤ 1 → float image (0–1). Thresholds in the question look like 0.6.
 - max up to 255 → uint8 image. Thresholds look like 100 or 200.
 - If the question's threshold doesn't fit the range you see, you loaded it wrong.
@@ -157,6 +160,6 @@ Run `quick_look(img)` and look at **max**:
 
 ## Traps
 
-- `rgb2gray` turns 0–255 into 0–1. If the question says "the image is gray, don't convert", use the raw values (`load_gray` handles this)
+- `rgb2gray` turns 0–255 into 0–1. If the question says "the image is gray, don't convert", use the raw values (gray saved as 3 channels: take `[..., 0]`)
 - uint8 has no negatives, so subtracting wraps around: 10 − 20 = 246, not −10. Convert first: `img.astype(float)`
 - "Above" means `>`, "below" means `<`. Read which side is foreground

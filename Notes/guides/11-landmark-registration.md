@@ -57,7 +57,7 @@ Each row can do everything the rows above it can. More freedom → F after is th
 - "What is the optimal translation?"
 - "What is the scale / rotation of the found transform?"
 - "What is the pixel value at (row, col) in the warped image?"
-- Landmarks hidden in a label image: "landmark #1 is the region with value 1" → `landmarks_from_label_image`
+- Landmarks hidden in a label image: "landmark #1 is the region with value 1" → `[(p.centroid[1], p.centroid[0]) for p in measure.regionprops(label_img)]` (centroid is (row, col): swap to (x, y))
 
 ## How to solve it
 
@@ -66,7 +66,9 @@ Template: **8. Landmark registration**.
 ```python
 np.sum((src - dst) ** 2)                      # F before
 dst.mean(axis=0) - src.mean(axis=0)           # optimal translation: best shift only
-tform = fit_transform(src, dst, "similarity") # helper: prints F after, scale, rotation, translation
+tform = SimilarityTransform.from_estimate(src, dst)   # EuclideanTransform: no scale
+np.sum((tform(src) - dst) ** 2)               # F after
+tform.scale, np.degrees(tform.rotation), tform.translation
 warped = img_as_ubyte(warp(img, tform.inverse))   # note the inverse, like the exam
 warped[row, col]
 ```
@@ -79,7 +81,8 @@ F before by hand: (220−100)² + (55−165)² + (105−200)² + (675−605)² +
 = 14400 + 12100 + 9025 + 4900 + 4096 + 22500 = **67 021** ✓
 
 ```python
-tform = fit_transform(src, dst, "euclidean")   # F after = 21 120 ✓
+tform = EuclideanTransform.from_estimate(src, dst)
+np.sum((tform(src) - dst) ** 2)                 # F after = 21 120 ✓
 ```
 
 ## From the course
@@ -91,7 +94,7 @@ tform = fit_transform(src, dst, "euclidean")   # F after = 21 120 ✓
 
 - Points are (x, y) = (col, row). Pixel lookups are `img[row, col]`
 - The exam says to warp with `tform.inverse`: `warp(img, tform.inverse)`. (Warping fills each output pixel by looking up where it came from, so it needs the backwards transform)
-- `tform.rotation` is in radians (π radians = 180°). `fit_transform` prints degrees
+- `tform.rotation` is in radians (π radians = 180°). `np.degrees(tform.rotation)` gives degrees
 - Source → destination direction matters: swap them and you get the inverse transform
 
 Practice: [exam-index](../exam-index.md), row "Landmarks".

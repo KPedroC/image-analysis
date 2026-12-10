@@ -132,7 +132,7 @@ print("parametric threshold:", t)
 > "Train a parametric classifier on the white and black stripe masks. What is the class range for black? What are mean and std of white?"
 
 ```python
-img = load_gray("Zebra.png")              # gray stored as RGB → raw 0–255 kept
+img = io.imread("Zebra.png")[..., 0]     # TRAP: gray saved as 3 equal channels → keep one, raw 0–255
 black = img[io.imread("Zebra_blackStripes.png") > 0]
 white = img[io.imread("Zebra_whiteStripes.png") > 0]
 black.mean(), black.std(), white.mean(), white.std()     # (mean ± std) black 33.4 ± 36.7, white 186.6 ± 23.6 → "[180,190] and [20,30]" ✓

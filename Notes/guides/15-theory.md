@@ -16,6 +16,7 @@ Learn the one-line description of each method below. The "why" column helps you 
 
 - [Week 5](../../Lecture-Slides/week05-hough-path-tracing.pdf): Hough vs dynamic programming
 - [Week 11](../../Lecture-Slides/week11-viola-jones-face-detection.pdf#page=23): Haar features, integral image p23–30
+- Exercise: `Exercises/lecture10/lect-10.ipynb`: section 2 (integral image, Haar feature value), section 6 (three past exam questions on Haar / integral image)
 - [Week 12a](../../Lecture-Slides/week12a-shape-appearance-models.pdf#page=22): Procrustes p22–33, shape models
 - [Week 12b](../../Lecture-Slides/week12b-active-shape-models.pdf): active shape models
 

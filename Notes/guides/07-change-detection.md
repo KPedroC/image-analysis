@@ -61,7 +61,10 @@ Template: **7. Change detection**. Fill in the frames, the new frame, α, the th
 
 ```python
 # 0.85 and 400 are example values from the question
-bg = update_background(frames, alpha=0.85)   # starts with frames[0], then updates with the rest
+alpha = 0.85
+bg = frames[0].copy()                        # start: the first frame is the background
+for frame in frames[1:]:                     # then update with each later frame, oldest first
+    bg = alpha * bg + (1 - alpha) * frame    # alpha = weight of the OLD background
 diff = np.abs(new - bg)
 changed = diff > 400                         # True/False image
 changed.sum()                                # number of True pixels
@@ -75,7 +78,9 @@ The "frames" here are CT slices (`.dcm` = DICOM medical image files, see [02 · 
 
 ```python
 frames = [pydicom.dcmread(f"1-0{i}.dcm").pixel_array.astype(float) for i in range(20, 31)]
-bg = update_background(frames, 0.85)
+bg = frames[0].copy()
+for frame in frames[1:]:
+    bg = 0.85 * bg + 0.15 * frame
 bg.max()                                   # 1475 → "between 1400 and 1600" ✓
 (np.abs(pydicom.dcmread("1-040.dcm").pixel_array.astype(float) - bg) > 400).sum()   # 8438 → "between 8000 and 9000" ✓
 ```
@@ -88,7 +93,7 @@ bg.max()                                   # 1475 → "between 1400 and 1600" �
 ## Traps
 
 - **Order:** some questions update the background with the new frame **before** comparing, others compare first. Read it (`update_before_diff` in the template)
-- Photos: convert both to gray first (`load_gray`)
+- Photos: convert both to gray first (`color.rgb2gray`)
 - α is the weight of the **old** background, (1 − α) the weight of the new frame. Don't swap them
 
 Practice: [exam-index](../exam-index.md), row "Change detection".

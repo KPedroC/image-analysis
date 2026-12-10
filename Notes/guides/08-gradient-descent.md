@@ -56,6 +56,7 @@ too big:     ①──────────②               jumps over the v
 ## Derivatives you need (by hand)
 
 Differentiate each term separately and add up. "w.r.t. x1" = with respect to x1 (x2 counts as a constant).
+More terms, the rules and a check function: [partial-derivatives.md](../partial-derivatives.md).
 
 | Term | Derivative w.r.t. x1 | Derivative w.r.t. x2 |
 |---|---|---|
@@ -64,7 +65,8 @@ Differentiate each term separately and add up. "w.r.t. x1" = with respect to x1 
 | b·x2² | 0 | 2b·x2 |
 | x1³ | 3·x1² | 0 |
 
-Unsure? `numeric_grad(cost)` computes the gradient for you (by nudging each variable a tiny bit and measuring the change in cost).
+Unsure? Check one partial derivative numerically: nudge one variable a tiny bit and measure the change in cost,
+`(cost(x + [h, 0]) - cost(x - [h, 0])) / (2 * h)` with `h = 1e-6` and `x` a numpy array; it should match your formula.
 
 ## Step size
 
@@ -82,15 +84,67 @@ Unsure? `numeric_grad(cost)` computes the gradient for you (by nudging each vari
 
 ## How to solve it
 
+### Fill-in cell: no derivatives needed
+
+Type the cost formula, start and step from the question. The slope is estimated by nudging each variable a tiny bit, so you skip the differentiation. On the formula-type questions of 2024-1, 2024-2 and 2025-1 it gives the same path as the course scripts' hand-made gradients.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+# --- parameters (copy from the question)
+cost = lambda x: x[0]**2 + x[0] * x[1] + 3 * x[1]**2   # x[0] = x1, x[1] = x2, ** = power
+start = [1, 1]           # (x1, x2) at iteration 0
+step = 0.1               # step size γ
+n_iter = 50              # max number of iterations
+stop_below = 0.01        # "until the cost is below …"; None if not asked
+
+def numeric_gradient(cost, x, h=1e-6):
+    grad = np.zeros_like(x)
+    for i in range(len(x)):
+        nudge = np.zeros_like(x)
+        nudge[i] = h                                              # nudge only variable i
+        grad[i] = (cost(x + nudge) - cost(x - nudge)) / (2 * h)   # slope = change in cost / change in x
+    return grad
+
+x = np.array(start, dtype=float)       # float, so the tiny nudge isn't rounded to 0
+path = [x]
+print(0, x, cost(x))                   # iteration 0 = the start
+for i in range(1, n_iter + 1):
+    x = x - step * numeric_gradient(cost, x)   # one step downhill
+    path.append(x)
+    print(i, np.round(x, 4), round(cost(x), 4))
+    if stop_below is not None and cost(x) < stop_below:
+        print(f"cost below {stop_below} after {i} iterations")
+        break
+
+path = np.array(path)                  # for "which path matches?": compare with the pictures
+plt.plot(path[:, 0], path[:, 1], marker="o")
+plt.xlabel("x1"); plt.ylabel("x2"); plt.show()
+```
+
+- "x1 after 5 iterations" → read row 5 of the printout
+- "How many iterations until the cost is below …" → the last line
+- "Which step size?" → change `step` and compare the plots
+- The distance-map variant (2025-2) is different: its slope comes from images, and the question gives that code
+
+### With the hand-made gradient
+
 Template: **11. Gradient descent**.
 
 ```python
 # x[0] = x1, x[1] = x2. x0 = start point, step = step size, n_iter = max iterations
 cost = lambda x: 7 * x[0]**2 + x[0] * x[1] + 3 * x[1]**2
-hist = gradient_descent(numeric_grad(cost), x0=[-5, 4], step=0.1, n_iter=10, cost=cost, stop_below=2.0)
+grad = lambda x: np.array([14 * x[0] + x[1], x[0] + 6 * x[1]])   # partial derivatives, from the table above
+x, step = np.array([-5, 4], float), 0.1
+for i in range(1, 11):                 # at most 10 iterations
+    x = x - step * grad(x)             # one step downhill
+    print(i, x, cost(x))
+    if cost(x) < 2.0:                  # "how many iterations until the cost is below 2.0"
+        break
 ```
 
-It prints every iteration: position and cost.
+It prints every iteration: number, position and cost.
 
 ## Worked example by hand (one step)
 

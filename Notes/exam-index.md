@@ -264,7 +264,7 @@ Guide: [14-metrics](guides/14-metrics.md) · Exercise: none in the repo (lecture
 
 ### 15 Theory
 
-Guide: [15-theory](guides/15-theory.md) · Exercise: none in the repo (lectures 10–12 not done yet)
+Guide: [15-theory](guides/15-theory.md) · Exercise: [lect-10](../Exercises/lecture10/lect-10.ipynb) §2 (Haar feature, integral image), §6 (three past exam questions)
 
 - 2025-1 · [Theory](../Exams/2025-1-spring/my-solution.ipynb) · p[22](../Exams/2025-1-spring/2025-1-spring.pdf#page=22) · false statement
 - 2025-1 · [Tea bag quality](../Exams/2025-1-spring/my-solution.ipynb) · p[37](../Exams/2025-1-spring/2025-1-spring.pdf#page=37) · which pipeline
@@ -286,7 +286,7 @@ Guide: [16-frame-rate-camera](guides/16-frame-rate-camera.md) · Exercise: [lect
 
 ### 17 Dynamic programming path and Hough transform
 
-Guide: [17-dp-hough](guides/17-dp-hough.md) · Exercise: none in the repo (lectures 10–12 not done yet)
+Guide: [17-dp-hough](guides/17-dp-hough.md) · Exercise: [lect-11](../Exercises/lecture11/lect-11.ipynb) §1–4 (accumulator + backtracking, PCB paths, seam carving, polar resampling)
 
 - 2025-2 · [Fundus vessel](../Exams/2025-2-fall/my-solution.ipynb) · p[39](../Exams/2025-2-fall/2025-2-fall.pdf#page=39) · DP cost at a column
 - 2023-2 · [Stick person Hough](../Exams/2023-2-fall/my-solution.ipynb) · p[16](../Exams/2023-2-fall/2023-2-fall.pdf#page=16) · which (θ, ρ) set
@@ -316,8 +316,11 @@ The course's weekly exercises (`Exercises/`), with the exam topics they practise
 | 7 | [lect-7](../Exercises/lecture07/lect-7.ipynb) | rotate, Euclidean / similarity transforms, inverse, swirl, landmark registration | 11, 12 |
 | 8 | [lect-8](../Exercises/lecture08/lect-8.ipynb) | cats: data matrix, mean image, SSD, PCA, synthesis, closest in PCA space | 6 |
 | 9 | [lect-9](../Exercises/lecture09/lect-9.ipynb) | 3D: ortho view, rotation matrix, SimpleITK registration, combining transforms, noise | 13 |
+| 10 | [lect-10](../Exercises/lecture10/lect-10.ipynb) | Viola-Jones: cascade classifier, Haar features, integral image, webcam face detection, exam questions | 15 |
+| 11 | [lect-11](../Exercises/lecture11/lect-11.ipynb) | dynamic programming: accumulator, backtracking, PCB connectivity, seam carving, polar resampling | 17 |
 
-No exercise yet for §8 gradient descent, §10 NCC, §14 metrics, §15 theory, §17 DP / Hough (lectures 10–12).
+The course has no exercise for §8 gradient descent, §10 NCC or §14 metrics. Each lecture folder also holds the course's own
+`course-solution.ipynb` and (most lectures) `course-imports.md`: compare your answers with them.
 
 ---
 

@@ -66,6 +66,11 @@ A BLOB made of 3 × 4 white pixels has area 12. In code: `p.area` for each `p` i
 If you have 10 face photos of the same size, the average image is a blurry "typical face". In image PCA it's the starting point: every photo is described as "average image + something". In code: `X.mean(axis=0).reshape(shape)`.
 → [guide 06](guides/06-pca-images.md)
 
+### axis
+**In short:** two different meanings: a direction in a plot, or a direction in an array.
+In a plot: one axis per feature (x = height, y = weight). PCA swaps these for new axes, the principal components. In numpy: `axis=0` = down the rows, `axis=1` = across the columns. The axis you name disappears: `x.mean(axis=0)` on a table gives one value per column (per feature). For an image `img[row, col]`, axis 0 is up/down and axis 1 is left/right.
+→ [guide 05](guides/05-pca-table.md), [cheat sheet](python-cheatsheet.md)
+
 ---
 
 ## B
@@ -176,12 +181,12 @@ The cheapest path from top to bottom avoids expensive (bright) pixels. In a fund
 
 ### covariance
 **In short:** how much two measurements go up and down together.
-Positive: when one is high, the other tends to be high too (height and weight). Negative: when one goes up, the other goes down. Close to 0: no relationship.
+Positive: when one is high, the other tends to be high too (height and weight). Negative: when one goes up, the other goes down. Close to 0: no relationship. Not the same as variance: variance is the spread of **one** feature, covariance is about a **pair**. By hand: subtract each feature's mean, multiply the two deviations row by row, add up, divide by n − 1. Heights 170, 180, 190 and weights 60, 70, 80 → (100 + 0 + 100) / 2 = 100.
 → [guide 05](guides/05-pca-table.md)
 
 ### covariance matrix
 **In short:** a table with the covariance of every pair of features. The diagonal holds each feature's own variance.
-With 4 features it's a 4 × 4 table. PCA finds its eigenvectors. LDA assumes both classes share the same covariance matrix Σ. In code: `np.cov(data.T)` (rows must be features, hence the `.T`).
+With 4 features it's a 4 × 4 table. It describes the shape of the data cloud (how wide, how tilted). PCA finds its eigenvectors. LDA assumes both classes share the same covariance matrix Σ. In code: `np.cov(data.T)` (rows must be features, hence the `.T`).
 → [guide 05](guides/05-pca-table.md), [guide 09](guides/09-lda.md)
 
 ### cumulative explained variance
@@ -195,7 +200,7 @@ If PC1 explains 60% and PC2 25%, then the first two together explain 85%. In cod
 
 ### DICE score
 **In short:** how well two masks overlap, from 0 (not at all) to 1 (identical).
-`DICE = 2 · (pixels in both) / (pixels in A + pixels in B)`. Example: your mask has 100 pixels, the expert's has 100, and 80 of them are shared → DICE = 2 · 80 / 200 = 0.8. In code: `dice(seg, gt)` (helper in `exam_helpers.py`), which computes `2 * (seg & gt).sum() / (seg.sum() + gt.sum())`.
+`DICE = 2 · (pixels in both) / (pixels in A + pixels in B)`. Example: your mask has 100 pixels, the expert's has 100, and 80 of them are shared → DICE = 2 · 80 / 200 = 0.8. In code: `2 * (seg & gt).sum() / (seg.sum() + gt.sum())` (both boolean masks); `scipy.spatial.distance.dice` gives 1 − DICE.
 → [guide 02](guides/02-ct-segmentation.md)
 
 ### DICOM (`.dcm`)
@@ -239,7 +244,7 @@ Prewitt and Sobel are edge filters. The result can be negative (bright → dark)
 
 ### eigenvalue
 **In short:** a number that says how much variation the data has along one principal component.
-Big eigenvalue = an important direction. `explained variance = eigenvalue / sum of all eigenvalues`. `np.linalg.eig` returns them **unsorted**, so sort from big to small.
+Big eigenvalue = an important direction. `explained variance = eigenvalue / sum of all eigenvalues`. `np.linalg.eig` returns them **unsorted**, so sort from big to small: `order = np.argsort(values)[::-1]`, then `values[order]` and `vectors[:, order]`. The course scripts skip this and get away with it, because the big ones happened to come first in every past exam. `np.linalg.eigh` returns them smallest first.
 → [guide 05](guides/05-pca-table.md)
 
 ### eigenvector
@@ -586,7 +591,7 @@ Unlike minimum distance, it takes the spread (σ) into account. The thresholds a
 ### partial derivative (∂C/∂x1)
 **In short:** the slope of a function when only one variable changes and the others stay fixed.
 For C = x1² + 3·x1·x2: ∂C/∂x1 = 2·x1 + 3·x2 (treat x2 as a plain number).
-→ [guide 08](guides/08-gradient-descent.md)
+→ [guide 08](guides/08-gradient-descent.md), [partial-derivatives sheet](partial-derivatives.md)
 
 ### PCA (principal component analysis)
 **In short:** finds the directions in which data varies the most, so you can describe it with fewer numbers.
@@ -630,6 +635,7 @@ The result has positive and negative values, so "maximum absolute value" means `
 
 ### principal component (PC)
 **In short:** one new axis found by PCA. PC1 is the direction of the most variation, PC2 the next most (at a right angle to PC1), and so on.
+"Principal" = main. Each PC is a recipe for mixing the features, e.g. PC1 = 0.7·height + 0.7·weight ("overall size"); those numbers are its eigenvector.
 → [guide 05](guides/05-pca-table.md), [guide 06](guides/06-pca-images.md)
 
 ### prior
@@ -794,7 +800,7 @@ Subtracting can wrap around: 10 − 20 gives 246, not −10. Use `img.astype(flo
 ## V
 
 ### variance
-**In short:** the average squared distance to the mean; std² (std squared).
+**In short:** how spread out **one** feature is: the average squared distance to its mean; std² (std squared).
 A measure of spread, like std but in squared units. The diagonal of a covariance matrix holds the variances.
 → [guide 05](guides/05-pca-table.md)
 

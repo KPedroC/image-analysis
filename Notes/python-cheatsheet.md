@@ -252,6 +252,19 @@ x.mean(axis=1)     # [1.5, 3.5]  along the rows   → one value per row
 ```
 
 For a data table (rows = observations, columns = measurements), `axis=0` gives one value per measurement.
+Rule: **the axis you name disappears.** `axis=0` squashes the rows away, so one value per column is left.
+This `axis` is a direction in the array, not a plot axis (x/y) and not a PCA axis (PC1/PC2).
+
+### `values[order]`, `vectors[:, order]`: sort eigenvalues biggest first
+
+```python
+values, vectors = np.linalg.eig(cov)
+order = np.argsort(values)[::-1]   # argsort = positions small→big; [::-1] reverses → big→small
+values = values[order]             # 1D: reorder the list
+vectors = vectors[:, order]        # 2D: reorder the COLUMNS (each column is one PC), keep all rows
+```
+
+`np.argsort([0.3, 5.0, 1.2])` → `[0, 2, 1]`; reversed → `[1, 2, 0]` = "biggest is at position 1, then 2, then 0".
 
 ---
 
@@ -358,6 +371,6 @@ print("DICE:", d)            # DICE: 0.73
 print("limits:", lo, hi)     # limits: 51.2 100.4
 ```
 
-### Restart the kernel after changing `exam_helpers.py`
+### Restart the kernel after changing an imported `.py` file
 
-Jupyter keeps the old version of an imported module in memory. After any change, restart the kernel, or your notebook still uses the old function.
+Jupyter keeps the old version of an imported module (e.g. `course_functions.py`) in memory. After any change, restart the kernel, or your notebook still uses the old function.

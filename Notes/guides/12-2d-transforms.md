@@ -85,12 +85,17 @@ from skimage.transform import rotate
 out = img_as_ubyte(rotate(img, 16, center=(20, 20)))   # center = (x, y)
 out[200, 200]
 
-M = R2(-10) @ T2(5, 5)              # translate first, then rotate by −10° (clockwise with y up)
-apply_h(M, points_xy)               # move points
-sample_bilinear(img, apply_h(np.linalg.inv(M), pts))   # values via the inverse
+a = np.radians(-10)                 # rotate −10° (clockwise with y up)
+rotation = np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1]])
+translation = np.array([[1, 0, 5], [0, 1, 5], [0, 0, 1]])   # move (5, 5)
+M = rotation @ translation          # translate first, then rotate (rightmost acts first)
+pts_h = np.c_[pts, np.ones(len(pts))]          # (x, y) → (x, y, 1)
+moved = (M @ pts_h.T).T[:, :2]                 # move points, drop the 1 again
+came_from = (np.linalg.inv(M) @ pts_h.T).T[:, :2]   # backward: where each new point came from
+ndimage.map_coordinates(img.astype(float), [came_from[:, 1], came_from[:, 0]], order=1)   # bilinear values; rows (y) first!
 ```
 
-- `R2(deg)`, `T2(tx, ty)` build the matrices above. `apply_h` adds the 1, multiplies, and drops it again.
+- Same matrices with skimage: `AffineTransform(matrix=M)(pts)` moves points, `.inverse(pts)` goes back.
 - Last line: for each new position, the inverse matrix says where it came from in the original; bilinear reads the value there.
 
 ### What fills the corners after `rotate`

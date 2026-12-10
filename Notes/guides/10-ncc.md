@@ -65,9 +65,10 @@ Use the formula **printed or referred to in the question**. The template prints 
 Template: **10. NCC**. It prints both versions (with and without mean subtraction), as value and angle.
 
 ```python
-ncc(a, b)                                    # with mean subtraction
-ncc(a, b, subtract_mean=False)               # raw formula
-ncc(a, b, mask=overlap, degrees=True)        # only in mask, as an angle
+a_vals, b_vals = a[overlap], b[overlap]      # only pixels in the mask (no mask: a.ravel(), b.ravel())
+a0, b0 = a_vals - a_vals.mean(), b_vals - b_vals.mean()   # with mean subtraction; raw formula: skip this line
+ncc = np.sum(a0 * b0) / np.sqrt(np.sum(a0 ** 2) * np.sum(b0 ** 2))
+angle = np.degrees(np.arccos(ncc))           # as an angle in degrees
 ```
 
 ## Worked example (2025-2, 3D volumes)
@@ -78,7 +79,9 @@ Volume = a 3D image (a stack of slices); voxel = a 3D pixel.
 
 ```python
 overlap = (A != 0) & (B != 0)
-ncc(A, B, mask=overlap, subtract_mean=False, degrees=True)   # 33.6° → "between 21 and 40" ✓
+a_vals, b_vals = A[overlap], B[overlap]      # formula shown: NO mean subtraction
+ncc = np.sum(a_vals * b_vals) / np.sqrt(np.sum(a_vals ** 2) * np.sum(b_vals ** 2))
+np.degrees(np.arccos(ncc))                   # 33.6° → "between 21 and 40" ✓
 ```
 
 With mean subtraction it would be 74°, a different option. That's why you check the formula.

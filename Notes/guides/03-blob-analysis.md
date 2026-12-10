@@ -134,7 +134,7 @@ Each `p` in `props` has what you need:
 > "Gray, threshold 0.65 (below = foreground). Closing radius 3, then erosion radius 1. How many BLOBs? Keep circularity > 0.7 and area > 100: how many candy candidates?"
 
 ```python
-gray = load_gray("mm.jpg")
+gray = color.rgb2gray(io.imread("mm.jpg")[..., :3])   # colour photo → gray 0–1
 clean = closing(gray < 0.65, footprint=disk(3))   # threshold, then morphology in order (see 01)
 clean = erosion(clean, footprint=disk(1))
 lab = measure.label(clean)

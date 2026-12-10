@@ -138,7 +138,7 @@ print("BLOBs before filtering:", len(props))
 keep = [p.label for p in props if 1500 <= p.area <= 7000 and p.perimeter >= 300]
 seg = np.isin(lab, keep)
 
-print("DICE:", dice(seg, liver_roi))   # helper = 2 * (seg & gt).sum() / (seg.sum() + gt.sum())
+print("DICE:", 2 * (seg & liver_roi).sum() / (seg.sum() + liver_roi.sum()))   # 2·|both| / (|seg| + |gt|)
 ```
 
 Extra answers: `[p.area for p in props]` gives every area (use `min`/`max`), `ct[seg].mean()` / `np.median(ct[seg])` give HU under your final mask.
@@ -158,7 +158,7 @@ props = measure.regionprops(lab)                  # 30 BLOBs
 areas = [p.area for p in props]                   # min(areas), max(areas) → 1 … 1467
 keep = [p.label for p in props if p.area > 500]   # 1 BLOB left
 seg = np.isin(lab, keep)
-dice(seg, gt)                                    # 0.73 → "between 0.70 and 0.75" ✓
+2 * (seg & gt).sum() / (seg.sum() + gt.sum())    # DICE 0.73 → "between 0.70 and 0.75" ✓
 img[seg].mean(), img[seg].std()                   # HU under the final mask: 374, 224 → "[350, 400] and [220, 230]" ✓
 ```
 

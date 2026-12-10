@@ -6,10 +6,9 @@ Based on 10 past exams in `Exams/` (2021–2025). Focus: 2024–2025.
 - **New to a topic? Beginner guides per theme:** [guides/](guides/README.md)
 - **Unknown word? Glossary A–Z:** [glossary.md](glossary.md)
 - **Past questions by exam and by type:** [exam-index.md](exam-index.md)
-- Code: `exam_helpers.py` (repo root), one function per topic below
-- Past exam data for practice: `Exams/2023-2-fall/data/`, `Exams/2024-1-spring/data/`, `Exams/2025-2-fall/data/`
+- Code: plain skimage / numpy / scipy / sklearn calls, plus the functions the course itself hands out in `course_functions.py` (`LDA`, `imshow_orthogonal_view`, …)
+- Past exam data for practice: every exam has `Exams/<exam>/data/`
 - Worked example: `Exams/2025-2-fall/smoke-test.py`. It solves 17/17 numeric questions and doubles as a smoke test (`python Exams/2025-2-fall/smoke-test.py`)
-- Fallback if a helper breaks: the recipes in this file and the `Exercises/` notebooks are plain code without the helpers
 
 ## Format
 
@@ -136,7 +135,7 @@ seg = closing(seg, footprint=disk(3)); seg = opening(seg, footprint=disk(5))
 lab = measure.label(seg); props = measure.regionprops(lab)
 keep = [p.label for p in props if a_min < p.area < a_max and p.perimeter > p_min]
 seg = np.isin(lab, keep)
-dice(seg, gt)    # helper: 2 * (seg & gt).sum() / (seg.sum() + gt.sum())
+dice = 2 * (seg & gt).sum() / (seg.sum() + gt.sum())   # 2·|both| / (|seg| + |gt|)
 area_cm2 = seg.sum() * 0.078 * 0.078                    # pixel 0.78 mm → 0.078 cm
 ```
 
@@ -270,7 +269,7 @@ y = x @ w - c        # y > 0 → class 2
 
 Check: μ1=(24,3), μ2=(30,7), Σ=2I, x=(23,5) → y = −12, class 1 ✓
 
-Trained version: `W = LDA(X, T)` from `lecture06b/data/LDA.py`, then `Y = [1, x] @ W.T`, posterior = softmax(Y).
+Trained version: `W = LDA(X, T)` from `course_functions.py`, then `Y = [1, x] @ W.T`, posterior = softmax(Y).
 
 - Seen in: 2022-2, 2024-1, 2024-2 (traffic), 2025-2 (tiger posterior)
 

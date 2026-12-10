@@ -68,7 +68,15 @@ By hand:
 2. c = ½ · (54, 10) · (3, 2) = ½ · (162 + 20) = 91
 3. y = 23·3 + 5·2 − 91 = 69 + 10 − 91 = **−12 → class 1** ✓
 
-Code: `lda_two_class([24, 3], [30, 7], [[2, 0], [0, 2]], [23, 5])` → (−12, 1)
+Code (same steps):
+
+```python
+mu1, mu2 = np.array([24, 3]), np.array([30, 7])
+cov = np.array([[2, 0], [0, 2]])
+w = np.linalg.inv(cov) @ (mu2 - mu1)     # (3, 2)
+c = 0.5 * (mu1 + mu2) @ w                # 91
+y = np.array([23, 5]) @ w - c            # −12 → y < 0 → class 1
+```
 
 ## Trained-on-data version
 
@@ -77,11 +85,15 @@ Template: **6. LDA**.
 ```python
 X = np.r_[class1_values, class2_values]          # rows = samples, columns = features
 y = np.r_[np.zeros(len(class1_values)), np.ones(len(class2_values))]
-W = lda_fit(X, y)
-lda_posterior(W, new_samples)                    # columns: P(class 1), P(class 2)
+W = LDA(X, y)                                    # the course's function (lecture 6b): one row per class
+Y = np.c_[np.ones(len(new_samples)), new_samples] @ W.T   # y_k(x) = w_k0 + w_k·x, one column per class
+Y = Y - Y.max(axis=1, keepdims=True)             # TRAP: exp of a big y overflows → subtract the row max (same result)
+posterior = np.exp(Y) / np.exp(Y).sum(axis=1, keepdims=True)   # columns: P(class 1), P(class 2)
 ```
-- `lda_fit` estimates μ1, μ2 and the shared Σ from the data, and uses the class sizes as priors
-- `lda_posterior` gives, per sample, the probability of each class (each row adds up to 1)
+- `LDA` estimates μ1, μ2 and the shared Σ from the data, and uses the class sizes as priors
+- the last line (softmax) gives, per sample, the probability of each class (each row adds up to 1)
+- sklearn is almost the same: `LinearDiscriminantAnalysis().fit(X, y).predict_proba(new_samples)` differs in the 3rd decimal
+  (it divides the pooled covariance by n, the course's `LDA` by n − k). Fine for interval answers; the course's `LDA` is the reference
 
 2025-2 tiger: one feature (gray value), P(class 1) at pixel (347, 247) = 0.78 → "between 0.70 and 0.87" ✓
 
@@ -95,7 +107,7 @@ lda_posterior(W, new_samples)                    # columns: P(class 1), P(class 
 ## From the course
 
 - Slides: [week 7](../../Lecture-Slides/week07-pixel-classification.pdf#page=59) p59–69: LDA formula (p62, p64), Fisher's LDA (p66), quiz with Σ = 2·I (p62)
-- Exercise: `Exercises/lecture06b/lect-6b.ipynb`: LDA on MRI brain data with `LDA.py` (same function as `lda_fit`)
+- Exercise: `Exercises/lecture06b/lect-6b.ipynb`: LDA on MRI brain data with `LDA` from `course_functions.py`
 
 ## Traps
 

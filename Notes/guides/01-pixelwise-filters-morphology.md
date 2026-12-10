@@ -338,7 +338,7 @@ before         after                      before         after
 > "Convert to gray. Threshold 0.6, pixels **below** are foreground. How many foreground pixels? Also compute Otsu."
 
 ```python
-gray = load_gray("candy.jpg")
+gray = color.rgb2gray(io.imread("candy.jpg")[..., :3])   # colour photo → gray 0–1
 fg = gray < 0.6          # below!
 fg.sum()                 # 572 790  → answer "between 550.000 and 600.000" ✓
 threshold_otsu(gray)     # 0.45     → answer "between 0.40 and 0.50" ✓

@@ -38,12 +38,18 @@ cost             accumulator
 Template: **12. Dynamic programming path**.
 
 ```python
-acc = dp_accumulator(cost_img)                          # zero_border_cols=True for the 2025-2 variant
-acc[-1].min()                                           # best path cost (with zero_border_cols: acc[-1, 1:-1].min())
-dp_path(acc)                                            # column per row; pass zero_border_cols=True too if used above
+acc = cost_img.astype(float).copy()          # row 0 = the cost image itself
+n_rows, n_cols = acc.shape
+for r in range(1, n_rows):                   # top → bottom
+    for c in range(n_cols):
+        left, right = max(c - 1, 0), min(c + 1, n_cols - 1)   # edge pixels have only 2 above
+        acc[r, c] += acc[r - 1, left:right + 1].min()          # add the cheapest of the pixels above
+acc[-1].min()                                # best path cost
+# backtrack: start at np.argmin(acc[-1]), then each row up take the cheapest of the (up to) 3 above
 ```
 
-- `zero_border_cols=True`: the first and last column are set to 0 and never used (one 2025-2 question asks it this way).
+- 2025-2 variant: the first and last column are set to 0 and never used → loop `c` over `1 … n_cols − 2` and keep
+  `left`/`right` inside those columns. Template **12** has this variant with a `zero_border_cols` switch and the backtracking.
 
 2025-2 fundus: cost at column 46 = 2367 → "between 2100 and 2599" ✓
 
@@ -88,7 +94,7 @@ At θ = 151°: point (3, 6) → ρ = 3·cos151° + 6·sin151° = −2.62 + 2.91 
 ## From the course
 
 - Slides: [week 5](../../Lecture-Slides/week05-hough-path-tracing.pdf#page=15): Hough space `r = x·cos θ + y·sin θ` p15–27; DP accumulator image step by step p51–56
-- Exercise: none in the repo
+- Exercise: `Exercises/lecture11/lect-11.ipynb`: section 1 (accumulator + backtracking on the fundus image), 2 (paths through a PCB), 3 (seam carving), 4 (polar resampling)
 
 ## Traps
 

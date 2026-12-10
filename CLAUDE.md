@@ -8,7 +8,7 @@ Personal coursework repo for the DTU "Image Analysis" course, working through th
 https://dtuimageanalysisorg.github.io/DTUImageAnalysis/, plus exam prep for the 02502/02503 exam.
 Each lecture is a Jupyter notebook plus its data files, sometimes with standalone `.py` scripts.
 No build system or linter. Tests: `pytest` from the repo root
-(`tests/test_exam_helpers.py`: hand-checked cases per helper + the 2025-2 smoke test).
+(`tests/test_course_functions.py`: checks of the course's functions + the 2025-2 smoke test).
 
 ## Environment
 
@@ -22,11 +22,15 @@ No build system or linter. Tests: `pytest` from the repo root
 
 - `Exercises/lectureNN[b]/lect-N[b].ipynb` — one notebook per lecture; `b` marks the second exercise
   of a lecture (e.g. `lecture04b/lect-4b.ipynb`).
+- `Exercises/lectureNN[b]/course-solution.ipynb` and `course-imports.md` — the course's own solution and its
+  `imports_and_functions` page, copied from the course repo (`dtuimageanalysisorg/DTUImageAnalysis`, `exercises/exN-*`;
+  no imports page for `01b` and `02`). Read-only reference: compare own answers with it. Lectures 01–11 (10 = Viola-Jones,
+  11 = dynamic programming).
 - `Exercises/lectureNN[b]/data/` — files the notebook reads, downloaded from the course page. Accessed
   via `in_dir = "data/"`, so run notebooks from their own directory (Jupyter's default). `lecture02`
-  has no data folder. `lecture06b/data/LDA.py` is a helper module the notebook imports.
+  has no data folder. `lecture06b/data/LDA.py` is the course's original; the notebook imports the same `LDA` from `course_functions.py`.
 - `Exercises/lectureNN[b]/*.py` — standalone OpenCV webcam/video scripts from the course
-  (`lecture02b`, `03`, `04`, `07`); run directly, not from the notebook.
+  (`lecture02b`, `03`, `04`, `07`, `10`); run directly, not from the notebook.
 - Notebook layout:
   - First cell: a code cell with all imports.
   - Then one pair per course-page section: a markdown cell `### N. Section Title ###` listing the
@@ -39,12 +43,13 @@ No build system or linter. Tests: `pytest` from the repo root
 
 ## Exam prep
 
-- `exam_helpers.py` — functions grouped by exam topic, section comments numbered like
-  `Notes/exam-overview.md`. Images are `img[row, col]`; points are `(x, y) = (col, row)`.
-- Plain calls are the standard: new code examples use skimage/numpy/scipy/sklearn directly, never
-  `exam_helpers`. The helpers are a backup being phased out topic by topic; when a topic comes up,
-  convert its guide section and template cell to plain code (name the trap a helper hid, e.g. sort
-  after `np.linalg.eig`). Only add a helper when the user asks for one (e.g. `dice`).
+- Plain calls are the standard: code examples use skimage/numpy/scipy/sklearn directly. Images are `img[row, col]`;
+  points are `(x, y) = (col, row)`. Name the trap a step hides in a comment (e.g. sort after `np.linalg.eig`, gray
+  saved as 3 channels → `[..., 0]`).
+- `course_functions.py` — only the functions the course itself hands out (its `imports_and_functions` pages +
+  `lecture06b/data/LDA.py`): `LDA`, `imshow_orthogonal_view`, `overlay_slices`, `composite2affine`, `show_comparison`,
+  `plot_comparison`, the cats helpers. Copied verbatim; any change is marked `# changed:` (e.g. `io.show` → `plt.show`).
+  Never add own helpers there.
 - Helping with a `my-solution.ipynb` question: give one copy-paste cell in plain code whose steps follow the
   question text line by line (named variables, a comment per step, `print` each answer). Check it against
   the PDF's answer and `course-solution.py`; say how the course script does it and, if a library call is simpler
@@ -54,7 +59,7 @@ No build system or linter. Tests: `pytest` from the repo root
   allows it: `rescale_intensity(gray, out_range=(0.2, 0.8))`, `dilation(binary, footprint=disk(8))`,
   not `dilation(binary, disk(8))`. The first argument (the image/data) can stay positional.
 - `exam_template.ipynb` — one `## N. Topic` markdown + code cell per question type (own numbering,
-  not the overview's), each with a `# --- parameters` block on top. Imports `exam_helpers` and
+  not the overview's), each with a `# --- parameters` block on top. Imports `course_functions` and
   reads `Exams/<exam>/data/...`, so run from the repo root.
 - `Exams/YYYY-1-spring|YYYY-2-fall/` — one folder per past exam: the PDF (same name, with answers), `data/`,
   `course-solution.py` (the course's script, run from that folder), and `my-solution.ipynb` (own work, runs from
@@ -64,14 +69,13 @@ No build system or linter. Tests: `pytest` from the repo root
   each entry links the exam notebook); add new scenarios there too, and link guides to it, not to notebooks. All ten exams have `data/` and the course
   script: `course-solution.m` (Matlab) for 2021-1, 2021-2 and 2022-1, `course-solution.py` for the rest; Matlab helpers
   and `LDA.py` sit next to the script. In 2021-2, 2022-1 and 2024-2 the course script's paths were changed to point at `data/`.
-  `python Exams/2025-2-fall/smoke-test.py` checks the helpers against the official key
+  `python Exams/2025-2-fall/smoke-test.py` solves 2025-2 in plain code and checks it against the official key
   (smoke test).
-- `Notes/` — `glossary.md` (every term A–Z in plain words; add new terms there too), `python-cheatsheet.md` (Python/numpy patterns that confuse; add new ones there), `exam-overview.md` (topic sections 1–17), `exam-index.md` (past questions by exam
+- `Notes/` — `glossary.md` (every term A–Z in plain words; add new terms there too), `python-cheatsheet.md` (Python/numpy patterns that confuse; add new ones there), `partial-derivatives.md` (derivative rules + term table for gradient descent), `exam-overview.md` (topic sections 1–17), `exam-index.md` (past questions by exam
   and type), `guides/NN-topic.md` (beginner guide per topic, same numbers; see its README).
 - `Lecture-Slides/` — course slides as `weekNN[a|b]-topic.pdf`.
-- When changing a helper, keep the template, notes, solution script and the import list in the
-  `my-solution.ipynb` notebooks in sync, and rerun the
-  smoke test (`pytest` runs it too).
+- When changing `course_functions.py` or a template recipe, keep the template, guides, smoke test and the import cell
+  of the `my-solution.ipynb` notebooks in sync, and rerun `pytest`.
 
 ## Commits
 

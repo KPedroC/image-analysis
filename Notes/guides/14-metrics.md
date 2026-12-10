@@ -39,7 +39,7 @@ You compare it to the right answers (from an expert) and turn the counts into sc
 - Solve: 18 + X = 18 / 0.82 = 21.95 → X = 3.95 → **X ≈ 4** → "between 2 and 5" ✓
 - The 7 false objects are not needed here (they'd matter for precision).
 
-Code: `metrics(TP=18, FP=7, FN=4)` checks it.
+Code check: `18 / (18 + 4)` = 0.818 ✓
 
 ## How the exam asks it
 
