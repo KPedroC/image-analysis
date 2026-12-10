@@ -67,10 +67,12 @@ No build system or linter. Tests: `pytest` from the repo root
   reads `Exams/<exam>/data/...`, so run from the repo root.
 - `Exams/YYYY-1-spring|YYYY-2-fall/` — one folder per past exam: the PDF (same name, with answers), `data/`,
   `course-solution.py` (the course's script, run from that folder), and `my-solution.ipynb` (own work, runs from
-  its folder, `D = "data/"`; 2024–2025 solved without help). Layout: intro + import cell, then per scenario a `## <scenario>`
-  markdown (PDF pages, `Guide:` links, the questions) and the code cells that solve it, in PDF page order, so later
-  questions reuse earlier steps. The topic view lives in `Notes/exam-index.md` → "Practice by type" (one list per guide,
-  each entry links the exam notebook); add new scenarios there too, and link guides to it, not to notebooks. All ten exams have `data/` and the course
+  its folder, `D = "data/"`; 2024–2025 solved without help). Layout (all ten exams): intro + the shared import cell, then per scenario a
+  `## <scenario>` markdown (PDF page link + the scenario text from the PDF), then `### Qa–Qb — topic` markdown cells with one
+  `#### Qn — type: short` block per question (`Guide:` link, question text, options without the PDF's X answer marker and
+  "Do not know"), each group followed by the code cell that solves it, in PDF page order, so later questions reuse earlier
+  steps. The topic view lives in `Notes/exam-index.md` → "Practice by type" (one list per guide, each entry links the exam
+  notebook and is named exactly like its `##` heading); add new scenarios there too, and link guides to it, not to notebooks. All ten exams have `data/` and the course
   script: `course-solution.m` (Matlab) for 2021-1, 2021-2 and 2022-1, `course-solution.py` for the rest; Matlab helpers
   and `LDA.py` sit next to the script. In 2021-2, 2022-1 and 2024-2 the course script's paths were changed to point at `data/`.
   `python Exams/2025-2-fall/smoke-test.py` solves 2025-2 in plain code and checks it against the official key
