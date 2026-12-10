@@ -89,7 +89,7 @@ Every scenario grouped by topic, newest exam first. The name opens the exam's `m
 
 ### 01 Building blocks
 
-Guide: [01-pixelwise-filters-morphology](guides/01-pixelwise-filters-morphology.md)
+Guide: [01-pixelwise-filters-morphology](guides/01-pixelwise-filters-morphology.md) · Exercise: [lect-3](../Exercises/lecture03/lect-3.ipynb) §3–5 (stretch, gamma, threshold, Otsu, colour) · [lect-4](../Exercises/lecture04/lect-4.ipynb) §1–8 (filters, border handling, edges) · [lect-4b](../Exercises/lecture04b/lect-4b.ipynb) §1–5 (morphology) · [lect-1](../Exercises/lecture01/lect-1.ipynb) §6–8 (colour channels)
 
 - 2025-2 · [Candy sorting (candy.jpg)](../Exams/2025-2-fall/my-solution.ipynb) · p[3–15](../Exams/2025-2-fall/2025-2-fall.pdf#page=3) · foreground pixels · Otsu · BLOB count after close+erode · 0.75 quantile of mean B · false positives · % first 3 PCs · 🖼 PCA scatter · 🖼 selected BLOBs · 🖼 furthest pair
 - 2024-1 · [Red flowers on balcony](../Exams/2024-1-spring/my-solution.ipynb) · p[42](../Exams/2024-1-spring/2024-1-spring.pdf#page=42) · median filter + threshold count
@@ -110,7 +110,7 @@ Guide: [01-pixelwise-filters-morphology](guides/01-pixelwise-filters-morphology.
 
 ### 02 CT segmentation + DICE
 
-Guide: [02-ct-segmentation](guides/02-ct-segmentation.md)
+Guide: [02-ct-segmentation](guides/02-ct-segmentation.md) · Exercise: [lect-6](../Exercises/lecture06/lect-6.ipynb) §1, §4–6 (spleen finder, DICE, test set)
 
 - 2025-2 · [CT change detection](../Exams/2025-2-fall/my-solution.ipynb) · p[19–22](../Exams/2025-2-fall/2025-2-fall.pdf#page=19) · background max · changed pixels · DICE · largest overlap BLOB
 - 2025-1 · [Chest CT statistics](../Exams/2025-1-spring/my-solution.ipynb) · p[28–34](../Exams/2025-1-spring/2025-1-spring.pdf#page=28) · 🖼 PCA scatter · BLOBs before filter · DICE · closest slice in PCA · kept BLOB perimeter
@@ -126,7 +126,7 @@ Guide: [02-ct-segmentation](guides/02-ct-segmentation.md)
 
 ### 03 BLOB analysis
 
-Guide: [03-blob-analysis](guides/03-blob-analysis.md)
+Guide: [03-blob-analysis](guides/03-blob-analysis.md) · Exercise: [lect-5](../Exercises/lecture05/lect-5.ipynb) §1–2 (LEGO, cell counting: area + circularity)
 
 - 2025-2 · [Candy sorting (candy.jpg)](../Exams/2025-2-fall/my-solution.ipynb) · p[3–15](../Exams/2025-2-fall/2025-2-fall.pdf#page=3) · foreground pixels · Otsu · BLOB count after close+erode · 0.75 quantile of mean B · false positives · % first 3 PCs · 🖼 PCA scatter · 🖼 selected BLOBs · 🖼 furthest pair
 - 2025-2 · [Candy quality (mm.jpg)](../Exams/2025-2-fall/my-solution.ipynb) · p[24–28](../Exams/2025-2-fall/2025-2-fall.pdf#page=24) · BLOB count · candidates by circularity · centroid distance mean/std · average crop colour · most different pair
@@ -142,7 +142,7 @@ Guide: [03-blob-analysis](guides/03-blob-analysis.md)
 
 ### 04 Pixel classifiers
 
-Guide: [04-pixel-classifiers](guides/04-pixel-classifiers.md)
+Guide: [04-pixel-classifiers](guides/04-pixel-classifiers.md) · Exercise: [lect-6](../Exercises/lecture06/lect-6.ipynb) §2–3 (minimum distance, parametric)
 
 - 2025-2 · [Tiger stripes](../Exams/2025-2-fall/my-solution.ipynb) · p[30–33](../Exams/2025-2-fall/2025-2-fall.pdf#page=30) · 🖼 parametric result · LDA posterior at a pixel
 - 2025-1 · [Car classifier](../Exams/2025-1-spring/my-solution.ipynb) · p[39–44](../Exams/2025-1-spring/2025-1-spring.pdf#page=39) · 🖼 background set to 255 · background class range
@@ -159,7 +159,7 @@ Guide: [04-pixel-classifiers](guides/04-pixel-classifiers.md)
 
 ### 05 PCA on a table of numbers
 
-Guide: [05-pca-table](guides/05-pca-table.md)
+Guide: [05-pca-table](guides/05-pca-table.md) · Exercise: [lect-1b](../Exercises/lecture01b/lect-1b.ipynb) §1–3 (iris: covariance, PCA by hand and with sklearn)
 
 - 2025-2 · [Candy sorting (candy.jpg)](../Exams/2025-2-fall/my-solution.ipynb) · p[3–15](../Exams/2025-2-fall/2025-2-fall.pdf#page=3) · foreground pixels · Otsu · BLOB count after close+erode · 0.75 quantile of mean B · false positives · % first 3 PCs · 🖼 PCA scatter · 🖼 selected BLOBs · 🖼 furthest pair
 - 2024-2 · [Breast cancer PCA](../Exams/2024-2-fall/my-solution.ipynb) · p[36–40](../Exams/2024-2-fall/2024-2-fall.pdf#page=36) · number classified positive · accuracy · class means on PC1 · 🖼 scatter · features/observations
@@ -173,7 +173,7 @@ Guide: [05-pca-table](guides/05-pca-table.md)
 
 ### 06 PCA on images
 
-Guide: [06-pca-images](guides/06-pca-images.md)
+Guide: [06-pca-images](guides/06-pca-images.md) · Exercise: [lect-8](../Exercises/lecture08/lect-8.ipynb) §1–7 (cats: mean image, SSD, PCA space, synthesis)
 
 - 2025-2 · [Candy quality (mm.jpg)](../Exams/2025-2-fall/my-solution.ipynb) · p[24–28](../Exams/2025-2-fall/2025-2-fall.pdf#page=24) · BLOB count · candidates by circularity · centroid distance mean/std · average crop colour · most different pair
 - 2025-1 · [Chest CT statistics](../Exams/2025-1-spring/my-solution.ipynb) · p[28–34](../Exams/2025-1-spring/2025-1-spring.pdf#page=28) · 🖼 PCA scatter · BLOBs before filter · DICE · closest slice in PCA · kept BLOB perimeter
@@ -187,7 +187,7 @@ Guide: [06-pca-images](guides/06-pca-images.md)
 
 ### 07 Change detection
 
-Guide: [07-change-detection](guides/07-change-detection.md)
+Guide: [07-change-detection](guides/07-change-detection.md) · Exercise: [lect-2b](../Exercises/lecture02b/lect-2b.ipynb) §1–2 (differencing, background subtraction)
 
 - 2025-2 · [CT change detection](../Exams/2025-2-fall/my-solution.ipynb) · p[19–22](../Exams/2025-2-fall/2025-2-fall.pdf#page=19) · background max · changed pixels · DICE · largest overlap BLOB
 - 2025-1 · [Video change detection](../Exams/2025-1-spring/my-solution.ipynb) · p[16–21](../Exams/2025-1-spring/2025-1-spring.pdf#page=16) · BLOBs in change image · background max · 🖼 change image · changed pixels
@@ -197,7 +197,7 @@ Guide: [07-change-detection](guides/07-change-detection.md)
 
 ### 08 Gradient descent
 
-Guide: [08-gradient-descent](guides/08-gradient-descent.md)
+Guide: [08-gradient-descent](guides/08-gradient-descent.md) · Exercise: none in the repo (lectures 10–12 not done yet)
 
 - 2025-2 · [Distance-map descent](../Exams/2025-2-fall/my-solution.ipynb) · p[41–42](../Exams/2025-2-fall/2025-2-fall.pdf#page=41) · p(1) · step distance D after 40 iterations
 - 2025-1 · [Gradient descent](../Exams/2025-1-spring/my-solution.ipynb) · p[35](../Exams/2025-1-spring/2025-1-spring.pdf#page=35) · 🖼 which step size
@@ -206,7 +206,7 @@ Guide: [08-gradient-descent](guides/08-gradient-descent.md)
 
 ### 09 LDA
 
-Guide: [09-lda](guides/09-lda.md)
+Guide: [09-lda](guides/09-lda.md) · Exercise: [lect-6b](../Exercises/lecture06b/lect-6b.ipynb) (LDA on T1 + T2 brain MRI)
 
 - 2025-2 · [Tiger stripes](../Exams/2025-2-fall/my-solution.ipynb) · p[30–33](../Exams/2025-2-fall/2025-2-fall.pdf#page=30) · 🖼 parametric result · LDA posterior at a pixel
 - 2024-2 · [Traffic LDA](../Exams/2024-2-fall/my-solution.ipynb) · p[8–12](../Exams/2024-2-fall/2024-2-fall.pdf#page=8) · 🖼 scatter · misclassified samples · rain count
@@ -217,7 +217,7 @@ Guide: [09-lda](guides/09-lda.md)
 
 ### 10 NCC
 
-Guide: [10-ncc](guides/10-ncc.md)
+Guide: [10-ncc](guides/10-ncc.md) · Exercise: none in the repo (lectures 10–12 not done yet)
 
 - 2025-2 · [3D stitching](../Exams/2025-2-fall/my-solution.ipynb) · p[35–38](../Exams/2025-2-fall/2025-2-fall.pdf#page=35) · 🖼 stitched ortho view · NCC in degrees
 - 2025-1 · [Animal similarity](../Exams/2025-1-spring/my-solution.ipynb) · p[6–8](../Exams/2025-1-spring/2025-1-spring.pdf#page=6) · NCC angle · NCC · 🖼 histogram
@@ -226,7 +226,7 @@ Guide: [10-ncc](guides/10-ncc.md)
 
 ### 11 Landmark registration
 
-Guide: [11-landmark-registration](guides/11-landmark-registration.md)
+Guide: [11-landmark-registration](guides/11-landmark-registration.md) · Exercise: [lect-7](../Exercises/lecture07/lect-7.ipynb) §6–7 (landmarks, F before/after)
 
 - 2025-1 · [Pedestrian landmarks (label image)](../Exams/2025-1-spring/my-solution.ipynb) · p[3–4](../Exams/2025-1-spring/2025-1-spring.pdf#page=3) · translation component · SSD after translation
 - 2024-2 · [Cell analysis](../Exams/2024-2-fall/my-solution.ipynb) · p[29–31](../Exams/2024-2-fall/2024-2-fall.pdf#page=29) · BLOB count · centroid distance · sensitivity → missed cells
@@ -239,7 +239,7 @@ Guide: [11-landmark-registration](guides/11-landmark-registration.md)
 
 ### 12 2D transforms
 
-Guide: [12-2d-transforms](guides/12-2d-transforms.md)
+Guide: [12-2d-transforms](guides/12-2d-transforms.md) · Exercise: [lect-7](../Exercises/lecture07/lect-7.ipynb) §1–5 (rotate options, Euclidean, inverse, similarity, swirl)
 
 - 2025-1 · [Satellite transforms](../Exams/2025-1-spring/my-solution.ipynb) · p[24–26](../Exams/2025-1-spring/2025-1-spring.pdf#page=24) · matrix element (0,0) · bilinear mean · transformed points
 - 2023-1 · [Concert lights](../Exams/2023-1-spring/my-solution.ipynb) · p[36](../Exams/2023-1-spring/2023-1-spring.pdf#page=36) · % foreground and Otsu after rotation
@@ -248,7 +248,7 @@ Guide: [12-2d-transforms](guides/12-2d-transforms.md)
 
 ### 13 3D registration
 
-Guide: [13-3d-registration](guides/13-3d-registration.md)
+Guide: [13-3d-registration](guides/13-3d-registration.md) · Exercise: [lect-9](../Exercises/lecture09/lect-9.ipynb) §1–6 (ortho view, rotation matrix, registration, combining transforms)
 
 - 2025-2 · [3D stitching](../Exams/2025-2-fall/my-solution.ipynb) · p[35–38](../Exams/2025-2-fall/2025-2-fall.pdf#page=35) · 🖼 stitched ortho view · NCC in degrees
 - 2024-1 · [3D brain](../Exams/2024-1-spring/my-solution.ipynb) · p[37–40](../Exams/2024-1-spring/2024-1-spring.pdf#page=37) · 🖼 mask · NCC in mask · 🖼 rotated volume
@@ -257,14 +257,14 @@ Guide: [13-3d-registration](guides/13-3d-registration.md)
 
 ### 14 Metrics
 
-Guide: [14-metrics](guides/14-metrics.md)
+Guide: [14-metrics](guides/14-metrics.md) · Exercise: none in the repo (lectures 10–12 not done yet)
 
 - 2024-2 · [Cell analysis](../Exams/2024-2-fall/my-solution.ipynb) · p[29–31](../Exams/2024-2-fall/2024-2-fall.pdf#page=29) · BLOB count · centroid distance · sensitivity → missed cells
 - 2024-2 · [Breast cancer PCA](../Exams/2024-2-fall/my-solution.ipynb) · p[36–40](../Exams/2024-2-fall/2024-2-fall.pdf#page=36) · number classified positive · accuracy · class means on PC1 · 🖼 scatter · features/observations
 
 ### 15 Theory
 
-Guide: [15-theory](guides/15-theory.md)
+Guide: [15-theory](guides/15-theory.md) · Exercise: none in the repo (lectures 10–12 not done yet)
 
 - 2025-1 · [Theory](../Exams/2025-1-spring/my-solution.ipynb) · p[22](../Exams/2025-1-spring/2025-1-spring.pdf#page=22) · false statement
 - 2025-1 · [Tea bag quality](../Exams/2025-1-spring/my-solution.ipynb) · p[37](../Exams/2025-1-spring/2025-1-spring.pdf#page=37) · which pipeline
@@ -276,7 +276,7 @@ Guide: [15-theory](guides/15-theory.md)
 
 ### 16 Frame rate, bandwidth and camera size
 
-Guide: [16-frame-rate-camera](guides/16-frame-rate-camera.md)
+Guide: [16-frame-rate-camera](guides/16-frame-rate-camera.md) · Exercise: [lect-2](../Exercises/lecture02/lect-2.ipynb) §1–2 (lens formula, field of view)
 
 - 2023-2 · [Turtle video frame rate](../Exams/2023-2-fall/my-solution.ipynb) · p[2](../Exams/2023-2-fall/2023-2-fall.pdf#page=2) · system fps
 - 2023-1 · [Surveillance frame rate](../Exams/2023-1-spring/my-solution.ipynb) · p[27–28](../Exams/2023-1-spring/2023-1-spring.pdf#page=27) · system fps · bandwidth
@@ -286,7 +286,7 @@ Guide: [16-frame-rate-camera](guides/16-frame-rate-camera.md)
 
 ### 17 Dynamic programming path and Hough transform
 
-Guide: [17-dp-hough](guides/17-dp-hough.md)
+Guide: [17-dp-hough](guides/17-dp-hough.md) · Exercise: none in the repo (lectures 10–12 not done yet)
 
 - 2025-2 · [Fundus vessel](../Exams/2025-2-fall/my-solution.ipynb) · p[39](../Exams/2025-2-fall/2025-2-fall.pdf#page=39) · DP cost at a column
 - 2023-2 · [Stick person Hough](../Exams/2023-2-fall/my-solution.ipynb) · p[16](../Exams/2023-2-fall/2023-2-fall.pdf#page=16) · which (θ, ρ) set
@@ -295,6 +295,29 @@ Guide: [17-dp-hough](guides/17-dp-hough.md)
 - 2022-1 · [DP path](../Exams/2022-1-spring/my-solution.ipynb) · p[3–4](../Exams/2022-1-spring/2022-1-spring.pdf#page=3) · 🖼 optimal path · median accumulator on path
 - 2022-1 · [Hough lines](../Exams/2022-1-spring/my-solution.ipynb) · p[23–24](../Exams/2022-1-spring/2022-1-spring.pdf#page=23) · which line · points on a line
 - 2021-2 · [Back-tracing](../Exams/2021-2-fall/my-solution.ipynb) · p[27](../Exams/2021-2-fall/2021-2-fall.pdf#page=27) · DP backtrack value
+
+
+## Weekly exercises
+
+The course's weekly exercises (`Exercises/`), with the exam topics they practise. Same lists as the "Exercise:" lines above.
+
+| Lecture | Notebook | Sections | § |
+|---|---|---|---|
+| 1 | [lect-1](../Exercises/lecture01/lect-1.ipynb) | image handling, colour maps, histograms, coordinates, colour channels, DICOM | basics, 1 |
+| 1b | [lect-1b](../Exercises/lecture01b/lect-1b.ipynb) | iris data: covariance, PCA by hand and with sklearn | 5 |
+| 2 | [lect-2](../Exercises/lecture02/lect-2.ipynb) | camera angle (`atan2`), lens formula, CCD size | 16 |
+| 2b | [lect-2b](../Exercises/lecture02b/lect-2b.ipynb) | image differencing, background subtraction (webcam script) | 7 |
+| 3 | [lect-3](../Exercises/lecture03/lect-3.ipynb) | type conversion, histogram stretch, gamma, thresholding, Otsu, RGB/HSV sign detection | 1 |
+| 4 | [lect-4](../Exercises/lecture04/lect-4.ipynb) | correlation, border handling, mean/median/Gaussian, Prewitt, edge detection | 1 |
+| 4b | [lect-4b](../Exercises/lecture04b/lect-4b.ipynb) | erosion, dilation, opening, closing, outlines | 1 |
+| 5 | [lect-5](../Exercises/lecture05/lect-5.ipynb) | BLOB analysis: clear border, label, area, perimeter, circularity | 3 |
+| 6 | [lect-6](../Exercises/lecture06/lect-6.ipynb) | CT: minimum distance and parametric classifiers, spleen finder, DICE | 2, 4 |
+| 6b | [lect-6b](../Exercises/lecture06b/lect-6b.ipynb) | LDA with two features (T1 + T2), posterior > 0.5 | 9 |
+| 7 | [lect-7](../Exercises/lecture07/lect-7.ipynb) | rotate, Euclidean / similarity transforms, inverse, swirl, landmark registration | 11, 12 |
+| 8 | [lect-8](../Exercises/lecture08/lect-8.ipynb) | cats: data matrix, mean image, SSD, PCA, synthesis, closest in PCA space | 6 |
+| 9 | [lect-9](../Exercises/lecture09/lect-9.ipynb) | 3D: ortho view, rotation matrix, SimpleITK registration, combining transforms, noise | 13 |
+
+No exercise yet for §8 gradient descent, §10 NCC, §14 metrics, §15 theory, §17 DP / Hough (lectures 10–12).
 
 ---
 

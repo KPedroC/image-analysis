@@ -93,6 +93,26 @@ sample_bilinear(img, apply_h(np.linalg.inv(M), pts))   # values via the inverse
 - `R2(deg)`, `T2(tx, ty)` build the matrices above. `apply_h` adds the 1, multiplies, and drops it again.
 - Last line: for each new position, the inverse matrix says where it came from in the original; bilinear reads the value there.
 
+### What fills the corners after `rotate`
+
+Exercise: `lecture07` section 1. After a rotation, the corners of the output have no source pixel. `rotate` fills them:
+
+| Option | Default | Effect |
+|---|---|---|
+| `mode=` | `"constant"` | `"constant"`: fill with `cval` · `"reflect"` / `"wrap"`: fill with a copy of the image |
+| `cval=` | `0` | fill value for `mode="constant"`: 0 = black corners, so they count as **background** |
+| `resize=` | `False` | `True` makes the output bigger so nothing is cut off. Changes the shape, so every count and % changes too |
+| `center=` | image centre | `(x, y)` = (col, row) |
+
+```python
+rotated = rotate(img, 45)                                     # black corners, same size as img
+rotated_reflect = rotate(img, 45, mode="reflect")              # corners filled with a mirrored image
+rotated_full = rotate(img, 45, resize=True)                    # bigger output, whole image kept
+```
+
+"% foreground after rotation" (2023-1 *Concert lights* p36): the black corners are background pixels in the denominator.
+Use the options the question names, and the defaults when it names none.
+
 ## From the course
 
 - Slides: [week 9](../../Lecture-Slides/week09-geometric-transforms-registration.pdf#page=15) (transform types p7–15, bilinear interpolation p41–45), [week 10](../../Lecture-Slides/week10-advanced-registration.pdf#page=25) p25–32 (homogeneous coordinates and matrices)
@@ -102,6 +122,7 @@ sample_bilinear(img, apply_h(np.linalg.inv(M), pts))   # values via the inverse
 
 - "Clockwise" depends on the axis direction: images have y pointing **down**. If no option matches, flip the angle's sign
 - skimage `rotate` takes `center=(x, y)`, not (row, col)
+- `rotate` fills the corners with black (`mode="constant"`, `cval=0`) and keeps the size (`resize=False`). Counts and % depend on both
 - Pixel lookup is `img[row, col]` = `img[y, x]`; points are `(x, y)`. Don't swap them
 - Convert to bytes (`img_as_ubyte`, values 0–255) when they ask for a byte value
 - I haven't checked these recipes against an exam answer yet. Verify on 2025-1 if you have its data

@@ -175,6 +175,27 @@ a pixel with value 208 → (208 − 32) / 176 · 255 = 255      brightest become
 
 In the exam: stretch the whole image, then read off what they ask, e.g. `s[10, 20]` (one pixel) or `s.mean()`.
 
+### Gamma mapping: brighten or darken without a straight line
+
+📑 Slides: [week 3 p46–49](../../Lecture-Slides/week03a-pixelwise-colour.pdf#page=46) · asked in 2021-1 p[8–9](../../Exams/2021-1-spring/2021-1-spring.pdf#page=8)
+
+- Formula: `new = old ** γ`, on values in **0–1**. γ < 1 brightens the dark parts, γ > 1 darkens them. 0 and 1 stay where they are.
+- On a 0–255 image: scale to 0–1 first, map, scale back (slide p48: byte → [0, 1] → gamma → byte).
+
+```python
+gray_float = img_as_float(gray)                    # 0–255 → 0–1 (a float image stays as it is)
+gamma_float = gray_float ** 0.5                    # γ = 0.5: dark parts get brighter
+gamma_byte = img_as_ubyte(gamma_float)             # back to 0–255, if they ask for a byte value
+```
+
+```
+pixel 64 → 64/255 = 0.25 → 0.25 ** 0.5 = 0.5 → 0.5 · 255 ≈ 128     (γ = 0.5 doubles this dark value)
+```
+
+Same thing in one call: `adjust_gamma(gray_float, gamma=0.5)` (`from skimage.exposure import adjust_gamma`).
+On a uint8 image `adjust_gamma` rounds to whole bytes, so compare with the options before you trust the last decimal.
+Your own version is `gamma_map` in `Exercises/lecture03/lect-3.ipynb` (section 4).
+
 
 ## 4. Colour rules (RGB / HSV)
 
@@ -220,6 +241,39 @@ neighbourhood       sorted values                         median   mean
  14  11  15                     ↑ middle value
 ```
 The median ignores the noise (12 fits its neighbours). The mean gets pulled up by the 250.
+
+### Your own kernel, and what happens at the image border
+
+📑 Slides: [week 4 p52–57](../../Lecture-Slides/week04-filtering-morphology.pdf#page=52) (border handling) · exercise `lecture04` sections 1–2
+
+A filter with given weights (a **kernel**) = `ndimage.correlate`: each output pixel is the sum of neighbour × weight.
+A mean filter is the kernel `1/9` everywhere (3 × 3):
+
+```python
+from scipy import ndimage
+weights = np.ones((3, 3)) / 9                              # 3 × 3 mean filter: 9 weights of 1/9
+mean_img = ndimage.correlate(gray.astype(float), weights, mode="reflect")
+# same result as ndimage.uniform_filter(gray.astype(float), size=3)
+```
+
+At the border part of the kernel falls **outside** the image. `mode=` says what to pretend is there:
+
+```
+row:  [10  20  30]   3-wide mean at the first pixel (10), the missing left neighbour is …
+mode="reflect"   → 10  (edge pixel repeated)  → (10 + 10 + 20) / 3 = 13.3
+mode="mirror"    → 20  (mirror, edge not repeated) → (20 + 10 + 20) / 3 = 16.7
+mode="nearest"   → 10  (nearest pixel)        → 13.3   (same as reflect for a 3-wide kernel)
+mode="constant", cval=0 → 0                   → (0 + 10 + 20) / 3 = 10   ← dark border
+```
+
+| Function | Default `mode` |
+|---|---|
+| `ndimage.correlate`, `ndimage.convolve`, `ndimage.uniform_filter`, `ndimage.median_filter` | `"reflect"` |
+| skimage `gaussian`, `median` | `"nearest"` |
+| skimage `prewitt`, `sobel` (and `prewitt_h`, `prewitt_v`) | `"reflect"` |
+
+Only pixels within half a kernel width of the border change. A question about a pixel far inside the image doesn't depend on `mode`.
+If it asks about a pixel near the edge, or about the mean/max of the whole filtered image, use the `mode` the question names.
 
 Edge filter idea (Prewitt): big output where the brightness **jumps**:
 
@@ -295,9 +349,11 @@ threshold_otsu(gray)     # 0.45     → answer "between 0.40 and 0.50" ✓
 | Topic | Slides | Exercise |
 |---|---|---|
 | Histogram stretch (formula p33) | [week 3](../../Lecture-Slides/week03a-pixelwise-colour.pdf#page=29) p29–37 | `lecture03` section 3 |
+| Gamma mapping | [week 3](../../Lecture-Slides/week03a-pixelwise-colour.pdf#page=46) p46–49 | `lecture03` section 4 |
 | Thresholding, Otsu ("minimises combined variance", p61) | [week 3](../../Lecture-Slides/week03a-pixelwise-colour.pdf#page=57) p57–61 | `lecture03` section 5 |
 | Colour / HSV | [week 3](../../Lecture-Slides/week03a-pixelwise-colour.pdf#page=68) p68–80 | `lecture01` sections 6–8, `lecture03` section 5 |
 | Mean / median / Gaussian filters | [week 4](../../Lecture-Slides/week04-filtering-morphology.pdf#page=17) p17–57 | `lecture04` sections 1–6 |
+| Border handling (`mode=`) | [week 4](../../Lecture-Slides/week04-filtering-morphology.pdf#page=52) p52–57 | `lecture04` section 2 |
 | Edge filters (Prewitt) | [week 4](../../Lecture-Slides/week04-filtering-morphology.pdf#page=79) p79–81 | `lecture04` sections 7–8 |
 | Erosion, dilation, opening, closing | [week 4](../../Lecture-Slides/week04-filtering-morphology.pdf#page=94) p94–135 | `lecture04b` sections 1–5 |
 
@@ -307,3 +363,5 @@ threshold_otsu(gray)     # 0.45     → answer "between 0.40 and 0.50" ✓
 - "Radius 3" means `disk(3)`. "Square footprint of size 8" means `np.ones((8, 8))`
 - `gaussian` returns floats. When asked for a byte value use `img_as_ubyte(...)`
 - Median on a uint8 image stays 0–255, median on a float image stays 0–1
+- Filter value at a pixel near the edge: check the border `mode`. Defaults differ (`ndimage` = `"reflect"`, skimage `gaussian`/`median` = `"nearest"`)
+- Gamma: map values in 0–1, not 0–255 (`255 ** 2` is not a pixel value)
