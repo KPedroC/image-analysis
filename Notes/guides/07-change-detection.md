@@ -57,7 +57,7 @@ background          new frame           |difference| > threshold
 
 ## How to solve it
 
-Template: **07 Change detection**. Fill in the frames, the new frame, α, the threshold, and whether to update before differencing (differencing = computing the difference image).
+Template: **07 Change detection**: two frames (2023-2 HSV) and a background update with α (2025-2 CT), each solved step by step.
 
 ```python
 # 0.85 and 400 are example values from the question

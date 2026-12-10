@@ -64,8 +64,9 @@ No build system or linter. Tests: `pytest` from the repo root
   not `dilation(binary, disk(8))`. The first argument (the image/data) can stay positional.
 - `exam_template.ipynb` — a "Jump to" table on top (clickable links to every block), then one `## NN Topic` block
   per guide, numbered like `Notes/guides/` (no punctuation in the heading, so the `#nn-topic` link works; 15 Theory has
-  no code). Each code cell: `# --- parameters` → `# --- procedure` (numbered steps, a comment per line) → `# --- answers`
-  (labelled prints), in the style of the 2024–2025 notebooks. Uses the shared import cell (`course_functions`,
+  no code). Each block: a short "Steps" markdown (the usual steps, other question forms as one-liners), then one or two
+  plain cells that solve a past question in the question's step order (descriptive names, comments only on traps, a labelled
+  print per answer). No parameter blocks or do-everything cells: cut rather than add. Uses the shared import cell (`course_functions`,
   `my_functions`) and reads `Exams/<exam>/data/...`, so run from the repo root. When rewriting it, compare every
   printed number before and after.
 - `Exams/YYYY-1-spring|YYYY-2-fall/` — one folder per past exam: the PDF (same name, with answers), `data/`,

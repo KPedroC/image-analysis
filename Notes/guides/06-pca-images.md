@@ -67,7 +67,7 @@ PC2
 
 ## How to solve it
 
-Template: **06 PCA on images**. Give it the list of files and (optionally) the new photo. It prints all the usual answers with file names.
+Template: **06 PCA on images**: the 2024-1 flowers solved step by step, plus a table of one-liners for the other question forms.
 
 ```python
 imgs = [io.imread(f) for f in files]
