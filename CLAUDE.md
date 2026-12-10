@@ -8,7 +8,8 @@ Personal coursework repo for the DTU "Image Analysis" course, working through th
 https://dtuimageanalysisorg.github.io/DTUImageAnalysis/, plus exam prep for the 02502/02503 exam.
 Each lecture is a Jupyter notebook plus its data files, sometimes with standalone `.py` scripts.
 No build system or linter. Tests: `pytest` from the repo root
-(`tests/test_course_functions.py`: checks of the course's functions + the 2025-2 smoke test).
+(`tests/test_course_functions.py`: checks of the course's functions + the 2025-2 smoke test;
+`tests/test_my_functions.py`: own helpers).
 
 ## Environment
 
@@ -50,6 +51,9 @@ No build system or linter. Tests: `pytest` from the repo root
   `lecture06b/data/LDA.py`): `LDA`, `imshow_orthogonal_view`, `overlay_slices`, `composite2affine`, `show_comparison`,
   `plot_comparison`, the cats helpers. Copied verbatim; any change is marked `# changed:` (e.g. `io.show` → `plt.show`).
   Never add own helpers there.
+- `my_functions.py` — own helpers, only where the user asked for one. Now: `gradient_descent` (+ `numeric_gradient`)
+  for guide 08. Keep each function readable (docstring per argument, comment per step) and tested in `tests/test_my_functions.py`;
+  the guide shows the plain code next to the call.
 - Helping with a `my-solution.ipynb` question: give one copy-paste cell in plain code whose steps follow the
   question text line by line (named variables, a comment per step, `print` each answer). Check it against
   the PDF's answer and `course-solution.py`; say how the course script does it and, if a library call is simpler

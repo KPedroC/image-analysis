@@ -84,6 +84,27 @@ Unsure? Check one partial derivative numerically: nudge one variable a tiny bit 
 
 ## How to solve it
 
+### Shortcut: `gradient_descent` from `my_functions.py`
+
+Own helper (not the course's), in the repo root. It does exactly what the fill-in cell below does.
+
+```python
+from my_functions import gradient_descent   # add to the notebook's import cell
+
+path = gradient_descent(
+    cost=lambda x: x[0]**2 + x[0] * x[1] + 3 * x[1]**2,   # x[0] = x1, x[1] = x2
+    start=[1, 1],
+    step=0.1,
+    n_iter=50,            # max iterations
+    stop_below=0.01,      # "until the cost is below …"; leave out if not asked
+    plot=True,            # path picture, for "which path / which step size?"
+)
+path[5]                   # (x1, x2) after 5 iterations (path[0] = start)
+```
+
+- Prints every iteration: number, position, cost; and "cost below … after N iterations" if `stop_below` is given
+- Got the derivative by hand? Pass `grad=lambda x: np.array([...])` to use it instead of the numeric slope
+
 ### Fill-in cell: no derivatives needed
 
 Type the cost formula, start and step from the question. The slope is estimated by nudging each variable a tiny bit, so you skip the differentiation. On the formula-type questions of 2024-1, 2024-2 and 2025-1 it gives the same path as the course scripts' hand-made gradients.
