@@ -62,7 +62,7 @@ Use the formula **printed or referred to in the question**. The template prints 
 
 ## How to solve it
 
-Template: **10. NCC**. It prints both versions (with and without mean subtraction), as value and angle.
+Template: **10 NCC**. It prints both versions (with and without mean subtraction), as value and angle.
 
 ```python
 a_vals, b_vals = a[overlap], b[overlap]      # only pixels in the mask (no mask: a.ravel(), b.ravel())

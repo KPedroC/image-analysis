@@ -194,7 +194,7 @@ Uses the names from the recipe above.
 | "Average PC1 value of group A" | `proj[groups == A, 0].mean()` (`groups = x[:, 13]`, the label column) |
 | "Which feature has the smallest std" | `np.argmin(features.std(axis=0))` |
 
-The template's **1. PCA on a data table** cell does these same steps in plain code.
+The template's **05 PCA on a table** block does these same steps in plain code.
 
 ## From the course
 

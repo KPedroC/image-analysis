@@ -67,7 +67,7 @@ PC2
 
 ## How to solve it
 
-Template: **2. PCA on images**. Give it the list of files and (optionally) the new photo. It prints all the usual answers with file names.
+Template: **06 PCA on images**. Give it the list of files and (optionally) the new photo. It prints all the usual answers with file names.
 
 ```python
 imgs = [io.imread(f) for f in files]

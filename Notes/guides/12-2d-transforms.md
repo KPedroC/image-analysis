@@ -78,7 +78,7 @@ point (1, 0):  rotate 90° → (0, 1) → translate +1 in x → (1, 1)     diffe
 
 ## How to solve it
 
-Template: **9. 2D transforms**.
+Template: **12 2D transforms**.
 
 ```python
 from skimage.transform import rotate

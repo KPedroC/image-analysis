@@ -62,13 +62,13 @@ ortho view = 3 cuts through the middle of the block:
 
 ## How to solve it
 
-Template: **14. 3D registration**, plus the full exercise in `Exercises/lecture09`.
+Template: **13 3D registration**, plus the full exercise in `Exercises/lecture09`.
 
 ```python
 import SimpleITK as sitk
 vol = sitk.ReadImage("brain.nii.gz")
 imshow_orthogonal_view(vol)
-R = rotation_matrix(pitch=-30, roll=0, yaw=10)       # example angles: use the ones in the question. Defined in template cell 14
+R = rotation_matrix(pitch=-30, roll=0, yaw=10)       # example angles: use the ones in the question. Defined in template block 13
 arr = sitk.GetArrayFromImage(vol)                    # to numpy for masks / MSE / NCC
 mask = closing(arr > threshold_otsu(arr), footprint=ball(5))   # 3D → ball instead of disk
 mask = erosion(mask, footprint=ball(3))
@@ -76,7 +76,7 @@ np.mean((a[mask] - b[mask]) ** 2)                    # MSE in mask
 ```
 
 - `imshow_orthogonal_view` is the course's function (`course_functions.py`, lecture 9).
-- `rotation_matrix` = Rx @ Ry @ Rz (pitch, roll, yaw), same as exercise 9 and the course scripts. Not a course function: copy its 6 lines from template cell 14.
+- `rotation_matrix` = Rx @ Ry @ Rz (pitch, roll, yaw), same as exercise 9 and the course scripts. Not a course function: copy it from template block 13.
 - Mask line: Otsu threshold (automatic brightness cut, see 01) → closing fills small holes, erosion shrinks the edge a bit. In 3D the shape used is a ball (sphere) instead of a disk.
 - Last line: `a`, `b` = the two volumes as numpy arrays; only voxels inside the mask count.
 

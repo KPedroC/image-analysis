@@ -80,7 +80,7 @@ y = np.array([23, 5]) @ w - c            # −12 → y < 0 → class 1
 
 ## Trained-on-data version
 
-Template: **6. LDA**.
+Template: **09 LDA**.
 
 ```python
 X = np.r_[class1_values, class2_values]          # rows = samples, columns = features

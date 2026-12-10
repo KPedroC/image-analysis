@@ -151,7 +151,7 @@ plt.xlabel("x1"); plt.ylabel("x2"); plt.show()
 
 ### With the hand-made gradient
 
-Template: **11. Gradient descent**.
+Template: **08 Gradient descent** (uses `gradient_descent`, plus the distance-map version).
 
 ```python
 # x[0] = x1, x[1] = x2. x0 = start point, step = step size, n_iter = max iterations

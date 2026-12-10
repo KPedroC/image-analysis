@@ -35,7 +35,7 @@ cost             accumulator
 
 ### Code
 
-Template: **12. Dynamic programming path**.
+Template: **17 DP path and Hough**.
 
 ```python
 acc = cost_img.astype(float).copy()          # row 0 = the cost image itself

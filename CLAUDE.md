@@ -62,9 +62,12 @@ No build system or linter. Tests: `pytest` from the repo root
 - In code examples (answers, notes, guides, template), pass arguments by keyword wherever the function
   allows it: `rescale_intensity(gray, out_range=(0.2, 0.8))`, `dilation(binary, footprint=disk(8))`,
   not `dilation(binary, disk(8))`. The first argument (the image/data) can stay positional.
-- `exam_template.ipynb` — one `## N. Topic` markdown + code cell per question type (own numbering,
-  not the overview's), each with a `# --- parameters` block on top. Imports `course_functions` and
-  reads `Exams/<exam>/data/...`, so run from the repo root.
+- `exam_template.ipynb` — a "Jump to" table on top (clickable links to every block), then one `## NN Topic` block
+  per guide, numbered like `Notes/guides/` (no punctuation in the heading, so the `#nn-topic` link works; 15 Theory has
+  no code). Each code cell: `# --- parameters` → `# --- procedure` (numbered steps, a comment per line) → `# --- answers`
+  (labelled prints), in the style of the 2024–2025 notebooks. Uses the shared import cell (`course_functions`,
+  `my_functions`) and reads `Exams/<exam>/data/...`, so run from the repo root. When rewriting it, compare every
+  printed number before and after.
 - `Exams/YYYY-1-spring|YYYY-2-fall/` — one folder per past exam: the PDF (same name, with answers), `data/`,
   `course-solution.py` (the course's script, run from that folder), and `my-solution.ipynb` (own work, runs from
   its folder, `D = "data/"`; 2024–2025 solved without help). Layout (all ten exams): intro + the shared import cell, then per scenario a

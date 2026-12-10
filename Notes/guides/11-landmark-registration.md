@@ -61,7 +61,7 @@ Each row can do everything the rows above it can. More freedom → F after is th
 
 ## How to solve it
 
-Template: **8. Landmark registration**.
+Template: **11 Landmark registration**.
 
 ```python
 np.sum((src - dst) ** 2)                      # F before
