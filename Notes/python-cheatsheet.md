@@ -3,7 +3,7 @@
 The Python and numpy patterns that show up in exam code but aren't obvious.
 They're grouped by what you're trying to do, each with a tiny example. For image-analysis words, see the [glossary](glossary.md).
 
-**Jump to:** [Images as arrays](#images-as-arrays) · [True/False masks](#truefalse-masks) · [Picking pixels](#picking-pixels) · [Lists of things](#lists-of-things-blobs-files-points) · [Biggest / smallest](#biggest--smallest) · [Numbers and types](#numbers-and-types) · [Small syntax things](#small-syntax-things)
+**Jump to:** [Images as arrays](#images-as-arrays) · [True/False masks](#truefalse-masks) · [Picking pixels](#picking-pixels) · [Lists of things](#lists-of-things-blobs-files-points) · [Biggest / smallest](#biggest--smallest) · [Numbers and types](#numbers-and-types) · [Small syntax things](#small-syntax-things) · [Course imports worth knowing](#course-imports-worth-knowing)
 
 ---
 
@@ -374,3 +374,47 @@ print("limits:", lo, hi)     # limits: 51.2 100.4
 ### Restart the kernel after changing an imported `.py` file
 
 Jupyter keeps the old version of an imported module (e.g. `course_functions.py`) in memory. After any change, restart the kernel, or your notebook still uses the old function.
+
+---
+
+## Course imports worth knowing
+
+The course's `imports_and_functions` pages (`Exercises/lectureNN/course-imports.md`) list many imports. These are the ones past exams use, ranked, each with the trap that costs points.
+
+### Must know: used in almost every exam
+
+| Import | What it does | Trap |
+|---|---|---|
+| `io.imread` | Load an image | Gray saved as 3 channels → `[..., 0]`; colour PNG with alpha → `[..., :3]` ([one colour channel](#-0-one-colour-channel)) |
+| `color.rgb2gray` | Colour → gray | Gives **float 0–1**: a threshold of 0.6 is on that scale, not 0–255 |
+| `img_as_float`, `img_as_ubyte` | float 0–1 ↔ uint8 0–255 | They **rescale**; `.astype(float)` does not ([uint8 vs float](#uint8-vs-float)) |
+| `threshold_otsu` | Automatic threshold | Returns the value only: still write `img > t` (or `<` for dark objects) |
+| `disk`, `erosion`, `dilation`, `opening`, `closing` | Morphology | Opening = erosion then dilation; closing = the reverse. Pass `footprint=disk(r)` |
+| `measure.label`, `measure.regionprops` | BLOB area, perimeter, centroid | `p.centroid` is **(row, col)**, not (x, y) |
+| `sklearn.decomposition.PCA` | PCA in two lines | Scale first if the question says so; `explained_variance_ratio_` = "% explained" |
+| `scipy.stats.norm` | `norm.pdf(x, mean, std)` for the parametric classifier | Class 1 wins where its pdf is higher; the threshold is where the two pdfs cross |
+| `pydicom` | `dcmread(f).pixel_array` for CT | `.astype(float)` before subtracting, or uint wraps around ([uint8 wraps around](#uint8-wraps-around-do-maths-in-float)) |
+
+### Important: one exam topic each, often several questions
+
+| Import | Topic | Trap |
+|---|---|---|
+| `EuclideanTransform`, `SimilarityTransform` (`.from_estimate(src, dst)`) | Landmark registration | Points are (x, y). Moving the image needs `warp(img, tform.inverse)`: the **inverse** |
+| `warp`, `rotate` | 2D transforms | `rotate`: degrees, counter-clockwise, defaults `mode="constant"`, `resize=False` |
+| `median`, `gaussian`, `prewitt` (`prewitt_h`, `prewitt_v`) | Filters and edges | skimage and `scipy.ndimage` use different default border modes: check which the question means |
+| `LDA` (from `course_functions.py`) | LDA with pixel data | Returns `W`; probabilities need `Y = [1, x] @ W.T`, then softmax |
+| `SimpleITK` + `imshow_orthogonal_view` | 3D registration | Arrays from `sitk.GetArrayFromImage` are **[z, y, x]**. A matrix goes into `AffineTransform` flattened; `Resample` maps output points back to input points, so check the direction (2025-2 passes `T.T.flatten()`) |
+| `scipy.spatial.distance` | `dice`, distances | `distance.dice` returns **1 − DICE** (how different), not DICE |
+
+### Good to know, rarely examined
+
+- `segmentation.clear_border`: remove BLOBs touching the image edge ("BLOBs not touching the border").
+- `label2rgb`: colour the BLOBs to look at them; no numbers come out.
+- `rescale` / `resize`: `rescale` takes a factor, `resize` a target shape.
+- `glob`: many files at once ([sorted(glob.glob(...))](#sortedglobglob-files-in-a-fixed-order)).
+
+### Skip for the exam
+
+`profile_line`, `swirl`, `warp_polar`, `shortest_path`, `cv2`, `scipy.io.loadmat`, `show_comparison` / `plot_comparison` and the cat helpers belong to the weekly exercises. Exam dynamic programming uses the explicit loop in the template, not `shortest_path`.
+
+The three traps that cost the most: `img_as_float` vs `.astype`, centroids in (row, col), and `warp` needing `tform.inverse`.
