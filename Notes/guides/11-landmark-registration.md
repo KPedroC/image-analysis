@@ -1,6 +1,6 @@
 # 11 · Landmark registration
 
-**Practise:** [`Theme-Solutions/11-landmark-registration.ipynb`](../../Theme-Solutions/11-landmark-registration.ipynb): past 2021–2023 questions of this type, data already loaded.
+**Practise:** every past question of this type, by exam: [exam-index → 11](../exam-index.md#11-landmark-registration). Each links to the exam's `my-solution.ipynb`.
 
 **What is this?**
 Someone marked the same spots on two pictures (like the tip of a nose). You want to move one picture so its spots land on the other's.

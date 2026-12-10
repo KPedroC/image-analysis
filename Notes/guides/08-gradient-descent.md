@@ -1,6 +1,6 @@
 # 08 · Gradient descent
 
-**Practise:** [`Theme-Solutions/08-gradient-descent.ipynb`](../../Theme-Solutions/08-gradient-descent.ipynb): past 2021–2023 questions of this type, data already loaded.
+**Practise:** every past question of this type, by exam: [exam-index → 08](../exam-index.md#08-gradient-descent). Each links to the exam's `my-solution.ipynb`.
 
 **What is this?**
 You want the lowest point of a function. Picture yourself standing on a hill in thick fog.

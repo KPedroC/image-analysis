@@ -1,6 +1,6 @@
 # 05 · PCA on a table of numbers
 
-**Practise:** [`Theme-Solutions/05-pca-table.ipynb`](../../Theme-Solutions/05-pca-table.ipynb): past 2021–2023 questions of this type, data already loaded.
+**Practise:** every past question of this type, by exam: [exam-index → 05](../exam-index.md#05-pca-on-a-table-of-numbers). Each links to the exam's `my-solution.ipynb`.
 
 **What is this?**
 You get a table with many columns of measurements. Many columns say almost the same thing (big cars are also heavy).

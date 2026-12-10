@@ -1,6 +1,6 @@
 # 02 · CT segmentation + DICE
 
-**Practise:** [`Theme-Solutions/02-ct-segmentation.ipynb`](../../Theme-Solutions/02-ct-segmentation.ipynb): past 2021–2023 questions of this type, data already loaded.
+**Practise:** every past question of this type, by exam: [exam-index → 02](../exam-index.md#02-ct-segmentation--dice). Each links to the exam's `my-solution.ipynb`.
 
 **What is this?**
 A CT scan is a 3D X-ray of the body, viewed as 2D slices (images). In a CT scan, each organ has its own brightness. So you can cut out an organ by keeping only the pixels in its brightness range.
@@ -143,7 +143,7 @@ print("DICE:", dice(seg, liver_roi))   # helper = 2 * (seg & gt).sum() / (seg.su
 
 Extra answers: `[p.area for p in props]` gives every area (use `min`/`max`), `ct[seg].mean()` / `np.median(ct[seg])` give HU under your final mask.
 
-Full examples: the 2023-2 heart CT and 2023-1 abdominal CT cells in [`Theme-Solutions/02-ct-segmentation.ipynb`](../../Theme-Solutions/02-ct-segmentation.ipynb).
+Full examples: the Heart CT section in [`Exams/2023-2-fall/my-solution.ipynb`](../../Exams/2023-2-fall/my-solution.ipynb) and the Abdominal CT section in [`Exams/2023-1-spring/my-solution.ipynb`](../../Exams/2023-1-spring/my-solution.ipynb).
 
 ## Worked example (2024-1 vertebra)
 

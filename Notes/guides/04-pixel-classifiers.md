@@ -1,6 +1,6 @@
 # 04 · Pixel classifiers (minimum distance and parametric)
 
-**Practise:** [`Theme-Solutions/04-pixel-classifiers.ipynb`](../../Theme-Solutions/04-pixel-classifiers.ipynb): past 2021–2023 questions of this type, data already loaded.
+**Practise:** every past question of this type, by exam: [exam-index → 04](../exam-index.md#04-pixel-classifiers). Each links to the exam's `my-solution.ipynb`.
 
 **What is this?**
 You want to sort pixels into groups, like "dark stripe" or "light stripe". You get example pixels of each group.

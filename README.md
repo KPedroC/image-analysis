@@ -33,8 +33,8 @@ conda env update -f environment.yml --prune   # only needed when environment.yml
 - **Confusing Python line?** [Notes/python-cheatsheet.md](Notes/python-cheatsheet.md): masks, `img[mask]`, list comprehensions, `max(key=…)`, uint8 vs float
 - **Recognise a question:** [Notes/exam-overview.md](Notes/exam-overview.md)
 - **Past questions by type:** [Notes/exam-index.md](Notes/exam-index.md)
-- **Practise by topic (2021–2023):** open `Theme-Solutions/NN-topic.ipynb`: one section per past question of that type
-- **Solve a full exam (2024–2025):** open `Exams/<exam>/my-solution.ipynb` and paste cells from `exam_template.ipynb`
+- **Practise by topic:** [Notes/exam-index.md → Practice by type](Notes/exam-index.md#practice-by-type): every past scenario per topic, linking to the exam notebook that solves it
+- **Solve a full exam:** open `Exams/<exam>/my-solution.ipynb` (one section per scenario) and paste cells from `exam_template.ipynb`
 
 ## Layout
 
@@ -42,8 +42,7 @@ conda env update -f environment.yml --prune   # only needed when environment.yml
 |---|---|
 | `Exercises/lectureNN/` | Weekly exercise notebooks + data |
 | `Lecture-Slides/` | Slides per week |
-| `Theme-Solutions/` | Own work on 2021–2023 questions, one notebook per topic |
-| `Exams/<exam>/` | Exam PDF (with answers), `data/`, `course-solution.py`, `my-solution.ipynb` (2024–2025) |
+| `Exams/<exam>/` | Exam PDF (with answers), `data/`, `course-solution.py`, `my-solution.ipynb` (own work, one section per scenario) |
 | `exam_helpers.py` | Ready-made functions per question type (`help(name)` for inputs) |
 | `exam_template.ipynb` | One cell per question type |
 | `Notes/` | Overview, question index, beginner guides |

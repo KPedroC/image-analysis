@@ -1,6 +1,6 @@
 # 09 · LDA (Linear Discriminant Analysis)
 
-**Practise:** [`Theme-Solutions/09-lda.ipynb`](../../Theme-Solutions/09-lda.ipynb): past 2021–2023 questions of this type, data already loaded.
+**Practise:** every past question of this type, by exam: [exam-index → 09](../exam-index.md#09-lda). Each links to the exam's `my-solution.ipynb`.
 
 **What is this?**
 You have two groups of points, like two clouds on a graph. LDA draws the best straight line between them.

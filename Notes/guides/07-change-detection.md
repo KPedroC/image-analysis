@@ -1,6 +1,6 @@
 # 07 · Change detection
 
-**Practise:** [`Theme-Solutions/07-change-detection.ipynb`](../../Theme-Solutions/07-change-detection.ipynb): past 2021–2023 questions of this type, data already loaded.
+**Practise:** every past question of this type, by exam: [exam-index → 07](../exam-index.md#07-change-detection). Each links to the exam's `my-solution.ipynb`.
 
 **What is this?**
 A camera looks at a scene that mostly stays the same. You keep a picture of what it normally looks like (the background).

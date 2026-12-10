@@ -1,6 +1,6 @@
 # 10 · NCC (normalised correlation coefficient)
 
-**Practise:** [`Theme-Solutions/10-ncc.ipynb`](../../Theme-Solutions/10-ncc.ipynb): past 2021–2023 questions of this type, data already loaded.
+**Practise:** every past question of this type, by exam: [exam-index → 10](../exam-index.md#10-ncc). Each links to the exam's `my-solution.ipynb`.
 
 **What is this?**
 NCC is one number that says how alike two images are.

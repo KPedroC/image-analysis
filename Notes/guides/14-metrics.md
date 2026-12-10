@@ -1,6 +1,6 @@
 # 14 · Metrics: how good is a detector?
 
-**Practise:** [`Theme-Solutions/14-metrics.ipynb`](../../Theme-Solutions/14-metrics.ipynb): past 2021–2023 questions of this type, data already loaded.
+**Practise:** every past question of this type, by exam: [exam-index → 14](../exam-index.md#14-metrics). Each links to the exam's `my-solution.ipynb`.
 
 **What is this?**
 A detector (a program that says "yes, this is a cell" or "no") finds things, but sometimes it's wrong: it misses some, and it finds some that aren't there.

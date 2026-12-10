@@ -1,6 +1,6 @@
 # 12 · 2D transforms: rotate, move, scale
 
-**Practise:** [`Theme-Solutions/12-2d-transforms.ipynb`](../../Theme-Solutions/12-2d-transforms.ipynb): past 2021–2023 questions of this type, data already loaded.
+**Practise:** every past question of this type, by exam: [exam-index → 12](../exam-index.md#12-2d-transforms). Each links to the exam's `my-solution.ipynb`.
 
 **What is this?**
 Move, turn or resize a whole picture, or just some points in it.

@@ -1,6 +1,6 @@
 # 01 · Building blocks: threshold, Otsu, stretch, filters, morphology
 
-**Practise:** [`Theme-Solutions/01-pixelwise-filters-morphology.ipynb`](../../Theme-Solutions/01-pixelwise-filters-morphology.ipynb): past 2021–2023 questions of this type, data already loaded.
+**Practise:** every past question of this type, by exam: [exam-index → 01](../exam-index.md#01-building-blocks). Each links to the exam's `my-solution.ipynb`.
 
 **What is this?**
 Small tools you use in almost every exam question: make an image black and white, blur it, find edges, clean up spots.
@@ -62,7 +62,7 @@ Swapping the order gives a different answer.
 | "as a byte" / "converted to uint8" | `img_as_ubyte(result)[row, col]` |
 | the Otsu threshold | `print(t)` |
 
-Full example: the 2023-2 holiday photo cell in [`Theme-Solutions/01-pixelwise-filters-morphology.ipynb`](../../Theme-Solutions/01-pixelwise-filters-morphology.ipynb).
+Full example: the Holiday photo section in [`Exams/2023-2-fall/my-solution.ipynb`](../../Exams/2023-2-fall/my-solution.ipynb).
 
 ## Words you need
 

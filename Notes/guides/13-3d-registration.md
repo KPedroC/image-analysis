@@ -1,6 +1,6 @@
 # 13 · 3D registration (SimpleITK)
 
-**Practise:** [`Theme-Solutions/13-3d-registration.ipynb`](../../Theme-Solutions/13-3d-registration.ipynb): past 2021–2023 questions of this type, data already loaded.
+**Practise:** every past question of this type, by exam: [exam-index → 13](../exam-index.md#13-3d-registration). Each links to the exam's `my-solution.ipynb`.
 
 **What is this?**
 The same as moving 2D pictures, but now with 3D scans (a stack of slices, like a loaf of bread).

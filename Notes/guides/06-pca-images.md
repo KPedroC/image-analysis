@@ -1,6 +1,6 @@
 # 06 · PCA on images
 
-**Practise:** [`Theme-Solutions/06-pca-images.ipynb`](../../Theme-Solutions/06-pca-images.ipynb): past 2021–2023 questions of this type, data already loaded.
+**Practise:** every past question of this type, by exam: [exam-index → 06](../exam-index.md#06-pca-on-images). Each links to the exam's `my-solution.ipynb`.
 
 **What is this?**
 The same PCA as in [05 · PCA on a table](05-pca-table.md), but each row of the table is a whole photo.

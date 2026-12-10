@@ -1,6 +1,6 @@
 # 16 · Frame rate, bandwidth and camera size
 
-**Practise:** [`Theme-Solutions/16-frame-rate-camera.ipynb`](../../Theme-Solutions/16-frame-rate-camera.ipynb): past 2021–2023 questions of this type, data already loaded.
+**Practise:** every past question of this type, by exam: [exam-index → 16](../exam-index.md#16-frame-rate-bandwidth-and-camera-size). Each links to the exam's `my-solution.ipynb`.
 
 **What is this?**
 Simple math: how many pictures per second a camera system can handle, and how big something looks in a photo.

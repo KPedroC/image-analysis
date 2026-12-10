@@ -1,6 +1,6 @@
 # 03 · BLOB analysis
 
-**Practise:** [`Theme-Solutions/03-blob-analysis.ipynb`](../../Theme-Solutions/03-blob-analysis.ipynb): past 2021–2023 questions of this type, data already loaded.
+**Practise:** every past question of this type, by exam: [exam-index → 03](../exam-index.md#03-blob-analysis). Each links to the exam's `my-solution.ipynb`.
 
 **What is this?**
 After you make a black-and-white image, you have white spots. Each separate white spot is a BLOB.
@@ -116,7 +116,7 @@ print("BLOBs kept:", len(keep))
 kept_img = np.isin(lab, keep)           # mask of only the kept BLOBs → plt.imshow(kept_img)
 ```
 
-Full example: the 2022-2 mini figures cell in [`Theme-Solutions/03-blob-analysis.ipynb`](../../Theme-Solutions/03-blob-analysis.ipynb).
+Full example: the Mini figures section in [`Exams/2022-2-fall/my-solution.ipynb`](../../Exams/2022-2-fall/my-solution.ipynb).
 
 Each `p` in `props` has what you need:
 
